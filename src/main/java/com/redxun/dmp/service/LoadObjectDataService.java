@@ -2,8 +2,8 @@ package com.redxun.dmp.service;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.ClassDefinerParam;
-import com.redxun.dmp.Entity.ObjectParam;
+import com.redxun.dmp.Entity.param.ClassDefinerParam;
+import com.redxun.dmp.Entity.param.ObjectParam;
 import com.redxun.dmp.clinet.TestRwdApi;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;

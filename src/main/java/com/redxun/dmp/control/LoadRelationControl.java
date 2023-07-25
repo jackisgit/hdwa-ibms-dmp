@@ -1,7 +1,6 @@
 package com.redxun.dmp.control;
 
-import com.baomidou.mybatisplus.extension.api.R;
-import com.redxun.dmp.Entity.RelationParam;
+import com.redxun.dmp.Entity.param.RelationParam;
 import com.redxun.dmp.service.LoadRelationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

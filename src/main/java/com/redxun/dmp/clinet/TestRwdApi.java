@@ -55,7 +55,6 @@ public class TestRwdApi {
     public static final String VALID = "valid";
 
 
-
     /**
      * 返回值数据string
      */

@@ -1,4 +1,4 @@
-package com.redxun.dmp.Entity;
+package com.redxun.dmp.Entity.param;
 
 import lombok.Data;
 

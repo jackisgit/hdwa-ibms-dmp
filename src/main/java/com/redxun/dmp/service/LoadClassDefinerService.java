@@ -3,12 +3,14 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.Entity.ClassDefinerParam;
+import com.redxun.dmp.Entity.param.ClassDefinerParam;
 import com.redxun.dmp.clinet.TestRwdApi;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Iterator;
@@ -20,6 +22,9 @@ import java.util.Iterator;
  */
 @Service
 public class LoadClassDefinerService {
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
     /**
      * 查询类型定义数据
@@ -63,6 +68,10 @@ public class LoadClassDefinerService {
             System.out.println("Status Code: " + statusCode);
             // 关闭连接
             response.close();
+
+            //写入缓存
+            redisTemplate.opsForValue().set("WD_Pj3413020010_classDefiner", jsonArray.toJSONString());
+
             return jsonArray;
         } catch (Exception e) {
             e.printStackTrace();
