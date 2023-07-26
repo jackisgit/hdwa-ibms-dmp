@@ -1,7 +1,7 @@
 package com.redxun.dmp.Entity.repository;
 
 import com.redxun.dmp.Entity.scene.SceneDataValue;
-import com.redxun.dmp.Utils.WaitItem;
+import com.redxun.dmp.utils.WaitItem;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

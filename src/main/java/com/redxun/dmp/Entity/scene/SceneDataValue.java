@@ -5,8 +5,8 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.redxun.dmp.Entity.repository.RepositoryBase;
-import com.redxun.dmp.Utils.InfluenceFactor;
-import com.redxun.dmp.Utils.QueryUtil;
+import com.redxun.dmp.utils.InfluenceFactor;
+import com.redxun.dmp.utils.QueryUtil;
 
 import java.util.Date;
 import java.util.List;

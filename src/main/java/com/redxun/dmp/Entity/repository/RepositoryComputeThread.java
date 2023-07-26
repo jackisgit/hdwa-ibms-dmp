@@ -1,8 +1,8 @@
 package com.redxun.dmp.Entity.repository;
 
-import com.redxun.dmp.Utils.ComputeUtil;
-import com.redxun.dmp.Utils.PathUtil;
-import com.redxun.dmp.Utils.WaitItem;
+import com.redxun.dmp.utils.ComputeUtil;
+import com.redxun.dmp.utils.PathUtil;
+import com.redxun.dmp.utils.WaitItem;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Date;

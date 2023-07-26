@@ -1,4 +1,4 @@
-package com.redxun.dmp.Utils;
+package com.redxun.dmp.utils;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

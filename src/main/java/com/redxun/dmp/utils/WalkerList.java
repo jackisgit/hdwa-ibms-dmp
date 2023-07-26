@@ -1,4 +1,4 @@
-package com.redxun.dmp.Utils;
+package com.redxun.dmp.utils;
 
 import com.redxun.dmp.Entity.WalkerWrapper;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionLexer;

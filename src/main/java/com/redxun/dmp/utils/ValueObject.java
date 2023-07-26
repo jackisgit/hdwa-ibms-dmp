@@ -1,4 +1,4 @@
-package com.redxun.dmp.Utils;
+package com.redxun.dmp.utils;
 
 public class ValueObject {
 	public ValueObject() {

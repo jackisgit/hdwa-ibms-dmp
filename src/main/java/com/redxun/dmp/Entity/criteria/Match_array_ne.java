@@ -2,7 +2,7 @@ package com.redxun.dmp.Entity.criteria;
 
 
 import com.redxun.dmp.Entity.scene.SceneDataValue;
-import com.redxun.dmp.Utils.DataUtil;
+import com.redxun.dmp.utils.DataUtil;
 
 import java.util.HashSet;
 import java.util.List;

@@ -5,7 +5,7 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.Entity.param.RelationParam;
-import com.redxun.dmp.Utils.ExcelDisposeUtil;
+import com.redxun.dmp.utils.ExcelDisposeUtil;
 import com.redxun.dmp.clinet.TestRwdApi;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;

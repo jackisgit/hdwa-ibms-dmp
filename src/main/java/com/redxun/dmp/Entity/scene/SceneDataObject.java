@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.redxun.dmp.Entity.repository.RepositoryBase;
-import com.redxun.dmp.Utils.KeywordUtil;
+import com.redxun.dmp.utils.KeywordUtil;
 
 import java.util.Arrays;
 import java.util.HashSet;

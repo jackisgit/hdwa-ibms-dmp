@@ -1,7 +1,7 @@
 package com.redxun.dmp.Entity.repository;
 
-import com.redxun.dmp.Utils.LogOfDownload;
-import com.redxun.dmp.Utils.LogOfRun;
+import com.redxun.dmp.utils.LogOfDownload;
+import com.redxun.dmp.utils.LogOfRun;
 
 import java.util.List;
 import java.util.Map;
@@ -16,7 +16,7 @@ public class RepositoryProject {
     public Map<String, String> resourceMap_try = new ConcurrentHashMap<String, String>();
     public Map<String, String> resourceMap_valid = new ConcurrentHashMap<String, String>();
     public Map<String, ConfigRefresh> ConfigRefreshMap = new ConcurrentHashMap<String, ConfigRefresh>();
-    public com.redxun.dmp.Utils.LogOfRun LogOfRun;
+    public com.redxun.dmp.utils.LogOfRun LogOfRun;
     public List<LogOfRun> LogOfRunList = new CopyOnWriteArrayList<LogOfRun>();
     public List<LogOfRun> SuccessLogOfRunList = new CopyOnWriteArrayList<LogOfRun>();
     public Map<String, List<LogOfDownload>> LogOfDownloadListMap = new ConcurrentHashMap<String, List<LogOfDownload>>();
