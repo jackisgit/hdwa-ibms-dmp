@@ -1,6 +1,6 @@
 package com.redxun.dmp.utils;
 
-import com.redxun.dmp.Entity.WalkerWrapper;
+import com.redxun.dmp.Entity.repository.WalkerWrapper;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionLexer;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionParser;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionWalker;

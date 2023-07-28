@@ -21,6 +21,7 @@ public class RepositoryProject {
     public List<LogOfRun> SuccessLogOfRunList = new CopyOnWriteArrayList<LogOfRun>();
     public Map<String, List<LogOfDownload>> LogOfDownloadListMap = new ConcurrentHashMap<String, List<LogOfDownload>>();
     public Map<String, List<LogOfDownload>> SuccessLogOfDownloadListMap = new ConcurrentHashMap<String, List<LogOfDownload>>();
+
     public RepositoryProject(String groupCode, String projectId) {
         this.groupCode = groupCode;
         this.projectId = projectId;

@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.redxun.dmp.Entity.WalkerWrapper;
+import com.redxun.dmp.Entity.repository.WalkerWrapper;
 import com.redxun.dmp.Entity.criteria.*;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionLexer;
 import com.redxun.dmp.Entity.expression.AdvancedExpressionParser;

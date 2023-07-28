@@ -16,6 +16,7 @@ import java.util.concurrent.locks.ReentrantLock;
 /**
  * @author abao
  * @since 2023/7/25
+ * 单个数据值
  */
 public class SceneDataValue {
     public boolean finish = false;
@@ -34,6 +35,10 @@ public class SceneDataValue {
 
     public Date last_compute_time;
     public ReentrantLock lock;
+
+    public SceneDataValue() {
+
+    }
 
     public SceneDataValue(RepositoryBase Repository, SceneDataObject parentObjectData, String myPropertyName, SceneProperty rel_property) {
         this.parentObjectData = parentObjectData;

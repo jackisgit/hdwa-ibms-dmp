@@ -7,35 +7,129 @@ import com.redxun.dmp.Entity.scene.SceneDataSet;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * @author abao
+ * @since 2023/7/26
+ * 数据仓库
+ */
 public class RepositoryImpl extends RepositoryBase {
+
+    /**
+     * <p>类型定义-全量数据</p>
+     * <p>数据来源classArray</p>
+     */
     public SceneDataSet classArray = new SceneDataSet(false);
-    public Map<String, JSONObject> classMap = new ConcurrentHashMap<String, JSONObject>();
-    // 对象类型，true表示有二级类型
-    public Map<String, Boolean> objTypeMap = new ConcurrentHashMap<String, Boolean>();
-    public Map<String, String> classCode2NameMap = new ConcurrentHashMap<String, String>();
-    // classCode到objType
-    public Map<String, String> code2objTypeMap = new ConcurrentHashMap<String, String>();
-    // 对象类型下属信息点
-    public Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<String, SceneDataSet>();
-    // 对象类型到对象实例清单
-    public Map<String, SceneDataSet> objectArrayDic = new ConcurrentHashMap<String, SceneDataSet>();
-    // 所有对象实例清单
+
+    /**
+     * <p>类型定义-全量数据</p>
+     * <p>code--->object</p>
+     * <p>数据来源classArray</p>
+     */
+    public Map<String, JSONObject> classMap = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>类型定义数据--类型标记</p>
+     * <p>objType--->boolean </p>
+     * <p>true：code=objType</p>
+     * <p>false：code!=objType</p>
+     * <p>数据来源classArray</p>
+     */
+    public Map<String, Boolean> objTypeMap = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>类型定义数据--code-类型名称</p>
+     * <p>code--->name</p>
+     * <p>数据来源classArray</p>
+     */
+    public Map<String, String> classCode2NameMap = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>类型定义数据--code-对象类型</p>
+     * <p>code--->objType</p>
+     * <p>数据来源classArray</p>
+     */
+    public Map<String, String> code2objTypeMap = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>点位定义数据--code-对象类型列表</p>
+     * <p>code--->sds</p>
+     * <p>数据来源pointArray</p>
+     */
+    public Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
+
+
+    /**
+     * <p>对象数据--id-object</p>
+     * <p>id--->object</p>
+     * <p>数据来源objectArray</p>
+     */
+    public Map<String, JSONObject> id2object = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>对象数据--所有对象数据</p>
+     * <p>数据来源objectArray</p>
+     */
     public SceneDataSet objectArrayAll = new SceneDataSet(false);
-    public ConcurrentHashMap<String, ConcurrentHashMap<String, String>> info2point = new ConcurrentHashMap<String, ConcurrentHashMap<String, String>>();
-    // 对象类型到map，map里面是id到对象值。只有关联表里面的对象才有
-    public Map<String, Map<String, SceneDataObject>> objType2id2Value = new ConcurrentHashMap<String, Map<String, SceneDataObject>>();
-    // 图类型到边类型到变实例清单
-    public Map<String, Map<String, SceneDataSet>> relationArrayDic = new ConcurrentHashMap<String, Map<String, SceneDataSet>>();
-    public Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<String, SceneDataSet>();
-    public Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<String, SceneDataSet>();
+
+    /**
+     * <p>对象数据--id-sdo</p>
+     * * <p>id--->sdo</p>
+     * <p>数据来源objectArray</p>
+     */
+    public Map<String, SceneDataObject> id2sdv = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>对象数据--code-对象列表</p>
+     * * <p>code--->sds</p>
+     * <p>数据来源objectArray</p>
+     */
+    public Map<String, SceneDataSet> objectArrayDic = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>对象数据--objType-（id-对象数据）</p>
+     * <p>objType--->（id-->sdo）</p>
+     * <p>数据来源objectArray</p>
+     */
+    public Map<String, Map<String, SceneDataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>关系数据--graphCode-（relCode-关系数据）</p>
+     * <p>graphCode 图例编码--->（relCode-->sds）</p>
+     * <p>数据来源relationArray</p>
+     */
+    public Map<String, Map<String, SceneDataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>关系数据--graphCode-关系数据</p>
+     * <p>graphCode 图例编码--->sds</p>
+     * <p>数据来源relationArray</p>
+     */
+    public Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>关系数据--relCode-关系数据</p>
+     * <p>relCode 关系编码--->sds</p>
+     * <p>数据来源relationArray</p>
+     */
+    public Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<>(16);
+
+    /**
+     * <p>关系数据--全量数据</p>
+     * <p>sds</p>
+     * <p>数据来源relationArray</p>
+     */
     public SceneDataSet relationAll = new SceneDataSet(false);
-    // 对象id到JSONObject
-    public Map<String, JSONObject> id2object = new ConcurrentHashMap<String, JSONObject>();
-    // 对象id到SceneDataValue
-    public Map<String, SceneDataObject> id2sdv = new ConcurrentHashMap<String, SceneDataObject>();
+
+
+    public ConcurrentHashMap<String, ConcurrentHashMap<String, String>> info2point = new ConcurrentHashMap<String, ConcurrentHashMap<String, String>>();
+
+
+
     // 黑名单
     public JSONObject blacklistJSON = new JSONObject();
+
     RepositoryProject RepositoryProject;
+
 
     public RepositoryImpl(RepositoryProject RepositoryProject, boolean use_thread, boolean enable_factor, int thread_count,
                           long interval_between_compute) {

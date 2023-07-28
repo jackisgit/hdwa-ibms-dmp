@@ -3,7 +3,7 @@ package com.redxun.dmp.utils;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.WalkerWrapper;
+import com.redxun.dmp.Entity.repository.WalkerWrapper;
 import com.redxun.dmp.Entity.repository.RepositoryBase;
 import com.redxun.dmp.Entity.scene.*;
 import com.redxun.dmp.exception.ExceptionItem;

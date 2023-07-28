@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -11,10 +12,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * @author abao
  * @since 2023/7/25
+ * 数据集
  */
 public class SceneDataSet {
     public boolean isSingleValueSet = false;
-    public List<SceneDataObject> set;
+    public List<SceneDataObject> set = new ArrayList<>();
     public List<SceneDataValue> singleValueSet;
     public Change change = new Change();
 

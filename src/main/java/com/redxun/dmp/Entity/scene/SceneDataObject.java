@@ -6,28 +6,31 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.redxun.dmp.Entity.repository.RepositoryBase;
 import com.redxun.dmp.utils.KeywordUtil;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * @author abao
  * @since 2023/7/25
+ * 数据对象
  */
 public class SceneDataObject {
-    public static Map<String, AtomicLong> createMap = new ConcurrentHashMap<String, AtomicLong>();
+
+    public static Map<String, AtomicLong> createMap = new ConcurrentHashMap<>(16);
     public SceneDataObject parentObjectData;
     public String myPropertyName;
     public SceneDataValue parentArrayData;
     public SceneObject rel_object;
     public SceneProperty[] query_attached;
-    public Map<String, SceneDataValue> value_object;
+    public Map<String, SceneDataValue> value_object = new HashMap<>(16);
     public Change change = new Change();
     public SceneDataObject father;
     public Map<String, Boolean> fatherReturnColumnMap;
+
+    public SceneDataObject() {
+
+    }
 
     public SceneDataObject(RepositoryBase Repository, SceneDataObject parentObjectData, String myPropertyName, SceneDataValue parentArrayData,
                            SceneObject custom_object, SceneProperty[] query_attached, SceneDataObject father) {

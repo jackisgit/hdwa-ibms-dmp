@@ -1,7 +1,6 @@
 package com.redxun.dmp.Entity.repository;
 
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.WalkerWrapper;
 import com.redxun.dmp.Entity.scene.*;
 import com.redxun.dmp.utils.RepositoryDependency;
 import com.redxun.dmp.utils.WaitItem;
