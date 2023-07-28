@@ -28,6 +28,75 @@ public class BaseDecConstant {
      */
     public static final String ID = "id";
 
+    /**
+     * code String
+     */
+    public static final String CODE = "code";
+
+    /**
+     * firstTag String
+     */
+    public static final String FIRST_TAG = "firstTag";
+
+    /**
+     * 类型编码string
+     */
+    public static final String CLASS_CODE = "classCode";
+
+
+    /**
+     * 图类型编码string
+     */
+    public static final String GRAPH_CODE = "graphCode";
+
+    /**
+     * 关系编码string
+     */
+    public static final String REL_CODE = "relCode";
+
+    /**
+     * 类型string
+     */
+    public static final String TYPE = "type";
+
+
+    /**
+     * 对象类型string
+     */
+    public static final String OBJ_TYPE = "objType";
+
+
+    /**
+     * secondTag String
+     */
+    public static final String SECOND_TAG = "secondTag";
+
+    /**
+     * 运行参数 String
+     */
+    public static final String RUN_PARAM = "运行参数";
+
+
+    /**
+     * 事件记录 String
+     */
+    public static final String EVENT_RECORD = "事件记录";
+
+    /**
+     * 报警消息 String
+     */
+    public static final String ALARM_MES = "报警消息";
+
+
+    /**
+     * 设定参数 String
+     */
+    public static final String SET_PARAM = "设定参数";
+
+    /**
+     * 设定反馈值 String
+     */
+    public static final String SET_FEEDBACK_VALUE = "设定反馈值";
 
     /**
      * 清单String
@@ -74,4 +143,9 @@ public class BaseDecConstant {
      * 自定义 String
      */
     public static final String CUSTOM = "custom";
+
+    /**
+     * 手自动点位 String
+     */
+    public static final String MANUAL_AUTO_SET = "manualAutoSet";
 }

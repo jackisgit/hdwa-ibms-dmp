@@ -1,16 +1,20 @@
 package com.redxun.dmp.service;
 
 import cn.hutool.core.io.resource.ClassPathResource;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.Entity.param.RelationParam;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.utils.ExcelDisposeUtil;
 import com.redxun.dmp.clinet.TestRwdApi;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -26,6 +30,9 @@ import java.util.Map;
 public class LoadRelationService {
 
 
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
+
     /**
      * 加载关系数据
      *
@@ -36,13 +43,13 @@ public class LoadRelationService {
             OkHttpClient httpClient = new OkHttpClient();
             //存放关系数据集合，key为关系编码---value为此关系的数据
             Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
-
+            // 步骤开始时间
+            long startTime = System.currentTimeMillis();
             for (Map<String, String> map : loadRelModel()) {
                 //类型
-                String type = map.get("type");
+                String type = map.get(BaseDecConstant.TYPE);
                 //关系编码
-                String relCode = map.get("relCode");
-
+                String relCode = map.get(BaseDecConstant.REL_CODE);
                 //查询数据
                 JSONObject param = new JSONObject();
                 param.put(TestRwdApi.GRAPH_CODE, type);
@@ -73,6 +80,11 @@ public class LoadRelationService {
                 JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
                 relCodeToRelDataMap.put(relCode, pointArray);
             }
+
+            //写入缓存
+            redisTemplate.opsForValue().set("WD_Pj3413020010_relation", JSON.toJSONString(relCodeToRelDataMap));
+            // 输出步骤所用的时间
+            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) /1000+ " 秒");
             return relCodeToRelDataMap;
         } catch (Exception e) {
             e.printStackTrace();

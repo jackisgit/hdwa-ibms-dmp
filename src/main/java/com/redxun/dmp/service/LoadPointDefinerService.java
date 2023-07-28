@@ -1,5 +1,6 @@
 package com.redxun.dmp.service;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
@@ -11,6 +12,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -26,6 +28,9 @@ public class LoadPointDefinerService {
 
     @Autowired
     private LoadClassDefinerService loadClassDefinerService;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
     /**
      * 加载点位定义数据
@@ -80,20 +85,21 @@ public class LoadPointDefinerService {
 
                 //添加到集合
                 classToPointMap.put(code, pointArray);
-
                 response.close();
 
-                //返回几条条数据测试
-                fla++;
-                if (fla == 3) {
-                    return classToPointMap;
-                }
+                // TODO: 2023/7/26  写入一部分数据测试
+               /* fla++;
+                if (fla == 10) {
+                    //写入缓存
+                    redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
+                }*/
             }
-
+            //写入缓存
+            redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
             // 输出步骤所用的时间
-            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) + " 毫秒");
+            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) /1000+ " 秒");
 
-            return classToPointMap;
+            return null;
         } catch (Exception e) {
             e.printStackTrace();
         }

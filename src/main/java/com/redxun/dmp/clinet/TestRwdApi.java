@@ -52,7 +52,17 @@ public class TestRwdApi {
     public static final String OBJ_TYPE = "objType";
 
 
+    /**
+     * 名称string
+     */
+    public static final String NAME = "name";
+
+
+    /**
+     * 有效状态 string
+     */
     public static final String VALID = "valid";
+
 
 
     /**

@@ -2,6 +2,7 @@ package com.redxun.dmp.utils;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.Entity.scene.SceneDataObject;
 import com.redxun.dmp.Entity.scene.SceneObject;
 import com.redxun.dmp.Entity.scene.SceneProperty;
 import com.redxun.dmp.constant.BaseDecConstant;
@@ -15,6 +16,33 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * 动态接口工具类
  */
 public class BaseSecUtil {
+
+
+    /**
+     * 根据firstTag secondTag 解析成数值
+     *
+     * @param info
+     * @return
+     */
+    public static int getInfoTypeByTag(SceneDataObject info) {
+        String firstTag = info.get(BaseDecConstant.FIRST_TAG) == null ? null : (String) info.get(BaseDecConstant.FIRST_TAG).value_prim.value;
+        String secondTag = info.get(BaseDecConstant.SECOND_TAG) == null ? null : (String) info.get(BaseDecConstant.SECOND_TAG).value_prim.value;
+        if (firstTag != null) {
+            if (firstTag.contains(BaseDecConstant.RUN_PARAM)) {
+                return 1;
+            } else if (firstTag.contains(BaseDecConstant.EVENT_RECORD)) {
+                return 1;
+            } else if (firstTag.contains(BaseDecConstant.SET_PARAM)) {
+                if (secondTag != null && secondTag.contains(BaseDecConstant.SET_FEEDBACK_VALUE)) {
+                    return 1;
+                } else {
+                    return 2;
+                }
+            }
+        }
+        //其它就是静态参数，技术参数 等等
+        return 0;
+    }
 
     /**
      * 根据属性名称，基础对象 查询属性
@@ -210,201 +238,6 @@ public class BaseSecUtil {
             }
         }
     }
-
-    /**
-     *
-     * @param Repository
-     *//*
-    public static void RefreshRepository(RepositoryBase Repository) {
-        Repository.customobject2host = new ConcurrentHashMap<SceneObject, SceneProperty>();
-        Repository.attachproperty2host = new ConcurrentHashMap<SceneProperty, SceneProperty>();
-        Repository.property2customobject = new ConcurrentHashMap<SceneProperty, SceneObject>();
-        Repository.p2walker1 = new ConcurrentHashMap<SceneProperty, WalkerWrapper>();
-        Repository.p2walker2 = new ConcurrentHashMap<SceneProperty, WalkerList>();
-        RefreshObject(Repository, null, Repository.sceneObject, false, -1);
-    }
-
-    private static void RefreshObject(RepositoryBase Repository, SceneProperty parentSP, SceneObject so, boolean so_is_sai, int soIndex) {
-        if (parentSP != null) {
-            if (so_is_sai) {
-                Repository.staticobject2host.put(so, parentSP);
-                Repository.staticobject2index.put(so, soIndex);
-            } else {
-                Repository.customobject2host.put(so, parentSP);
-            }
-        }
-        for (SceneProperty sp : so.propertyList) {
-            RefreshProperty(Repository, so, null, sp, so_is_sai);
-        }
-    }
-
-    private static void RefreshProperty(RepositoryBase Repository, SceneObject parentSO, SceneProperty parentSP, SceneProperty sp,
-                                        boolean so_is_sai) {
-        if (parentSO != null) {
-            if (so_is_sai) {
-                Repository.property2staticobject.put(sp, parentSO);
-            } else {
-                Repository.property2customobject.put(sp, parentSO);
-            }
-        }
-        if (parentSP != null) {
-            Repository.attachproperty2host.put(sp, parentSP);
-        }
-        if (sp.query_attached != null) {
-            for (SceneProperty spInner : sp.query_attached) {
-                RefreshProperty(Repository, null, sp, spInner, false);
-            }
-        }
-        if (sp.custom_object != null) {
-            RefreshObject(Repository, sp, sp.custom_object, false, -1);
-        }
-        if (sp.static_array != null) {
-            for (int soIndex = 0; soIndex < sp.static_array.length; soIndex++) {
-                SceneObject SO = sp.static_array[soIndex];
-                RefreshObject(Repository, sp, SO, true, soIndex);
-            }
-        }
-    }*/
-
-    /* *//**
-     *
-     * @param Repository
-     * @return
-     * @throws Exception
-     *//*
-    public static List<List<SceneProperty>> computePrepare(BaseStorage baseStorageContainer) throws Exception {
-        // 调整顺序
-        List<SceneProperty> propertySecs = getPropertySecAll(baseStorageContainer.getBaseObjectSec());
-        // 检查语法
-        List<JSONException> exceptionList = new CopyOnWriteArrayList<>();
-
-        for (SceneProperty sec : propertySecs) {
-
-            if (sec.getPropertyValueType().equals(BaseDecConstant.STATIC)) {
-                JSONObject jsonSql = null;
-                try {
-                    jsonSql = JSON.parseObject(sec.getQuerySql());
-                } catch (Exception e) {
-                    JsonException jsonException = new JsonException(RequestPathUtil.getPropertyPath(baseStorageContainer, sec), "json查询语句出现",sec.getQuerySql());
-                    exceptionList.add(jsonException);
-                }
-                if (jsonSql != null) {
-                    String QueryType = (String) jsonSql.get("QueryType");
-                    if (QueryType != null) {
-                        if (QueryType.equals("expression")) {
-                            String expression = (String) jsonSql.get("expression");
-                            JSONObject CriteriaObject = (JSONObject) jsonSql.get("Criteria");
-                            try {
-                                List<JsonException> exceptionListInner = ExpressionUtil.buildAndPut(baseStorageContainer, sec, expression, CriteriaObject);
-                                exceptionList.addAll(exceptionListInner);
-                            } catch (Exception e) {
-                                ExceptionItem MyException = new ExceptionItem(RequestPathUtil.getPropertyPath(baseStorageContainer, sec),
-                                        "expression format error", expression);
-                                exceptionList.add(MyException);
-                            }
-                        }
-                    }
-                }
-            } else if (sec.propertyValueType.equals("deamon")) {
-                JSONObject sql_json = null;
-                try {
-                    sql_json = JSON.parseObject(sec.query_sql);
-                } catch (Exception e) {
-                    ExceptionItem MyException = new ExceptionItem(RequestPathUtil.getPropertyPath(Repository, sec), "json format error",
-                            sec.query_sql);
-                    exceptionList.add(MyException);
-                }
-                if (sql_json != null) {
-                }
-            } else if (sec.propertyValueType.equals("static")) {
-                if (sec.propertyValueSchema.equals("JSONObject")) {
-                } else if (sec.propertyValueSchema.equals("JSONArray")) {
-                } else {
-                    if (Repository.check_static_value_basic && (sec.static_value == null || sec.static_value.length() == 0)) {
-                        ExceptionItem MyException = new ExceptionItem(RequestPathUtil.getPropertyPath(Repository, sec), "static_value error",
-                                sec.static_value);
-                        exceptionList.add(MyException);
-                    }
-                }
-            }
-        }
-        if (exceptionList.size() > 0) {
-            throw new ExceptionWrapper(exceptionList);
-        }
-        log.debug("****************");
-        for (SceneProperty spInner : propertySecs) {
-            // 打印路径
-            {
-                String path = RequestPathUtil.getPropertyPath(Repository, spInner);
-                log.debug("getPropertyBefore:" + path);
-                // if (path.equals("基础对象-设备[2]-设备类型-状态统计[0]-数量")) {
-                // System.out.println();
-                // }
-            }
-            try {
-                List<SceneProperty> beforeList = CheckUtil.getPropertyBefore(Repository, spInner);
-                Repository.beforeDic.put(spInner, beforeList);
-                for (SceneProperty spInner2 : beforeList) {
-                    log.debug(RequestPathUtil.getPropertyPath(Repository, spInner2));
-                }
-            } catch (ExceptionItem e) {
-                exceptionList.add(e);
-            } catch (ExceptionWrapper e) {
-                exceptionList.addAll(e.itemList);
-            } catch (Exception e) {
-                log.error(e.getMessage(), e);
-                exceptionList.add(new ExceptionItem(RequestPathUtil.getPropertyPath(Repository, spInner), e.getMessage(), null));
-            }
-        }
-        if (exceptionList.size() > 0) {
-            throw new ExceptionWrapper(exceptionList);
-        }
-
-        Map<SceneProperty, Boolean> processedDic = new ConcurrentHashMap<SceneProperty, Boolean>();
-        List<List<SceneProperty>> spListList = new CopyOnWriteArrayList<List<SceneProperty>>();
-        while (true) {
-            int count_curr = 0;
-            List<SceneProperty> spInnerList = new CopyOnWriteArrayList<SceneProperty>();
-            for (SceneProperty spInner : propertySecs) {
-                if (processedDic.containsKey(spInner)) {
-                    continue;
-                }
-                List<SceneProperty> beforeList = Repository.beforeDic.get(spInner);
-                boolean all_finish = true;
-                for (SceneProperty sp_before : beforeList) {
-                    if (!processedDic.containsKey(sp_before)) {
-                        all_finish = false;
-                        break;
-                    }
-                }
-                if (all_finish) {
-                    count_curr++;
-                    spInnerList.add(spInner);
-                }
-            }
-            if (count_curr == 0) {
-                break;
-            }
-            spListList.add(spInnerList);
-            for (SceneProperty spInner : spInnerList) {
-                processedDic.put(spInner, true);
-            }
-        }
-        log.debug("****************************************************************");
-        for (List<SceneProperty> spInnerList : spListList) {
-            log.debug("********************************");
-            for (SceneProperty spInner2 : spInnerList) {
-                log.debug(RequestPathUtil.getPropertyPath(Repository, spInner2));
-                if (!Repository.property2SDV.containsKey(spInner2)) {
-                    Repository.property2SDV.put(spInner2, new CopyOnWriteArrayList<SceneDataValue>());
-                }
-            }
-            log.debug("********************************");
-        }
-        log.debug("****************************************************************");
-
-        return spListList;
-    }*/
 
 
     /**

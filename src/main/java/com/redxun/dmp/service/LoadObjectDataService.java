@@ -1,5 +1,6 @@
 package com.redxun.dmp.service;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.Entity.param.ClassDefinerParam;
@@ -10,6 +11,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
@@ -26,6 +28,9 @@ public class LoadObjectDataService {
 
     @Autowired
     private LoadClassDefinerService loadClassDataService;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
     /**
      * 查询对象数据
@@ -101,24 +106,22 @@ public class LoadObjectDataService {
                     responseBody = response.body().string();
                 }
                 JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
-
                 //添加到集合
                 classToObjectMap.put(code, pointArray);
-
                 response.close();
 
                 //返回几条条数据测试
                 //fla++;
-                //if (fla == 3) {
+                //if (fla == 10) {
                 //    return classToObjectMap;
                 //}
             }
 
+            redisTemplate.opsForValue().set("WD_Pj3413020010_object", JSON.toJSONString(classToObjectMap));
             // 输出步骤所用的时间
-            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) + " 毫秒");
+            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
 
             return classToObjectMap;
-
         } catch (Exception e) {
             e.printStackTrace();
         }

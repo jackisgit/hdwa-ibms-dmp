@@ -1,5 +1,7 @@
 package com.redxun.dmp.control;
 
+import com.redxun.dmp.Entity.repository.RepositoryImpl;
+import com.redxun.dmp.Entity.repository.RepositoryProject;
 import com.redxun.dmp.service.LoadPhysicalWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,6 +25,11 @@ public class LoadPhysicalWorldControl {
      */
     @PostMapping("/loadPhysicalWorld")
     public Object loadPhysicalWorld() {
-        return loadPhysicalWorldService.loadPhysicalWorld();
+        //项目信息
+        RepositoryProject repositoryProject = new RepositoryProject("WD", "Pj3413020010");
+        //数据仓库
+        RepositoryImpl repository = new RepositoryImpl(repositoryProject, false, false, 1, 1L);
+
+        return loadPhysicalWorldService.loadPhysicalWorld(repository);
     }
 }
