@@ -1,4 +1,4 @@
-package com.redxun.dmp.utils;
+package com.redxun.dmp.utils.fresh;
 
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.JSONReader;

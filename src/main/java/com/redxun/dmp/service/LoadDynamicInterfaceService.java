@@ -8,9 +8,9 @@ import com.redxun.dmp.Entity.repository.RepositoryImpl;
 import com.redxun.dmp.Entity.repository.RepositoryProject;
 import com.redxun.dmp.Entity.scene.SceneObject;
 import com.redxun.dmp.Entity.scene.SceneProperty;
-import com.redxun.dmp.utils.BaseSecUtil;
+import com.redxun.dmp.utils.fresh.BaseSecUtil;
 import com.redxun.dmp.utils.FastJsonUtil;
-import com.redxun.dmp.utils.JsonUtil;
+import com.redxun.dmp.utils.fresh.JsonUtil;
 import com.redxun.dmp.constant.BaseDecConstant;
 import org.springframework.stereotype.Service;
 

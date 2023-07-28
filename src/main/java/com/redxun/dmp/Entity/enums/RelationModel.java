@@ -1,4 +1,4 @@
-package com.redxun.dmp.Entity;
+package com.redxun.dmp.Entity.enums;
 
 import lombok.Data;
 import org.apache.commons.lang.StringUtils;
