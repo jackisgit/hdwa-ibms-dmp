@@ -39,7 +39,6 @@ public class LoadDynamicInterfaceService {
             }
             // 将 JSON 对象转换为 Java 实体类
             //SceneObject baseObjectSec = new Gson().fromJson(jsonObject.toJSONString(), SceneObject.class);
-            System.out.println();
             SceneObject baseObjectSec = new SceneObject();
             FastJsonUtil.Set_JavaObject(jsonObject, baseObjectSec);
             //基础

@@ -26,7 +26,7 @@ public class SceneDataValue {
 
     public SceneProperty rel_property;
 
-    public SceneDataObject value_object;
+    public SceneDataObject value_object ;
     public SceneDataSet value_array;
     public SceneDataPrimitive value_prim;
 
@@ -40,7 +40,7 @@ public class SceneDataValue {
 
     }
 
-    public SceneDataValue(RepositoryBase Repository, SceneDataObject parentObjectData, String myPropertyName, SceneProperty rel_property) {
+    public SceneDataValue(RepositoryBase repository, SceneDataObject parentObjectData, String myPropertyName, SceneProperty rel_property) {
         this.parentObjectData = parentObjectData;
         this.myPropertyName = myPropertyName;
         this.rel_property = rel_property;
@@ -48,8 +48,8 @@ public class SceneDataValue {
         if (this.rel_property != null) {
             if (this.rel_property.propertyValueType.equals("query") || this.rel_property.propertyValueType.equals("static")
                     || this.rel_property.propertyValueType.equals("deamon")) {
-                if (Repository.property2SDV_enable) {
-                    List<SceneDataValue> sdvList = Repository.property2SDV.get(this.rel_property);
+                if (repository.property2SDV_enable) {
+                    List<SceneDataValue> sdvList = repository.property2SDV.get(this.rel_property);
                     sdvList.add(this);
                 }
             }
@@ -61,14 +61,14 @@ public class SceneDataValue {
         if (this.rel_property != null) {
             if (this.rel_property.propertyValueType.equals("query")) {
             } else if (this.rel_property.propertyValueType.equals("custom")) {
-                this.value_object = new SceneDataObject(Repository, parentObjectData, myPropertyName, null, this.rel_property.custom_object, null,
+                this.value_object = new SceneDataObject(repository, parentObjectData, myPropertyName, null, this.rel_property.custom_object, null,
                         null);
                 this.finish = true;
             } else if (this.rel_property.propertyValueType.equals("static")) {
                 if (this.rel_property.propertyValueSchema.equals("JSONArray")) {
                     this.value_array = new SceneDataSet(false);
                     for (SceneObject SceneObject : this.rel_property.static_array) {
-                        SceneDataObject sdo = new SceneDataObject(Repository, null, null, this, SceneObject, this.rel_property.query_attached, null);
+                        SceneDataObject sdo = new SceneDataObject(repository, null, null, this, SceneObject, this.rel_property.query_attached, null);
                         this.value_array.set.add(sdo);
                     }
                     this.finish = true;

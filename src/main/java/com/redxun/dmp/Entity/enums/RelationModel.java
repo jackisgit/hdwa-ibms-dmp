@@ -15,17 +15,46 @@ import java.util.Set;
  */
 public enum RelationModel {
 
-    BD2FL("Bd2Fl", "建筑下的楼层", "ArchSubset", "building", "floor"),
-    BD2SP("Bd2Sp", "建筑下的空间", "ArchSubset", "building", "space"),
-    FL2SP("Fl2Sp", "楼层下的空间", "ArchSubset", "floor", "space"),
-    EQCTRL("EqCtrl", "设备控制设备", "MechCtrl", "equipment", "equipment"),
-    EQ2SP("Eq2Sp", "设备服务空间", "MechInArch", "equipment", "space"),
-    EQ2BD("Eq2Bd", "设备所在建筑", "MechInArch", "equipment", "building"),
-    EQ2FL("Eq2Fl", "设备所在楼层", "MechInArch", "equipment", "floor"),
-    SY2BD("Sy2Bd", "系统所在建筑", "MechInArch", "system", "building"),
-    SP2SY("Sp2Sy", "空间所属系统", "MechInArch", "space", "system"),
-    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment"),
-    SY2EQ("Sy2Eq", "系统下的设备", "MechSubset", "system", "equipment");
+    /**
+     *
+     */
+    BD2FL("Bd2Fl", "建筑下的楼层", "ArchSubset", "building", "floor", "", "所属建筑", "", "one"),
+    /**
+     *
+     */
+    BD2SP("Bd2Sp", "建筑下的空间", "ArchSubset", "building", "space", "", "所属建筑", "", "one"),
+    /**
+     *
+     */
+    FL2SP("Fl2Sp", "楼层下的空间", "ArchSubset", "floor", "space", "", "所属楼层", "n", "one"),
+    /**
+     *
+     */
+    SY2EQ("Sy2Eq", "系统下的设备", "MechSubset", "system", "equipment", "", "所属系统", "", "one"),
+    /**
+     *
+     */
+    EQ2SP("Eq2Sp", "设备所在空间", "MechInArch", "equipment", "space", "所在空间", "", "one", "n"),
+    /**
+     *
+     */
+    EQ2BD("Eq2Bd", "设备所在建筑", "MechInArch", "equipment", "building", "所在建筑", "", "one", ""),
+    /**
+     *
+     */
+    EQ2FL("Eq2Fl", "设备所在楼层", "MechInArch", "equipment", "floor", "所在楼层", "", "one", ""),
+    /**
+     *
+     */
+    SP2SY("Sp2Sy", "空间所属系统", "MechInArch", "space", "system", "所属系统", "被空间服务", "", ""),
+    /**
+     *
+     */
+    EQCTRL("EqCtrl", "设备控制设备", "MechCtrl", "equipment", "equipment", "控制设备", "被设备控制", "", ""),
+    /**
+     *
+     */
+    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment", "给设备供电", "被设备供电", "", "");
 
     /**
      * 关系编码
@@ -48,20 +77,32 @@ public enum RelationModel {
      */
     private String objTo;
     /**
-     *
+     * 主对象角度名称
      */
-    private String nameInTo;
+    private String fromName;
     /**
-     *
+     * 从对象角度名称
      */
-    private String multiplicityTo;
+    private String toName;
+    /**
+     * 主对象几对几关系
+     */
+    private String fromMultiple;
+    /**
+     * 从对象几对几关系
+     */
+    private String toMultiple;
 
-    RelationModel(String relCode, String relName, String graphCode, String objFrom, String objTo) {
+    RelationModel(String relCode, String relName, String graphCode, String objFrom, String objTo, String fromName, String toName, String fromMultiple, String toMultiple) {
         this.relCode = relCode;
         this.relName = relName;
         this.graphCode = graphCode;
         this.objFrom = objFrom;
         this.objTo = objTo;
+        this.fromName = fromName;
+        this.toName = toName;
+        this.fromMultiple = fromMultiple;
+        this.toMultiple = toMultiple;
     }
 
     /**
@@ -150,6 +191,39 @@ public enum RelationModel {
         return objTo;
     }
 
+    public void setFromName(String fromName) {
+        this.fromName = fromName;
+    }
+
+    public void setToName(String toName) {
+        this.toName = toName;
+    }
+
+    public String getFromName() {
+        return fromName;
+    }
+
+    public String getToName() {
+        return toName;
+    }
+
+    public String getFromMultiple() {
+        return fromMultiple;
+    }
+
+    public void setFromMultiple(String fromMultiple) {
+        this.fromMultiple = fromMultiple;
+    }
+
+    public String getToMultiple() {
+        return toMultiple;
+    }
+
+    public void setToMultiple(String toMultiple) {
+        this.toMultiple = toMultiple;
+    }
+
+
     @Data
     public static class Rel {
         /**
@@ -172,5 +246,21 @@ public enum RelationModel {
          * 从对象
          */
         private String objTo;
+        /**
+         * 主对象角度名称
+         */
+        private String fromName;
+        /**
+         * 从对象角度名称
+         */
+        private String toName;
+        /**
+         * 主对象几对几关系
+         */
+        private String fromMultiple;
+        /**
+         * 从对象几对几关系
+         */
+        private String toMultiple;
     }
 }

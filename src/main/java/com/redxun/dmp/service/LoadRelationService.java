@@ -5,10 +5,11 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.dmp.Entity.enums.RelationModel;
 import com.redxun.dmp.Entity.param.RelationParam;
-import com.redxun.dmp.constant.BaseDecConstant;
-import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
+import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -26,6 +27,7 @@ import java.util.Map;
  * @since 2023/7/24
  * 加载关系数据
  */
+@Slf4j
 @Service
 public class LoadRelationService {
 
@@ -45,11 +47,13 @@ public class LoadRelationService {
             Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
             // 步骤开始时间
             long startTime = System.currentTimeMillis();
-            for (Map<String, String> map : loadRelModel()) {
-                //类型
-                String type = map.get(BaseDecConstant.TYPE);
+            //关系模版
+            List<RelationModel.Rel> relList = RelationModel.listRelation();
+            for (RelationModel.Rel rel : relList) {
+                //图类型
+                String type = rel.getGraphCode();
                 //关系编码
-                String relCode = map.get(BaseDecConstant.REL_CODE);
+                String relCode = rel.getRelCode();
                 //查询数据
                 JSONObject param = new JSONObject();
                 param.put(TestRwdApi.GRAPH_CODE, type);
@@ -84,7 +88,7 @@ public class LoadRelationService {
             //写入缓存
             redisTemplate.opsForValue().set("WD_Pj3413020010_relation", JSON.toJSONString(relCodeToRelDataMap));
             // 输出步骤所用的时间
-            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) /1000+ " 秒");
+            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return relCodeToRelDataMap;
         } catch (Exception e) {
             e.printStackTrace();

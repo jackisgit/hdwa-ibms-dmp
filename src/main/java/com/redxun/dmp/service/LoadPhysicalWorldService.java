@@ -11,9 +11,10 @@ import com.redxun.dmp.Entity.scene.SceneDataSet;
 import com.redxun.dmp.Entity.scene.SceneDataValue;
 import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
-import com.redxun.dmp.utils.fresh.BaseSecUtil;
 import com.redxun.dmp.utils.RWDUtil;
+import com.redxun.dmp.utils.fresh.BaseSecUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * @author abao
@@ -50,7 +52,8 @@ public class LoadPhysicalWorldService {
         loadObjectArray(repository);
         loadRelationConfig(repository);
         loadRelationArray(repository);
-        return null;
+        loadRelationRef(repository);
+        return "物理世界数据加载完成";
     }
 
     /**
@@ -275,4 +278,68 @@ public class LoadPhysicalWorldService {
         log.warn("*****结束加载-物理世界-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
+
+    /**
+     * 加载关系引用数据
+     *
+     * @param repository
+     */
+    public void loadRelationRef(RepositoryImpl repository) {
+        long startTime = System.currentTimeMillis();
+        log.warn("*****开始加载-物理世界-关系引用数据");
+
+        try {
+            //添加关系属性名称
+            RelationModel.listRelation().forEach(rel -> {
+                //主对象数据
+                Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+                //从对象数据
+                Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+                //主对象角度有数据，添加属性名称
+                if (StringUtils.isNotEmpty(rel.getFromName())) {
+                    fromObjectMap.forEach((s, sdo) -> {
+                        //加入属性
+                        if (!sdo.value_object.containsKey(rel.getFromName())) {
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName(), null);
+                            tempSdv.value_array = new SceneDataSet(false);
+                            tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+
+                            sdo.value_object.put(rel.getFromName(), tempSdv);
+                        }
+                    });
+                }
+                //从对象角度有数据，添加属性名称
+                if (StringUtils.isNotEmpty(rel.getToName())) {
+                    toObjectMap.forEach((s, sdo) -> {
+                        //加入属性
+                        if (!sdo.value_object.containsKey(rel.getToName())) {
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName(), null);
+                            tempSdv.value_array = new SceneDataSet(false);
+                            tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+
+                            sdo.value_object.put(rel.getToName(), tempSdv);
+                        }
+                    });
+                }
+            });
+
+            // TODO: 2023/7/28  relValue 原来只有两个空间有数据，现在取消了次字段，目前是进不去的，先注释
+           /* RelationModel.listRelation().stream()
+                    //筛选有数据的
+                    .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
+                    .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
+                    .forEach(rel -> {
+                        //图例--relCode--object
+                        List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
+                        //主对象数据
+                        Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+                        //从对象数据
+                        Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+                    });*/
+
+        } catch (Exception e) {
+            log.error("加载-物理世界-关系引用数据-出现错误", e);
+        }
+        log.warn("*****结束加载-物理世界-关系引用数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+    }
 }
