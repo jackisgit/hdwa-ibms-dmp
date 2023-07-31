@@ -380,15 +380,10 @@ public class LoadPhysicalWorldService {
 
                     fromObjectMap.forEach((s, sdo) -> {
                         //前面添加的属性名称
-                        //SceneDataValue sdvFrom = sdo.value_object.get(rel.getFromName());
-                        //sdvFrom.value_object = sdo;
-
                         SceneDataObject sdvFrom = fromObjectMap.get(s);
                         SceneDataValue sdvFromItem = sdvFrom.value_object.get(rel.getFromName());
 
                         if (sdvFromItem.value_array != null) {
-                            //主对象是1，目前数据 满足条件的都是1
-                            //if (rel.getFromMultiple().equals(BaseDecConstant.ONE)) {  }
                             //主对象数据
                             SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + "-id", null);
                             tempSdv.value_prim = new SceneDataPrimitive();
@@ -413,20 +408,6 @@ public class LoadPhysicalWorldService {
                                 });
                             }
                             sdvFrom.value_object.put(rel.getFromName() + "-id", tempSdv);
-
-                         /*   else {
-                                SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + "-id清单", null);
-                                tempSdv.value_array = new SceneDataSet(true);
-                                tempSdv.value_array.singleValueSet = new CopyOnWriteArrayList<>();
-
-                                sdvFrom.value_array.set.forEach(tempSdo -> {
-                                    SceneDataValue tempSdv2 = new SceneDataValue(repository, null, null, null);
-                                    tempSdv2.value_prim = new SceneDataPrimitive();
-                                    tempSdv2.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
-                                    tempSdv.value_array.singleValueSet.add(tempSdv2);
-                                });
-                                sdo.value_object.put(rel.getFromName() + "-id清单", tempSdv);
-                            }*/
                         }
                     });
                 }
@@ -436,16 +417,12 @@ public class LoadPhysicalWorldService {
                     Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
                     toObjectMap.forEach((s, sdo) -> {
                         //前面添加的属性名称
-                        //SceneDataValue sdvTo = sdo.value_object.get(rel.getToName());
-                        //sdvTo.value_object = sdo;
                         SceneDataObject sdvTo = toObjectMap.get(s);
                         SceneDataValue sdvToItem = sdvTo.value_object.get(rel.getToName());
-
                         if (sdvToItem.value_array != null) {
                             //主对象数据
                             SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName() + "-id", null);
                             tempSdv.value_prim = new SceneDataPrimitive();
-
                             //只有一条数据
                             if (sdvToItem.value_array.set.size() == 1) {
                                 tempSdv.value_prim.value = sdvToItem.value_array.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).value_prim.value;
