@@ -67,6 +67,18 @@ public class BaseDecConstant {
 
 
     /**
+     * 主对象 string
+     */
+    public static final String OBJ_FROM = "objFrom";
+
+
+    /**
+     * 从对象 string
+     */
+    public static final String OBJ_TO = "objTo";
+
+
+    /**
      * secondTag String
      */
     public static final String SECOND_TAG = "secondTag";
@@ -148,4 +160,8 @@ public class BaseDecConstant {
      * 手自动点位 String
      */
     public static final String MANUAL_AUTO_SET = "manualAutoSet";
+    /**
+     * one String
+     */
+    public static final String ONE = "one";
 }

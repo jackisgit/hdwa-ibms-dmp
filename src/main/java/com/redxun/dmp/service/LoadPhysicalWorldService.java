@@ -19,8 +19,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.math.BigInteger;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -212,22 +215,32 @@ public class LoadPhysicalWorldService {
             Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<>(16);
             Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<>(16);
             //解析保存数据
-            relationArray.forEach((relCode, data) -> {
-                SceneDataSet sceneDataSet = new SceneDataSet(false);
+            //外层图例
+            RelationModel.listGraphCode().forEach(s -> {
                 Map<String, SceneDataSet> tempMap = new HashMap<>(16);
-                sceneDataSet.set = RWDUtil.array2SDOList((JSONArray) data);
-                tempMap.put(relCode, sceneDataSet);
-                //取得图例编码
-                String graphCode = RelationModel.getRelation(relCode).getGraphCode();
-                relationArrayDic.put(graphCode, tempMap);
-                graphCodeDic.put(graphCode, sceneDataSet);
+                SceneDataSet graphCodeSet = new SceneDataSet(false);
+                //内存关系编码
+                relationArray.forEach((relCode, data) -> {
 
-                //不存在先实例避免报错
-                if (!relCodeDic.containsKey(relCode)) {
-                    relCodeDic.put(relCode, new SceneDataSet(false));
-                }
-                relCodeDic.get(relCode).set.addAll(sceneDataSet.set);
-                repository.relationAll.set.addAll(sceneDataSet.set);
+                    if (!(Objects.requireNonNull(RelationModel.getRelation(relCode))).getGraphCode().equals(s)) {
+                        return;
+                    }
+
+                    SceneDataSet sds = new SceneDataSet(false);
+                    sds.set = RWDUtil.array2SDOList((JSONArray) data);
+
+                    tempMap.put(relCode, sds);
+                    graphCodeSet.set.addAll(sds.set);
+
+                    //不存在先实例避免报错
+                    if (!relCodeDic.containsKey(relCode)) {
+                        relCodeDic.put(relCode, new SceneDataSet(false));
+                    }
+                    relCodeDic.get(relCode).set.addAll(sds.set);
+                    repository.relationAll.set.addAll(sds.set);
+                });
+                relationArrayDic.put(s, tempMap);
+                graphCodeDic.put(s, graphCodeSet);
             });
 
             repository.relationArrayDic = relationArrayDic;
@@ -323,20 +336,140 @@ public class LoadPhysicalWorldService {
                 }
             });
 
-            // TODO: 2023/7/28  relValue 原来只有两个空间有数据，现在取消了次字段，目前是进不去的，先注释
-           /* RelationModel.listRelation().stream()
+            //添加关系属性值
+            RelationModel.listRelation().stream()
                     //筛选有数据的
                     .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
                     .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
                     .forEach(rel -> {
                         //图例--relCode--object
                         List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
-                        //主对象数据
+                        //主对象数据集合
                         Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
-                        //从对象数据
+                        //从对象数据集合
                         Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
-                    });*/
 
+                        sdoList.forEach(tempSdo -> {
+                            //根据主对象id查找主对象数据
+                            SceneDataObject objFrom = fromObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_FROM).value_prim.value.toString());
+                            //根据从对象id查找从对象数据
+                            SceneDataObject objTo = toObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_TO).value_prim.value.toString());
+
+                            if (objFrom == null || objTo == null) {
+                                return;
+                            }
+                            //主对象属性添加从对象id
+                            if (StringUtils.isNotEmpty(rel.getFromName())) {
+                                SceneDataValue tempSdv = objFrom.value_object.get(rel.getFromName());
+                                tempSdv.value_array.set.add(objTo);
+                            }
+
+                            //从对象属性添加主对象id
+                            if (StringUtils.isNotEmpty(rel.getToName())) {
+                                SceneDataValue tempSdv = objTo.value_object.get(rel.getToName());
+                                tempSdv.value_array.set.add(objFrom);
+                            }
+                        });
+                    });
+
+            RelationModel.listRelation().forEach(rel -> {
+                //主对象
+                if (StringUtils.isNotBlank(rel.getFromName()) && StringUtils.isNotBlank(rel.getFromMultiple())) {
+                    //主对象数据
+                    Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+
+                    fromObjectMap.forEach((s, sdo) -> {
+                        //前面添加的属性名称
+                        //SceneDataValue sdvFrom = sdo.value_object.get(rel.getFromName());
+                        //sdvFrom.value_object = sdo;
+
+                        SceneDataObject sdvFrom = fromObjectMap.get(s);
+                        SceneDataValue sdvFromItem = sdvFrom.value_object.get(rel.getFromName());
+
+                        if (sdvFromItem.value_array != null) {
+                            //主对象是1，目前数据 满足条件的都是1
+                            //if (rel.getFromMultiple().equals(BaseDecConstant.ONE)) {  }
+                            //主对象数据
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + "-id", null);
+                            tempSdv.value_prim = new SceneDataPrimitive();
+
+                            //只有一条数据
+                            if (sdvFromItem.value_array.set.size() == 1) {
+                                tempSdv.value_prim.value = sdvFromItem.value_array.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).value_prim.value;
+                            }
+                            //多条数据
+                            else if (sdvFromItem.value_array.set.size() > 1) {
+                                //从对象数据列表
+                                sdvFromItem.value_array.set.forEach(tempSdo -> {
+                                    //赋值
+                                    if (tempSdv.value_prim.value == null) {
+                                        tempSdv.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
+                                    } else {
+                                        //说明有多个关系
+                                        if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
+                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + tempSdv.value_object.get(BaseDecConstant.ID) + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                        }
+                                    }
+                                });
+                            }
+                            sdvFrom.value_object.put(rel.getFromName() + "-id", tempSdv);
+
+                         /*   else {
+                                SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + "-id清单", null);
+                                tempSdv.value_array = new SceneDataSet(true);
+                                tempSdv.value_array.singleValueSet = new CopyOnWriteArrayList<>();
+
+                                sdvFrom.value_array.set.forEach(tempSdo -> {
+                                    SceneDataValue tempSdv2 = new SceneDataValue(repository, null, null, null);
+                                    tempSdv2.value_prim = new SceneDataPrimitive();
+                                    tempSdv2.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
+                                    tempSdv.value_array.singleValueSet.add(tempSdv2);
+                                });
+                                sdo.value_object.put(rel.getFromName() + "-id清单", tempSdv);
+                            }*/
+                        }
+                    });
+                }
+                //从对象
+                if (StringUtils.isNotBlank(rel.getToName()) && StringUtils.isNotBlank(rel.getToMultiple())) {
+                    //主对象数据
+                    Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+                    toObjectMap.forEach((s, sdo) -> {
+                        //前面添加的属性名称
+                        //SceneDataValue sdvTo = sdo.value_object.get(rel.getToName());
+                        //sdvTo.value_object = sdo;
+                        SceneDataObject sdvTo = toObjectMap.get(s);
+                        SceneDataValue sdvToItem = sdvTo.value_object.get(rel.getToName());
+
+                        if (sdvToItem.value_array != null) {
+                            //主对象数据
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName() + "-id", null);
+                            tempSdv.value_prim = new SceneDataPrimitive();
+
+                            //只有一条数据
+                            if (sdvToItem.value_array.set.size() == 1) {
+                                tempSdv.value_prim.value = sdvToItem.value_array.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).value_prim.value;
+                            }
+                            //多条数据
+                            else if (sdvToItem.value_array.set.size() > 1) {
+                                //从对象数据列表
+                                sdvToItem.value_array.set.forEach(tempSdo -> {
+                                    //赋值
+                                    if (tempSdv.value_prim.value == null) {
+                                        tempSdv.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
+                                    } else {
+                                        //说明有多个关系
+                                        if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
+                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + tempSdv.value_object.get(BaseDecConstant.ID) + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                        }
+                                    }
+                                });
+                            }
+                            sdvTo.value_object.put(rel.getToName() + "-id", tempSdv);
+                        }
+                    });
+                }
+            });
         } catch (Exception e) {
             log.error("加载-物理世界-关系引用数据-出现错误", e);
         }

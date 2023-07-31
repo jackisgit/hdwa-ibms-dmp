@@ -150,6 +150,18 @@ public enum RelationModel {
         return objType;
     }
 
+    /**
+     * @return
+     * @description 获取图例列表
+     */
+    public static Set<String> listGraphCode() {
+        Set<String> graphCodeList = new HashSet<>();
+        for (RelationModel relation : RelationModel.values()) {
+            graphCodeList.add(relation.getGraphCode());
+        }
+        return graphCodeList;
+    }
+
 
     public String getRelCode() {
         return relCode;
@@ -237,7 +249,7 @@ public enum RelationModel {
         /**
          * 图类型
          */
-        private String graphCode;
+        private String GraphCode;
         /**
          * 主对象
          */
