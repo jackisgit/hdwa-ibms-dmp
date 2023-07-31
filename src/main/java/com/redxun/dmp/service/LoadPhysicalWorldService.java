@@ -302,76 +302,8 @@ public class LoadPhysicalWorldService {
         log.warn("*****开始加载-物理世界-关系引用数据");
 
         try {
-            //添加关系属性名称
-            RelationModel.listRelation().forEach(rel -> {
-                //主对象数据
-                Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
-                //从对象数据
-                Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
-                //主对象角度有数据，添加属性名称
-                if (StringUtils.isNotEmpty(rel.getFromName())) {
-                    fromObjectMap.forEach((s, sdo) -> {
-                        //加入属性
-                        if (!sdo.value_object.containsKey(rel.getFromName())) {
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName(), null);
-                            tempSdv.value_array = new SceneDataSet(false);
-                            tempSdv.value_array.set = new CopyOnWriteArrayList<>();
-
-                            sdo.value_object.put(rel.getFromName(), tempSdv);
-                        }
-                    });
-                }
-                //从对象角度有数据，添加属性名称
-                if (StringUtils.isNotEmpty(rel.getToName())) {
-                    toObjectMap.forEach((s, sdo) -> {
-                        //加入属性
-                        if (!sdo.value_object.containsKey(rel.getToName())) {
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName(), null);
-                            tempSdv.value_array = new SceneDataSet(false);
-                            tempSdv.value_array.set = new CopyOnWriteArrayList<>();
-
-                            sdo.value_object.put(rel.getToName(), tempSdv);
-                        }
-                    });
-                }
-            });
-
-            //添加关系属性值
-            RelationModel.listRelation().stream()
-                    //筛选有数据的
-                    .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
-                    .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
-                    .forEach(rel -> {
-                        //图例--relCode--object
-                        List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
-                        //主对象数据集合
-                        Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
-                        //从对象数据集合
-                        Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
-
-                        sdoList.forEach(tempSdo -> {
-                            //根据主对象id查找主对象数据
-                            SceneDataObject objFrom = fromObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_FROM).value_prim.value.toString());
-                            //根据从对象id查找从对象数据
-                            SceneDataObject objTo = toObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_TO).value_prim.value.toString());
-
-                            if (objFrom == null || objTo == null) {
-                                return;
-                            }
-                            //主对象属性添加从对象id
-                            if (StringUtils.isNotEmpty(rel.getFromName())) {
-                                SceneDataValue tempSdv = objFrom.value_object.get(rel.getFromName());
-                                tempSdv.value_array.set.add(objTo);
-                            }
-
-                            //从对象属性添加主对象id
-                            if (StringUtils.isNotEmpty(rel.getToName())) {
-                                SceneDataValue tempSdv = objTo.value_object.get(rel.getToName());
-                                tempSdv.value_array.set.add(objFrom);
-                            }
-                        });
-                    });
-
+            addProperName(repository);
+            addProperValue(repository);
             RelationModel.listRelation().forEach(rel -> {
                 //主对象
                 if (StringUtils.isNotBlank(rel.getFromName()) && StringUtils.isNotBlank(rel.getFromMultiple())) {
@@ -385,7 +317,7 @@ public class LoadPhysicalWorldService {
 
                         if (sdvFromItem.value_array != null) {
                             //主对象数据
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + "-id", null);
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + BaseDecConstant.ID2, null);
                             tempSdv.value_prim = new SceneDataPrimitive();
 
                             //只有一条数据
@@ -421,7 +353,7 @@ public class LoadPhysicalWorldService {
                         SceneDataValue sdvToItem = sdvTo.value_object.get(rel.getToName());
                         if (sdvToItem.value_array != null) {
                             //主对象数据
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName() + "-id", null);
+                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName() + BaseDecConstant.ID2, null);
                             tempSdv.value_prim = new SceneDataPrimitive();
                             //只有一条数据
                             if (sdvToItem.value_array.set.size() == 1) {
@@ -451,5 +383,89 @@ public class LoadPhysicalWorldService {
             log.error("加载-物理世界-关系引用数据-出现错误", e);
         }
         log.warn("*****结束加载-物理世界-关系引用数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+    }
+
+
+    /**
+     * 添加关系属性名称
+     *
+     * @param repository
+     */
+    private void addProperName(RepositoryImpl repository) {
+        //添加关系属性名称
+        RelationModel.listRelation().forEach(rel -> {
+            //主对象数据
+            Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+            //从对象数据
+            Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+            //主对象角度有数据，添加属性名称
+            if (StringUtils.isNotEmpty(rel.getFromName())) {
+                fromObjectMap.forEach((s, sdo) -> {
+                    //加入属性
+                    if (!sdo.value_object.containsKey(rel.getFromName())) {
+                        SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName(), null);
+                        tempSdv.value_array = new SceneDataSet(false);
+                        tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+
+                        sdo.value_object.put(rel.getFromName(), tempSdv);
+                    }
+                });
+            }
+            //从对象角度有数据，添加属性名称
+            if (StringUtils.isNotEmpty(rel.getToName())) {
+                toObjectMap.forEach((s, sdo) -> {
+                    //加入属性
+                    if (!sdo.value_object.containsKey(rel.getToName())) {
+                        SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName(), null);
+                        tempSdv.value_array = new SceneDataSet(false);
+                        tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+
+                        sdo.value_object.put(rel.getToName(), tempSdv);
+                    }
+                });
+            }
+        });
+    }
+
+    /**
+     * 添加关系属性值
+     *
+     * @param repository
+     */
+    private void addProperValue(RepositoryImpl repository) {
+        RelationModel.listRelation().stream()
+                //筛选有数据的
+                .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
+                .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
+                .forEach(rel -> {
+                    //图例--relCode--object
+                    List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
+                    //主对象数据集合
+                    Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+                    //从对象数据集合
+                    Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+
+                    sdoList.forEach(tempSdo -> {
+                        //根据主对象id查找主对象数据
+                        SceneDataObject objFrom = fromObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_FROM).value_prim.value.toString());
+                        //根据从对象id查找从对象数据
+                        SceneDataObject objTo = toObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_TO).value_prim.value.toString());
+
+                        if (objFrom == null || objTo == null) {
+                            return;
+                        }
+                        //主对象属性添加从对象id
+                        if (StringUtils.isNotEmpty(rel.getFromName())) {
+                            SceneDataValue tempSdv = objFrom.value_object.get(rel.getFromName());
+                            tempSdv.value_array.set.add(objTo);
+                        }
+
+                        //从对象属性添加主对象id
+                        if (StringUtils.isNotEmpty(rel.getToName())) {
+                            SceneDataValue tempSdv = objTo.value_object.get(rel.getToName());
+                            tempSdv.value_array.set.add(objFrom);
+                        }
+                    });
+                });
     }
 }

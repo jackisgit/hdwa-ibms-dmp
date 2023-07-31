@@ -27,6 +27,10 @@ public class BaseDecConstant {
      * idString
      */
     public static final String ID = "id";
+    /**
+     * -id string
+     */
+    public static final String ID2 = "-id";
 
     /**
      * code String
