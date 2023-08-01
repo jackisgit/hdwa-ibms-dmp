@@ -5,6 +5,7 @@ import lombok.Data;
 /**
  * @author abao
  * @since 2023/7/25
+ * 场景属性
  */
 @Data
 public class SceneProperty {

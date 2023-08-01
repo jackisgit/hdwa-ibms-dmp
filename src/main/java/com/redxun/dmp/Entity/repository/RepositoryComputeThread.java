@@ -1,6 +1,6 @@
 package com.redxun.dmp.Entity.repository;
 
-import com.redxun.dmp.utils.ComputeUtil;
+import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import com.redxun.dmp.utils.PathUtil;
 import com.redxun.dmp.utils.WaitItem;
 import lombok.extern.slf4j.Slf4j;
@@ -70,7 +70,7 @@ public class RepositoryComputeThread extends Thread {
                     compute_lag += currTime.getTime() - (WaitItem.sdv.last_compute_time.getTime() + this.interval);
                 }
                 log.debug("compute: " + PathUtil.getDataPath(WaitItem.sdv));
-                boolean computeValueChanged = ComputeUtil.computeProperty(Repository, WaitItem.sdv);
+                boolean computeValueChanged = CalculateApiJsonUtil.calculateProperty(Repository, WaitItem.sdv);
                 if (computeValueChanged) {
                     Repository.ComputeOccur(WaitItem.sdv);
                     Repository.addWaitCompute(WaitItem.sdv);

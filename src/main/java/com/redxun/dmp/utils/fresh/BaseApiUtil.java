@@ -15,8 +15,67 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * @since 2023/7/24
  * 动态接口工具类
  */
-public class BaseSecUtil {
+public class BaseApiUtil {
 
+    /**
+     * 获取下级所有非custom自定义类型的对象
+     * @param object
+     * @return
+     */
+    public static List<SceneProperty> getPropertyListBy(SceneObject object) {
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
+        for (SceneProperty property : object.propertyList) {
+            result.addAll(getPropertyListBy(property));
+        }
+        return result;
+    }
+
+    /**
+     * 获取下级所有非custom自定义类型的属性
+     * @param property
+     * @return
+     */
+    public static List<SceneProperty> getPropertyListBy(SceneProperty property) {
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
+        switch (property.propertyValueType) {
+            case BaseDecConstant.STATIC:
+                result.add(property);
+                if (property.propertyValueSchema.equals(BaseDecConstant.JSONARRAY)) {
+                    if (property.static_array == null) {
+                        property.static_array = new SceneObject[0];
+                    }
+                    for (SceneObject object : property.static_array) {
+                        result.addAll(getPropertyListBy(object));
+                    }
+                    if (property.query_attached != null) {
+                        for (SceneProperty spInner : property.query_attached) {
+                            result.addAll(getPropertyListBy(spInner));
+                        }
+                    }
+                }
+                break;
+            case BaseDecConstant.QUERY:
+                result.add(property);
+                if (property.query_attached != null) {
+                    for (SceneProperty spInner : property.query_attached) {
+                        result.addAll(getPropertyListBy(spInner));
+                    }
+                }
+                break;
+            case BaseDecConstant.CUSTOM:
+                if (property.custom_object == null) {
+                    property.custom_object = new SceneObject();
+                }
+                result = getPropertyListBy(property.custom_object);
+                break;
+            case BaseDecConstant.DEAMON:
+                result.add(property);
+                break;
+
+            default:
+        }
+        return result;
+    }
 
     /**
      * 根据firstTag secondTag 解析成数值

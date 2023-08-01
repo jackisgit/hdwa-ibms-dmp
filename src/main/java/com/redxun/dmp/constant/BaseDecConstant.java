@@ -151,9 +151,19 @@ public class BaseDecConstant {
     public static final String JSONARRAY = "JSONArray";
 
     /**
+     * JSONObject String
+     */
+    public static final String JSONOBJECT = "JSONObject";
+
+    /**
      * QUERY String
      */
     public static final String QUERY = "query";
+
+    /**
+     * DEAMON String
+     */
+    public static final String DEAMON = "deamon";
 
     /**
      * 自定义 String
@@ -164,8 +174,19 @@ public class BaseDecConstant {
      * 手自动点位 String
      */
     public static final String MANUAL_AUTO_SET = "manualAutoSet";
+
     /**
      * one String
      */
     public static final String ONE = "one";
+
+    /**
+     * QueryType String
+     */
+    public static final String QUERY_TYPE = "QueryType";
+    /**
+     * expression String
+     */
+    public static final String EXPRESSION = "expression";
+
 }

@@ -7,6 +7,8 @@ import com.redxun.dmp.Entity.repository.RepositoryBase;
 import com.redxun.dmp.Entity.scene.SceneObject;
 import com.redxun.dmp.Entity.scene.SceneProperty;
 import com.redxun.dmp.exception.ExceptionItem;
+import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
+import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 
 import java.util.List;
 import java.util.Map;
@@ -39,8 +41,8 @@ public class CheckUtil {
 				Repository.sceneJSON = sceneJSON;
 			}
 			Repository.sceneObject = sceneObject;
-			ComputeUtil.RefreshRepository(Repository);
-			List<List<SceneProperty>> spListList = ComputeUtil.computePrepare(Repository);
+			AnalysisApiJsonUtil.analysisMain(Repository);
+			List<List<SceneProperty>> spListList = CalculateApiJsonUtil.calculateProperty(Repository);
 			result.put("Result", "success");
 			return result;
 		} catch (ExceptionWrapper e) {

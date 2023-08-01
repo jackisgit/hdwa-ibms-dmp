@@ -12,7 +12,7 @@ import com.redxun.dmp.Entity.scene.SceneDataValue;
 import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.utils.RWDUtil;
-import com.redxun.dmp.utils.fresh.BaseSecUtil;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -148,7 +148,7 @@ public class LoadPhysicalWorldService {
                 SceneDataSet sceneDataSet = new SceneDataSet(false);
                 infoArray.set.forEach(tempInfo -> {
                     //查看类型
-                    if (BaseSecUtil.getInfoTypeByTag(tempInfo) != 0) {
+                    if (BaseApiUtil.getInfoTypeByTag(tempInfo) != 0) {
                         sceneDataSet.setColChange(tempInfo.get(BaseDecConstant.CODE).value_prim.value.toString());
                     }
                 });

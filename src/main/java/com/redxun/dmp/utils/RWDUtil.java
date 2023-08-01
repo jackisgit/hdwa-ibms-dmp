@@ -6,7 +6,7 @@ import com.redxun.dmp.Entity.scene.SceneDataObject;
 import com.redxun.dmp.Entity.scene.SceneDataPrimitive;
 import com.redxun.dmp.Entity.scene.SceneDataSet;
 import com.redxun.dmp.Entity.scene.SceneDataValue;
-import com.redxun.dmp.utils.fresh.BaseSecUtil;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -103,7 +103,7 @@ public class RWDUtil {
             if (!infoJSON.get("code").value_prim.value.equals(code)) {
                 continue;
             }
-            if (BaseSecUtil.getInfoTypeByTag(infoJSON) == 1) {
+            if (BaseApiUtil.getInfoTypeByTag(infoJSON) == 1) {
                 return true;
             }
         }
@@ -116,7 +116,7 @@ public class RWDUtil {
             if (!infoJSON.get("code").value_prim.value.equals(code)) {
                 continue;
             }
-            if (BaseSecUtil.getInfoTypeByTag(infoJSON) == 2) {
+            if (BaseApiUtil.getInfoTypeByTag(infoJSON) == 2) {
                 return true;
             }
         }
