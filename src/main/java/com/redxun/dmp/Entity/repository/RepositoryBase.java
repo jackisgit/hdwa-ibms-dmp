@@ -100,7 +100,7 @@ public class RepositoryBase {
     public Map<SceneProperty, List<SceneProperty>> beforeDic = new ConcurrentHashMap<>(16);
 
 
-    // deamon任务到点位清单
+    // TODO: 2023/8/2 无用后期考虑删除 
     public Map<SceneDataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<SceneDataValue, List<String>>();
 
 
@@ -150,7 +150,7 @@ public class RepositoryBase {
         return new ConcurrentHashMap<SceneDataPrimitive, String>();
     }
 
-    public SceneDataSet ParseSource( JSONObject descSet, String Source) {
+    public SceneDataSet parseSource(JSONObject descSet, String source) {
         return null;
     }
 

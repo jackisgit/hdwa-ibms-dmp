@@ -13,6 +13,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class AnalysisApiJsonUtil {
 
+    /**
+     * 解析入口
+     * @param repository
+     */
     public static void analysisMain(RepositoryBase repository) {
         repository.customobject2host = new ConcurrentHashMap<>(16);
         repository.attachproperty2host = new ConcurrentHashMap<>(16);

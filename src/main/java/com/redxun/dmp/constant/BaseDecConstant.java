@@ -188,5 +188,72 @@ public class BaseDecConstant {
      * expression String
      */
     public static final String EXPRESSION = "expression";
+    /**
+     * trend String
+     */
+    public static final String TREND = "trend";
+
+    /**
+     * curve String
+     */
+    public static final String CURVE = "curve";
+    /**
+     * ref String
+     */
+    public static final String REF = "ref";
+
+    /**
+     * int String
+     */
+    public static final String INT = "int";
+    /**
+     * double String
+     */
+    public static final String DOUBLE = "double";
+
+
+    /**
+     * rwd String
+     */
+    public static final String RWD = "rwd";
+
+    /**
+     * class String
+     */
+    public static final String CLASS = "class";
+
+
+    /**
+     * object String
+     */
+    public static final String OBJECT = "object";
+
+
+    /**
+     * equipment String
+     */
+    public static final String EQUIPMENT = "equipment";
+
+    /**
+     * system String
+     */
+    public static final String SYSTEM = "system";
+
+    /**
+     * space String
+     */
+    public static final String SPACE = "space";
+
+    /**
+     * info String
+     */
+    public static final String INFO = "info";
+
+
+    /**
+     * relation String
+     */
+    public static final String RELATION = "relation";
+
 
 }

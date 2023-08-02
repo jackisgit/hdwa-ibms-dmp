@@ -899,7 +899,7 @@ public class QueryUtil {
                 result = parseSetRef(Repository, sv, refString, QueryAssist, isSingleValueSet, false);
             } else {
                 //result = ParseApiUtil.parseSource(Repository,descSet, Source);
-                result = Repository.ParseSource(descSet, Source);
+                result = Repository.parseSource(descSet, Source);
                 if (QueryAssist.rowChangeNeed) {
                     QueryAssist.rowFactor.rowChange.put(result, true);
                     for (String col : QueryAssist.colChangeNeed.keySet()) {

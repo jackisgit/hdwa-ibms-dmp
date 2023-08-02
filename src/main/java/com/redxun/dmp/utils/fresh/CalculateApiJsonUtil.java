@@ -224,6 +224,7 @@ public class CalculateApiJsonUtil {
             sceneProperties.forEach(property -> {
                 List<SceneDataValue> sdvList = repositoryBase.property2SDV.get(property);
 
+                // TODO: 2023/8/2 if不进来
                 if (repositoryBase.use_thread) {
                     itemList.addAll(sdvList);
                 } else {
@@ -254,9 +255,10 @@ public class CalculateApiJsonUtil {
                 }
             });
 
+            // TODO: 2023/8/2 不进来
             if (repositoryBase.use_thread) {
                 repositoryBase.log_step_begin(step[0], sceneProperties.size(), itemList.size());
-                //log.warn("ComputeStep:" + "\t" + (step[0]++) + "\t" + sceneProperties.size() + "\t" + itemList.size());
+                log.warn("ComputeStep:" + "\t" + (step[0]++) + "\t" + sceneProperties.size() + "\t" + itemList.size());
                 CountDownLatch cdl = new CountDownLatch(itemList.size());
                 for (SceneDataValue sdv : itemList) {
                     executor.execute(new ComputeThread(repositoryBase, sdv, cdl));
@@ -285,156 +287,144 @@ public class CalculateApiJsonUtil {
     /**
      * 计算属性
      *
-     * @param Repository
+     * @param repositoryBase
      * @param sv
      * @return
      * @throws Exception
      */
-    public static boolean calculateProperty(RepositoryBase Repository, SceneDataValue sv) throws Exception {
+    public static boolean calculateProperty(RepositoryBase repositoryBase, SceneDataValue sv) throws Exception {
         boolean computeValueChanged = false;
-        String svPath = PathUtil.getDataPath(sv);
+        // TODO: 2023/8/2 打印
+        //String svPath = PathUtil.getDataPath(sv);
         //log.warn("calculateProperty: " + svPath);
         // if (svPath.equals("基础.产品模块.[ktmd].管理对象.[xinfengji].清单")) {
         // System.out.println();
         // }
         SceneDataObject objectData = sv.parentObjectData;
         SceneProperty sceneProperty = sv.rel_property;
-        if (sceneProperty.propertyValueType.equals("static")) {
-            if (sv.rel_property.propertyValueSchema.equals("JSONObject")) {
-                sv.finish = true;
-            } else if (sv.rel_property.propertyValueSchema.equals("JSONArray")) {
-                boolean finish = true;
-                for (SceneDataObject sdbInner : sv.value_array.set) {
-                    if (sdbInner != null) {
-                        SceneDataObject SODInner = (SceneDataObject) sdbInner;
-                        for (String keySOD : SODInner.keySet()) {
-                            SceneDataValue SVInner = SODInner.get(keySOD);
-                            if (!SVInner.finish) {
-                                finish = false;
+        switch (sceneProperty.propertyValueType) {
+            case BaseDecConstant.STATIC:
+                if (sv.rel_property.propertyValueSchema.equals(BaseDecConstant.JSONOBJECT)) {
+                    sv.finish = true;
+                } else if (sv.rel_property.propertyValueSchema.equals(BaseDecConstant.JSONARRAY)) {
+                    boolean finish = true;
+                    for (SceneDataObject sdbInner : sv.value_array.set) {
+                        if (sdbInner != null) {
+                            for (String temp : sdbInner.keySet()) {
+                                SceneDataValue sdv = sdbInner.get(temp);
+                                if (!sdv.finish) {
+                                    finish = false;
+                                    break;
+                                }
+                            }
+                            if (!finish) {
                                 break;
                             }
                         }
-                        if (!finish) {
-                            break;
+                    }
+                    if (finish) {
+                        sv.finish = true;
+                    }
+                } else {
+                    sv.value_prim = new SceneDataPrimitive();
+                    sv.value_prim.value = QueryUtil.parse_static(sceneProperty.propertyValueSchema, sceneProperty.static_value);
+                    sv.value_prim.change = false;
+                    sv.finish = true;
+                }
+                break;
+            case BaseDecConstant.QUERY:
+                sv.lock.lock();
+                try {
+                    computeValueChanged = calculatePropertyQuery(repositoryBase, sceneProperty, sv);
+                } finally {
+                    sv.lock.unlock();
+                }
+                break;
+            case BaseDecConstant.CUSTOM:
+                if (sv.value_object == null) {
+                    sv.value_object = new SceneDataObject(repositoryBase, objectData, sceneProperty.propertyName, null, sceneProperty.custom_object, null, null);
+                }
+                break;
+            // TODO: 2023/8/2 云端无处类型可以考虑后续删掉
+            case BaseDecConstant.DEAMON:
+                JSONObject sqlJson = (JSONObject) JSON.parse(sceneProperty.query_sql);
+                String queryType = (String) sqlJson.get(BaseDecConstant.QUERY_TYPE);
+                if (queryType.endsWith(BaseDecConstant.TREND)) {
+                    if (sv.value_prim == null) {
+                        sv.value_prim = new SceneDataPrimitive();
+                        sv.value_prim.value = 0;
+                        sv.value_prim.change = true;
+                    }
+                } else if (queryType.endsWith(BaseDecConstant.CURVE)) {
+                    if (sv.value_array == null) {
+                        sv.value_array = new SceneDataSet(false);
+                        sv.value_array.setRowChange(true);
+                    }
+                }
+                JSONObject criteria = (JSONObject) sqlJson.get(BaseDecConstant.CRITERIA);
+                List<String> pointList = new CopyOnWriteArrayList<>();
+                for (String key : criteria.keySet()) {
+                    JSONObject criteriaItemValue = (JSONObject) criteria.get(key);
+                    String refString = (String) criteriaItemValue.get(BaseDecConstant.REF);
+                    SceneDataSet sdvList = QueryUtil.parseSetRef(repositoryBase, sv, refString, new QueryAssist(), false, true);
+                    for (SceneDataValue sdvInner : sdvList.singleValueSet) {
+                        ConcurrentHashMap<SceneDataPrimitive, String> sdv2point = repositoryBase.sdv2point();
+                        if (sdvInner != null && sdv2point.containsKey(sdvInner.value_prim)) {
+                            String point = sdv2point.get(sdvInner.value_prim);
+                            pointList.add(point);
                         }
                     }
                 }
-                if (finish) {
-                    sv.finish = true;
-                }
-            } else {
-                sv.value_prim = new SceneDataPrimitive();
-                sv.value_prim.value = QueryUtil.parse_static(sceneProperty.propertyValueSchema, sceneProperty.static_value);
-                sv.value_prim.change = false;
-                sv.finish = true;
-            }
-        } else if (sceneProperty.propertyValueType.equals("query")) {
-            sv.lock.lock();
-            try {
-                computeValueChanged = computeProperty_query(Repository, sceneProperty, sv);
-            } finally {
-                sv.lock.unlock();
-            }
-        } else if (sceneProperty.propertyValueType.equals("custom")) {
-            if (sv.value_object == null) {
-                sv.value_object = new SceneDataObject(Repository, objectData, sceneProperty.propertyName, null, sceneProperty.custom_object, null, null);
-            }
-        } else if (sceneProperty.propertyValueType.equals("deamon")) {
-            JSONObject sql_json = (JSONObject) JSON.parse(sceneProperty.query_sql);
-            String QueryType = (String) sql_json.get("QueryType");
-            if (QueryType.endsWith("trend")) {
-                if (sv.value_prim == null) {
-                    sv.value_prim = new SceneDataPrimitive();
-                    sv.value_prim.value = 0;
-                    sv.value_prim.change = true;
-                }
-            } else if (QueryType.endsWith("curve")) {
-                if (sv.value_array == null) {
-                    sv.value_array = new SceneDataSet(false);
-                    sv.value_array.setRowChange(true);
-                }
-            }
-            JSONObject Criteria = (JSONObject) sql_json.get("Criteria");
-            List<String> pointList = new CopyOnWriteArrayList<String>();
-            for (String key : Criteria.keySet()) {
-                JSONObject CriteriaItemValue = (JSONObject) Criteria.get(key);
-                String refString = (String) CriteriaItemValue.get("ref");
-                SceneDataSet sdvList = QueryUtil.parseSetRef(Repository, sv, refString, new QueryAssist(), false, true);
-                for (SceneDataValue sdvInner : sdvList.singleValueSet) {
-                    ConcurrentHashMap<SceneDataPrimitive, String> sdv2point = Repository.sdv2point();
-                    if (sdvInner != null && sdv2point.containsKey(sdvInner.value_prim)) {
-                        String point = sdv2point.get(sdvInner.value_prim);
-                        pointList.add(point);
-                    }
-                }
-            }
-            Repository.deamon_sdv2pointList.put(sv, pointList);
+                repositoryBase.deamon_sdv2pointList.put(sv, pointList);
+                break;
+
+            default:
         }
         sv.last_compute_time = new Date();
-
-        // 检查可变性与附加属性
-        boolean change = false;
-        if (sv.value_array == null && sv.value_object == null && sv.value_prim == null) {
-        } else if (sv.value_array != null && sv.value_object == null && sv.value_prim == null) {
-            change = sv.value_array.getRowChange();
-        } else if (sv.value_array == null && sv.value_object != null && sv.value_prim == null) {
-            change = sv.value_object.getRowChange();
-        } else if (sv.value_array == null && sv.value_object == null && sv.value_prim != null) {
-            change = sv.value_prim.change;
-        } else {
-            throw new Exception(svPath + "\t" + "存在多种值");
-        }
-        if (change) {
-            // 记录依赖项
-
-            if (sv.rel_property.query_attached != null && sv.rel_property.query_attached.length > 0) {
-                throw new Exception(svPath + "\t" + "是可变集合，不应该有附加属性");
-            }
-        }
-
         return computeValueChanged;
     }
 
-    private static boolean computeProperty_query(RepositoryBase Repository, SceneProperty sceneProperty, SceneDataValue sv) throws Exception {
+    /**
+     * 计算属性查询
+     * @param repositoryBase
+     * @param sceneProperty
+     * @param sv
+     * @return
+     * @throws Exception
+     */
+    private static boolean calculatePropertyQuery(RepositoryBase repositoryBase, SceneProperty sceneProperty, SceneDataValue sv) throws Exception {
         SceneDataObject objectData = sv.parentObjectData;
         boolean computeValueChanged = false;
         Object valueBeforeCompute = null;
-        if (Repository.enable_factor) {
+        if (repositoryBase.enable_factor) {
             valueBeforeCompute = sv.toJSON(true, 1);
         }
-        JSONObject sql_json = (JSONObject) JSON.parse(sceneProperty.query_sql);
-        QueryAssist QueryAssist = new QueryAssist(Repository.enable_factor);
-        Object queryResult = QueryUtil.query(Repository, sv, sql_json, QueryAssist);
-        if (QueryAssist.rowChangeNeed) {
-            sv.rowFactor = QueryAssist.rowFactor;
-            sv.colFactorMap = QueryAssist.colFactorMap;
-            Repository.dependency.add_compute(sv);
+        JSONObject sqlJson = (JSONObject) JSON.parse(sceneProperty.query_sql);
+        QueryAssist queryAssist = new QueryAssist(repositoryBase.enable_factor);
+        Object queryResult = QueryUtil.query(repositoryBase, sv, sqlJson, queryAssist);
+        if (queryAssist.rowChangeNeed) {
+            sv.rowFactor = queryAssist.rowFactor;
+            sv.colFactorMap = queryAssist.colFactorMap;
+            repositoryBase.dependency.add_compute(sv);
         }
-        if (sceneProperty.propertyValueSchema.equals("JSONObject")) {
-            // 清理Repository.dependency.sdv2Children
+        if (sceneProperty.propertyValueSchema.equals(BaseDecConstant.JSONOBJECT)) {
             if (sv.value_object != null) {
                 SceneDataObject sod = sv.value_object;
-                Repository.dependency.membership_delete(sod);
+                repositoryBase.dependency.membership_delete(sod);
             }
 
-            // 结果集的聚合选择等等
             SceneDataObject queryResultObject = null;
             if (queryResult instanceof SceneDataObject) {
                 queryResultObject = (SceneDataObject) queryResult;
             } else if (queryResult instanceof SceneDataSet) {
                 SceneDataSet queryResultArray = (SceneDataSet) queryResult;
-                if (queryResultArray.set.size() == 0) {
-                    // log.error(svPath + "\t" + "返回对象数量" + queryResultArray.set.size());
-                } else if (queryResultArray.set.size() == 1) {
+                if (queryResultArray.set.size() == 1) {
                     queryResultObject = queryResultArray.set.get(0);
-                } else {
-                    // log.error(svPath + "\t" + "返回对象数量" + queryResultArray.set.size() + "太多");
                 }
             }
             if (queryResultObject != null) {
-                // 往前找祖先
                 SceneDataObject arrayItemTmp = queryResultObject;
-                Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<String, Boolean>();
+                Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<>(16);
                 while (true) {
                     if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
                         break;
@@ -450,125 +440,133 @@ public class CalculateApiJsonUtil {
                     }
                     arrayItemTmp = arrayItemTmp.father;
                 }
-                SceneDataObject sod = new SceneDataObject(Repository, objectData, sceneProperty.propertyName, null, null, sceneProperty.query_attached, arrayItemTmp);
+                SceneDataObject sod = new SceneDataObject(repositoryBase, objectData, sceneProperty.propertyName, null, null, sceneProperty.query_attached, arrayItemTmp);
                 if (fatherReturnColumnMap.size() > 0) {
                     sod.fatherReturnColumnMap = fatherReturnColumnMap;
                 }
-                Repository.dependency.membership_add(arrayItemTmp, sod);
+                repositoryBase.dependency.membership_add(arrayItemTmp, sod);
                 sv.value_object = sod;
             } else {
                 sv.value_object = null;
             }
             if (sv.value_object != null) {
                 if (queryResult instanceof SceneDataObject) {
-                    queryResultObject = (SceneDataObject) queryResult;
                     sv.value_object.setRowChange(queryResultObject.getRowChange());
                     sv.value_object.setColChange(queryResultObject.getColChange());
-                } else if (queryResult instanceof SceneDataSet) {
+                } else {
                     SceneDataSet queryResultArray = (SceneDataSet) queryResult;
                     sv.value_object.setRowChange(queryResultArray.getRowChange());
                     sv.value_object.setColChange(queryResultArray.getColChange());
                 }
             }
-        } else if (sceneProperty.propertyValueSchema.equals("JSONArray")) {
-            // 清理Repository.dependency.sdv2Children
+        } else if (sceneProperty.propertyValueSchema.equals(BaseDecConstant.JSONARRAY)) {
             if (sv.value_array != null && !sv.value_array.isSingleValueSet && sv.value_array.set != null) {
                 for (int i = 0; i < sv.value_array.set.size(); i++) {
                     SceneDataObject sod = sv.value_array.set.get(i);
-                    Repository.dependency.membership_delete(sod);
+                    repositoryBase.dependency.membership_delete(sod);
                 }
             }
 
             SceneDataSet array = (SceneDataSet) queryResult;
-            if (array.isSingleValueSet) {
-                if (sv.value_array == null) {
-                    sv.value_array = new SceneDataSet(true);
-                }
-                sv.value_array.singleValueSet.clear();
-                for (int i = 0; i < array.singleValueSet.size(); i++) {
-                    SceneDataValue arrayItem = array.singleValueSet.get(i);
-                    SceneDataValue sod = new SceneDataValue(Repository, null, null, null);
-                    sod.value_prim = new SceneDataPrimitive();
-                    if (arrayItem == null || arrayItem.value_prim == null) {
-                        sod.value_prim.value = null;
-                    } else {
-                        sod.value_prim.value = arrayItem.value_prim.value;
+            if (array != null) {
+                if (array.isSingleValueSet) {
+                    if (sv.value_array == null) {
+                        sv.value_array = new SceneDataSet(true);
                     }
-                    sv.value_array.singleValueSet.add(sod);
-                }
-            } else {
-                if (sv.value_array == null) {
-                    sv.value_array = new SceneDataSet(false);
-                }
-                sv.value_array.set.clear();
-                for (int i = 0; i < array.set.size(); i++) {
-                    SceneDataObject arrayItem = array.set.get(i);
-                    // 往前找祖先
-                    SceneDataObject arrayItemTmp = arrayItem;
-                    Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<String, Boolean>();
-                    while (true) {
-                        if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
-                            break;
+                    sv.value_array.singleValueSet.clear();
+                    for (int i = 0; i < array.singleValueSet.size(); i++) {
+                        SceneDataValue arrayItem = array.singleValueSet.get(i);
+                        SceneDataValue sod = new SceneDataValue(repositoryBase, null, null, null);
+                        sod.value_prim = new SceneDataPrimitive();
+                        if (arrayItem == null || arrayItem.value_prim == null) {
+                            sod.value_prim.value = null;
+                        } else {
+                            sod.value_prim.value = arrayItem.value_prim.value;
                         }
-                        if (arrayItemTmp.father == null) {
-                            break;
-                        }
+                        sv.value_array.singleValueSet.add(sod);
+                    }
+                } else {
+                    if (sv.value_array == null) {
+                        sv.value_array = new SceneDataSet(false);
+                    }
+                    if (sv.value_array.set != null) {
+                        sv.value_array.set.clear();
+                    }
+                    for (int i = 0; i < array.set.size(); i++) {
+                        SceneDataObject arrayItemTmp = array.set.get(i);
+                        Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<String, Boolean>();
+                        while (true) {
+                            if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
+                                break;
+                            }
+                            if (arrayItemTmp.father == null) {
+                                break;
+                            }
 
-                        if (arrayItemTmp.fatherReturnColumnMap != null) {
-                            for (String frc : arrayItemTmp.fatherReturnColumnMap.keySet()) {
-                                fatherReturnColumnMap.put(frc, true);
+                            if (arrayItemTmp.fatherReturnColumnMap != null) {
+                                for (String frc : arrayItemTmp.fatherReturnColumnMap.keySet()) {
+                                    fatherReturnColumnMap.put(frc, true);
+                                }
+                            }
+                            arrayItemTmp = arrayItemTmp.father;
+                        }
+                        SceneDataObject sod = new SceneDataObject(repositoryBase, null, null, sv, null, sceneProperty.query_attached, arrayItemTmp);
+                        if (fatherReturnColumnMap.size() > 0) {
+                            sod.fatherReturnColumnMap = fatherReturnColumnMap;
+                        }
+                        repositoryBase.dependency.membership_add(arrayItemTmp, sod);
+                        boolean existKey = false;
+                        for (String keyName : KeywordUtil.keyProperty) {
+                            if (sod.containsKey(keyName)) {
+                                existKey = true;
+                                break;
                             }
                         }
-                        arrayItemTmp = arrayItemTmp.father;
-                    }
-                    SceneDataObject sod = new SceneDataObject(Repository, null, null, sv, null, sceneProperty.query_attached, arrayItemTmp);
-                    if (fatherReturnColumnMap.size() > 0) {
-                        sod.fatherReturnColumnMap = fatherReturnColumnMap;
-                    }
-                    Repository.dependency.membership_add(arrayItemTmp, sod);
-                    boolean exist_key = false;
-                    for (String keyName : KeywordUtil.keyProperty) {
-                        if (sod.containsKey(keyName)) {
-                            exist_key = true;
-                            break;
+                        if (!existKey) {
+                            String keyDefault = KeywordUtil.keyDefault();
+                            SceneDataValue keySsv = new SceneDataValue(repositoryBase, sod, keyDefault, null);
+                            keySsv.value_prim = new SceneDataPrimitive();
+                            keySsv.value_prim.value = UUID.randomUUID().toString().replaceAll("-", "");
+                            keySsv.value_prim.change = false;
+                            sod.put(keyDefault, keySsv);
                         }
+                        sv.value_array.set.add(sod);
                     }
-                    // 自动生成键
-                    if (!exist_key) {
-                        String keyDefault = KeywordUtil.keyDefault();
-                        SceneDataValue keySDV = new SceneDataValue(Repository, sod, keyDefault, null);
-                        keySDV.value_prim = new SceneDataPrimitive();
-                        keySDV.value_prim.value = UUID.randomUUID().toString().replaceAll("-", "");
-                        keySDV.value_prim.change = false;
-                        sod.put(keyDefault, keySDV);
-                    }
-                    sv.value_array.set.add(sod);
                 }
             }
-            sv.value_array.setRowChange(array.getRowChange());
-            sv.value_array.setColChange(array.getColChange());
-            //
-            sv.value_array.path = "ref:" + PathUtil.getDataPath(sv);
+            if (sv.value_array != null) {
+                if (array != null) {
+                    sv.value_array.setRowChange(array.getRowChange());
+                }
+            }
+            if (sv.value_array != null) {
+                if (array != null) {
+                    sv.value_array.setColChange(array.getColChange());
+                }
+            }
+            if (sv.value_array != null) {
+                sv.value_array.path = BaseDecConstant.REF + ":" + PathUtil.getDataPath(sv);
+            }
         } else {
             if (sv.value_prim == null) {
                 sv.value_prim = new SceneDataPrimitive();
             }
-            // 计算并放入objectData中
             if (queryResult instanceof SceneDataSet) {
                 SceneDataSet sdvListInner = (SceneDataSet) queryResult;
-                if (sdvListInner.singleValueSet.size() == 0) {
-                } else if (sdvListInner.singleValueSet.size() == 1) {
+                if (sdvListInner.singleValueSet.size() == 1) {
                     sv.value_prim.value = sdvListInner.singleValueSet.get(0).value_prim.value;
-                } else {
                 }
                 sv.value_prim.change = sdvListInner.getRowChange();
             } else {
                 SceneDataPrimitive sdp = (SceneDataPrimitive) queryResult;
-                sv.value_prim.value = sdp.value;
-                sv.value_prim.change = sdp.change;
+                if (sdp != null) {
+                    sv.value_prim.value = sdp.value;
+                }
+                if (sdp != null) {
+                    sv.value_prim.change = sdp.change;
+                }
             }
             if (sv.value_prim.change) {
-                // 需要向上影响ColChange
                 if (sv.parentObjectData.parentArrayData != null) {
                     if (!sv.parentObjectData.parentArrayData.value_array.getRowChange()) {
                         sv.parentObjectData.parentArrayData.value_array.setColChange(sv.myPropertyName);
@@ -579,12 +577,12 @@ public class CalculateApiJsonUtil {
                     }
                 }
             }
-            if (sceneProperty.propertyValueSchema.equals("int")) {
+            if (sceneProperty.propertyValueSchema.equals(BaseDecConstant.INT)) {
                 if (sv.value_prim.value != null) {
                     Object jt = sv.value_prim.value;
                     int jtValue;
                     if (jt instanceof Integer) {
-                        jtValue = ((Integer) jt).intValue();
+                        jtValue = (Integer) jt;
                     } else if (jt instanceof Long) {
                         jtValue = ((Long) jt).intValue();
                     } else if (jt instanceof Float) {
@@ -594,7 +592,7 @@ public class CalculateApiJsonUtil {
                     }
                     sv.value_prim.value = jtValue;
                 }
-            } else if (sceneProperty.propertyValueSchema.equals("double")) {
+            } else if (sceneProperty.propertyValueSchema.equals(BaseDecConstant.DOUBLE)) {
                 if (sv.value_prim.value != null) {
                     Object jt = sv.value_prim.value;
                     double jtValue;
@@ -605,15 +603,15 @@ public class CalculateApiJsonUtil {
                     } else if (jt instanceof Float) {
                         jtValue = ((Float) jt).doubleValue();
                     } else {
-                        jtValue = ((Double) jt).doubleValue();
+                        jtValue = (Double) jt;
                     }
                     sv.value_prim.value = jtValue;
                 }
             }
         }
         sv.finish = true;
-        Object valueAfterCompute = null;
-        if (Repository.enable_factor) {
+        Object valueAfterCompute;
+        if (repositoryBase.enable_factor) {
             valueAfterCompute = sv.toJSON(true, 1);
             computeValueChanged = !FastJsonCompareUtil.Instance().CompareObject(valueBeforeCompute, valueAfterCompute, true);
         }

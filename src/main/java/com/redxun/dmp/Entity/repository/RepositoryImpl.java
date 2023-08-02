@@ -3,6 +3,7 @@ package com.redxun.dmp.Entity.repository;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.Entity.scene.SceneDataObject;
 import com.redxun.dmp.Entity.scene.SceneDataSet;
+import com.redxun.dmp.constant.BaseDecConstant;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -124,7 +125,6 @@ public class RepositoryImpl extends RepositoryBase {
     public ConcurrentHashMap<String, ConcurrentHashMap<String, String>> info2point = new ConcurrentHashMap<String, ConcurrentHashMap<String, String>>();
 
 
-
     // 黑名单
     public JSONObject blacklistJSON = new JSONObject();
 
@@ -137,48 +137,66 @@ public class RepositoryImpl extends RepositoryBase {
         this.RepositoryProject = RepositoryProject;
     }
 
-    public SceneDataSet ParseSource(JSONObject descSet, String Source) {
+
+    /**
+     * 解析不同的查询类型
+     *
+     * @param object
+     * @param str
+     * @return
+     */
+    public SceneDataSet parseSource(JSONObject object, String str) {
         SceneDataSet result = null;
-        if (Source.equals("rwd")) {
-            String rwd = (descSet.get("rwd")).toString();
-            if (rwd.equals("class")) {
-                result = this.classArray;
-            } else if (rwd.equals("object")) {
-                if (descSet.containsKey("objType")) {
-                    String objType = (descSet.get("objType")).toString();
-                    if (objType.equals("equipment") || objType.equals("system") || objType.equals("space")) {
-                        if (descSet.containsKey("classCode")) {
-                            String classCode = (descSet.get("classCode")).toString();
-                            result = this.objectArrayDic.get(classCode);
+        if (str.equals(BaseDecConstant.RWD)) {
+            String rwd = (object.get(BaseDecConstant.RWD)).toString();
+            switch (rwd) {
+                case BaseDecConstant.CLASS:
+                    result = this.classArray;
+                    break;
+                case BaseDecConstant.OBJECT:
+                    if (object.containsKey(BaseDecConstant.OBJ_TYPE)) {
+                        String objType = (object.get(BaseDecConstant.OBJ_TYPE)).toString();
+                        if (objType.equals(BaseDecConstant.EQUIPMENT) || objType.equals(BaseDecConstant.SYSTEM) || objType.equals(BaseDecConstant.SPACE)) {
+                            if (object.containsKey(BaseDecConstant.CLASS_CODE)) {
+                                String classCode = (object.get(BaseDecConstant.CLASS_CODE)).toString();
+                                result = this.objectArrayDic.get(classCode);
+                            } else {
+                                result = this.objectArrayDic.get(objType);
+                            }
                         } else {
                             result = this.objectArrayDic.get(objType);
                         }
+                    } else if (object.containsKey(BaseDecConstant.CLASS_CODE)) {
+                        String classCode = (object.get(BaseDecConstant.CLASS_CODE)).toString();
+                        result = this.objectArrayDic.get(classCode);
                     } else {
-                        result = this.objectArrayDic.get(objType);
+                        result = this.objectArrayAll;
                     }
-                } else if (descSet.containsKey("classCode")) {
-                    String classCode = (descSet.get("classCode")).toString();
-                    result = this.objectArrayDic.get(classCode);
-                } else {
-                    result = this.objectArrayAll;
-                }
-            } else if (rwd.equals("info")) {
-                String classCode = (descSet.get("classCode")).toString();
-                result = this.infoArrayDic.get(classCode);
-            } else if (rwd.equals("relation")) {
-                if (descSet.get("graphCode") != null && descSet.get("relCode") != null) {
-                    String graphCode = (descSet.get("graphCode")).toString();
-                    String relCode = (descSet.get("relCode")).toString();
-                    result = this.relationArrayDic.get(graphCode).get(relCode);
-                } else if (descSet.get("graphCode") != null) {
-                    String graphCode = (descSet.get("graphCode")).toString();
-                    result = this.graphCodeDic.get(graphCode);
-                } else if (descSet.get("relCode") != null) {
-                    String relCode = (descSet.get("relCode")).toString();
-                    result = this.relCodeDic.get(relCode);
-                } else {
-                    result = this.relationAll;
-                }
+                    break;
+                case BaseDecConstant.INFO:
+                    String classCode = (object.get(BaseDecConstant.CLASS_CODE)).toString();
+                    result = this.infoArrayDic.get(classCode);
+                    break;
+                case BaseDecConstant.RELATION:
+                    if (object.get(BaseDecConstant.GRAPH_CODE) != null && object.get(BaseDecConstant.REL_CODE) != null) {
+                        String graphCode = (object.get(BaseDecConstant.GRAPH_CODE)).toString();
+                        String relCode = (object.get(BaseDecConstant.REL_CODE)).toString();
+
+                        //接口里有较多的图例关系，实际关系只启用了现在使用的
+                        if (this.relationArrayDic.get(graphCode) != null) {
+                            result = this.relationArrayDic.get(graphCode).get(relCode);
+                        }
+                    } else if (object.get(BaseDecConstant.GRAPH_CODE) != null) {
+                        String graphCode = (object.get(BaseDecConstant.GRAPH_CODE)).toString();
+                        result = this.graphCodeDic.get(graphCode);
+                    } else if (object.get(BaseDecConstant.REL_CODE) != null) {
+                        String relCode = (object.get(BaseDecConstant.REL_CODE)).toString();
+                        result = this.relCodeDic.get(relCode);
+                    } else {
+                        result = this.relationAll;
+                    }
+                    break;
+                default:
             }
             if (result == null) {
                 result = new SceneDataSet(false);
