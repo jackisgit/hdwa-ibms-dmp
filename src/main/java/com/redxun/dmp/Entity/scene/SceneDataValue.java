@@ -40,10 +40,10 @@ public class SceneDataValue {
 
     }
 
-    public SceneDataValue(RepositoryBase repository, SceneDataObject parentObjectData, String myPropertyName, SceneProperty rel_property) {
+    public SceneDataValue(RepositoryBase repository, SceneDataObject parentObjectData, String myPropertyName, SceneProperty property) {
         this.parentObjectData = parentObjectData;
         this.myPropertyName = myPropertyName;
-        this.rel_property = rel_property;
+        this.rel_property = property;
 
         if (this.rel_property != null) {
             if (this.rel_property.propertyValueType.equals("query") || this.rel_property.propertyValueType.equals("static")

@@ -3,7 +3,7 @@ package com.redxun.dmp.constant;
 /**
  * @author abao
  * @since 2023/7/24
- * 动态接口产量嘞
+ * 动态接口常量类
  */
 public class BaseDecConstant {
 
@@ -16,6 +16,12 @@ public class BaseDecConstant {
      * 产品模块String
      */
     public static final String PRODUCT_MODULE = "产品模块";
+
+
+    /**
+     * 关系信息 String
+     */
+    public static final String INFO_REPLACE = "info_replace";
 
 
     /**
@@ -62,6 +68,18 @@ public class BaseDecConstant {
      * 类型string
      */
     public static final String TYPE = "type";
+
+    /**
+     * from string
+     */
+    public static final String FROM = "from";
+
+
+
+    /**
+     * to string
+     */
+    public static final String TO = "to";
 
 
     /**

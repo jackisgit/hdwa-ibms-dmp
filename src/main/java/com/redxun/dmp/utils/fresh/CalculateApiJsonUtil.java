@@ -25,12 +25,6 @@ import java.util.concurrent.*;
 public class CalculateApiJsonUtil {
 
     /**
-     * 定义一个线程
-     */
-    private static ThreadPoolExecutor executor = new ThreadPoolExecutor(8, 16, 1L, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
-
-
-    /**
      * 计算属性
      *
      * @param repositoryBase
@@ -254,33 +248,6 @@ public class CalculateApiJsonUtil {
                     }
                 }
             });
-
-            // TODO: 2023/8/2 不进来
-            if (repositoryBase.use_thread) {
-                repositoryBase.log_step_begin(step[0], sceneProperties.size(), itemList.size());
-                log.warn("ComputeStep:" + "\t" + (step[0]++) + "\t" + sceneProperties.size() + "\t" + itemList.size());
-                CountDownLatch cdl = new CountDownLatch(itemList.size());
-                for (SceneDataValue sdv : itemList) {
-                    executor.execute(new ComputeThread(repositoryBase, sdv, cdl));
-                }
-                try {
-                    cdl.await();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                try {
-                    Thread.sleep(1000L);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                int count = 0;
-                for (SceneDataValue sdv : itemList) {
-                    if (sdv.last_compute_time != null) {
-                        count++;
-                    }
-                }
-                repositoryBase.log_step_end(step[0], count);
-            }
         });
     }
 
@@ -295,11 +262,7 @@ public class CalculateApiJsonUtil {
     public static boolean calculateProperty(RepositoryBase repositoryBase, SceneDataValue sv) throws Exception {
         boolean computeValueChanged = false;
         // TODO: 2023/8/2 打印
-        //String svPath = PathUtil.getDataPath(sv);
-        //log.warn("calculateProperty: " + svPath);
-        // if (svPath.equals("基础.产品模块.[ktmd].管理对象.[xinfengji].清单")) {
-        // System.out.println();
-        // }
+        //log.warn("calculateProperty: " + PathUtil.getDataPath(sv));
         SceneDataObject objectData = sv.parentObjectData;
         SceneProperty sceneProperty = sv.rel_property;
         switch (sceneProperty.propertyValueType) {
@@ -619,9 +582,15 @@ public class CalculateApiJsonUtil {
         return computeValueChanged;
     }
 
-    public static Object getValueObject(RepositoryBase Repository, JSONArray valuePath) {
+    /**
+     * 获取数据
+     * @param repositoryBase
+     * @param valuePath
+     * @return
+     */
+    public static Object getValueObject(RepositoryBase repositoryBase, JSONArray valuePath) {
         int index = 0;
-        Object tmpData = Repository.objectData.get(valuePath.getString(index));
+        Object tmpData = repositoryBase.objectData.get(valuePath.getString(index));
         index++;
         while (index < valuePath.size()) {
             if (tmpData instanceof SceneDataValue) {
@@ -634,9 +603,8 @@ public class CalculateApiJsonUtil {
                         SceneDataObject matchItem = null;
                         for (String keyName : KeywordUtil.keyProperty) {
                             for (SceneDataObject sdbInner : currData.value_array.set) {
-                                SceneDataObject sodInner = (SceneDataObject) sdbInner;
-                                if (sodInner.containsKey(keyName) && sodInner.get(keyName).value_prim.value.equals(valuePath.getString(index))) {
-                                    matchItem = sodInner;
+                                if (sdbInner.containsKey(keyName) && sdbInner.get(keyName).value_prim.value.equals(valuePath.getString(index))) {
+                                    matchItem = sdbInner;
                                     break;
                                 }
                             }
@@ -647,9 +615,9 @@ public class CalculateApiJsonUtil {
                         tmpData = matchItem;
                     }
                 }
-            } else if (tmpData instanceof SceneDataObject) {
-                SceneDataObject currSOD = (SceneDataObject) tmpData;
-                SceneDataValue currData = currSOD.get(valuePath.getString(index));
+            } else if (tmpData != null) {
+                SceneDataObject sdo = (SceneDataObject) tmpData;
+                SceneDataValue currData = sdo.get(valuePath.getString(index));
                 tmpData = currData;
                 if (currData.value_array != null) {
                     if (index < valuePath.size() - 1) {
@@ -657,9 +625,8 @@ public class CalculateApiJsonUtil {
                         SceneDataObject matchItem = null;
                         for (String keyName : KeywordUtil.keyProperty) {
                             for (SceneDataObject sdbInner : currData.value_array.set) {
-                                SceneDataObject sodInner = (SceneDataObject) sdbInner;
-                                if (sodInner.containsKey(keyName) && sodInner.get(keyName).value_prim.value.equals(valuePath.getString(index))) {
-                                    matchItem = sodInner;
+                                if (sdbInner.containsKey(keyName) && sdbInner.get(keyName).value_prim.value.equals(valuePath.getString(index))) {
+                                    matchItem = sdbInner;
                                     break;
                                 }
                             }
@@ -679,7 +646,12 @@ public class CalculateApiJsonUtil {
         return tmpData;
     }
 
-    public static Object getValueJSON(Object tmpData) {
+    /**
+     * 读取数据
+     * @param tmpData
+     * @return
+     */
+    public static Object getValueJson(Object tmpData) {
         Object result;
         if (tmpData == null) {
             return null;
@@ -687,30 +659,39 @@ public class CalculateApiJsonUtil {
 
         if (tmpData instanceof SceneDataValue) {
             SceneDataValue currData = (SceneDataValue) tmpData;
-            int read_level = currData.rel_property == null ? 1 : Integer.parseInt(currData.rel_property.read_level);
-            result = currData.toJSON(true, read_level == 0 ? -1 : read_level);
+            int level = currData.rel_property == null ? 1 : Integer.parseInt(currData.rel_property.read_level);
+            result = currData.toJSON(true, level == 0 ? -1 : level);
         } else {
             SceneDataObject currData = (SceneDataObject) tmpData;
-            int read_level = (currData.parentArrayData != null && currData.parentArrayData.rel_property != null) ? Integer.parseInt(currData.parentArrayData.rel_property.read_level) : 1;
-            result = currData.toJSON(read_level == 0 ? -1 : read_level);
+            int level = (currData.parentArrayData != null && currData.parentArrayData.rel_property != null) ? Integer.parseInt(currData.parentArrayData.rel_property.read_level) : 1;
+            result = currData.toJSON(level == 0 ? -1 : level);
         }
 
         return result;
     }
 
-    public static Object getValueJSON(Object tmpData, int read_level) {
-        Object result = getValueJSON(tmpData, read_level, false);
-        return result;
+    /**
+     * 读取数据
+     * @param tmpData
+     * @return
+     */
+    public static Object getValueJson(Object tmpData, int level) {
+        return getValueJson(tmpData, level, false);
     }
 
-    public static Object getValueJSON(Object tmpData, int read_level, boolean with_change) {
+    /**
+     * 读取数据
+     * @param tmpData
+     * @return
+     */
+    public static Object getValueJson(Object tmpData, int level, boolean change) {
         Object result;
         if (tmpData instanceof SceneDataValue) {
             SceneDataValue currData = (SceneDataValue) tmpData;
-            result = currData.toJSON(true, read_level == 0 ? -1 : read_level, with_change);
+            result = currData.toJSON(true, level == 0 ? -1 : level, change);
         } else {
             SceneDataObject currData = (SceneDataObject) tmpData;
-            result = currData.toJSON(read_level == 0 ? -1 : read_level, with_change);
+            result = currData.toJSON(level == 0 ? -1 : level, change);
         }
 
         return result;

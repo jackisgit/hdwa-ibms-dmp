@@ -4,7 +4,10 @@ import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.Entity.repository.RepositoryContainer;
 import com.redxun.dmp.Entity.repository.RepositoryImpl;
+import com.redxun.dmp.Entity.scene.SceneDataSet;
+import com.redxun.dmp.Entity.scene.SceneDataValue;
 import com.redxun.dmp.Entity.scene.SceneObject;
 import com.redxun.dmp.Entity.scene.SceneProperty;
 import com.redxun.dmp.constant.BaseDecConstant;
@@ -17,7 +20,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * @author abao
@@ -36,20 +44,40 @@ public class LoadDynamicInterfaceService {
      */
     public Object loadInterface(RepositoryImpl repository) {
 
-       //加载数据
+        //加载数据
         loadPhysicalWorldService.loadPhysicalWorld(repository);
 
         analysisConfig(repository, "config/10001_BASE.json");
 
-        repository.property2SDV_enable = true;
-        repository.property2SDV.clear();
 
         analysisData(repository);
 
-
+        RepositoryContainer.projectMap.put("Pj3413020010", repository);
         return null;
     }
 
+    /**
+     * 解析对象和属性
+     *
+     * @param repository
+     */
+    private void analysisData(RepositoryImpl repository) {
+        long startTime = System.currentTimeMillis();
+        log.warn("*****开始-解析计算对象和属性");
+        try {
+            repository.property2SDV_enable = true;
+            repository.property2SDV.clear();
+            AnalysisApiJsonUtil.analysisMain(repository);
+            List<List<SceneProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
+            CalculateApiJsonUtil.calculateAll(repository, propertyList);
+            repository.property2SDV_enable = false;
+            repository.property2SDV.clear();
+            analysisInfo(repository);
+        } catch (Exception e) {
+            log.error("解析-解析计算对象和属性-出现错误", e);
+        }
+        log.warn("*****结束-解析计算对象和属性-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+    }
 
     /**
      * 解析接口
@@ -101,25 +129,68 @@ public class LoadDynamicInterfaceService {
         log.warn("*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
+
     /**
-     * 解析对象和属性
+     * 解析基础下面的info
      *
      * @param repository
      */
-    private void analysisData(RepositoryImpl repository) {
-        long startTime = System.currentTimeMillis();
-        log.warn("*****开始-解析计算对象和属性");
-        try {
-            AnalysisApiJsonUtil.analysisMain(repository);
-            List<List<SceneProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
-            CalculateApiJsonUtil.calculateAll(repository, propertyList);
-            System.out.println(1111);
+    private void analysisInfo(RepositoryImpl repository) {
+        Map<String, List<String[]>> infoReplaceMap = new ConcurrentHashMap<>(16);
+        Arrays.stream(repository.sceneObject.propertyList)
+                .filter(property -> property.propertyName.equals(BaseDecConstant.BASE))
+                .forEach(property -> {
+                    Arrays.stream(property.custom_object.propertyList)
+                            .filter(property1 -> property1.propertyName.equals(BaseDecConstant.INFO_REPLACE))
+                            .forEach(property1 -> Arrays.stream(property1.custom_object.propertyList).forEach(property2 -> {
+                                String objType = property2.propertyName;
+                                List<String[]> list = new CopyOnWriteArrayList<>();
+                                Arrays.stream(property2.static_array).forEach(object -> {
+                                    AtomicReference<SceneProperty> from = new AtomicReference<>();
+                                    AtomicReference<SceneProperty> to = new AtomicReference<>();
+                                    Arrays.stream(object.propertyList).forEach(property3 -> {
+                                        if (property3.propertyName.equals(BaseDecConstant.FROM)) {
+                                            from.set(property3);
+                                        }
+                                        if (property3.propertyName.equals(BaseDecConstant.TO)) {
+                                            to.set(property3);
+                                        }
+                                    });
 
-        } catch (Exception e) {
-            log.error("解析-解析计算对象和属性-出现错误", e);
-        }
-        log.warn("*****结束-解析计算对象和属性-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+                                    if (from.get() != null && to.get() != null) {
+                                        String[] fromTo = new String[2];
+                                        fromTo[0] = from.get().static_value;
+                                        fromTo[1] = to.get().static_value;
+                                        list.add(fromTo);
+                                    }
+                                });
+                                infoReplaceMap.put(objType, list);
+                            }));
+
+                });
+
+        repository.objectArrayDic.keySet().forEach(s -> {
+            SceneDataSet sdv = repository.objectArrayDic.get(s);
+            if (!repository.objTypeMap.containsKey(s)) {
+                return;
+            }
+            if (!infoReplaceMap.containsKey(s)) {
+                return;
+            }
+            List<String[]> oneList = infoReplaceMap.get(s);
+            sdv.set.forEach(sdo -> {
+                for (String[] fromTo : oneList) {
+                    String from = fromTo[0];
+                    String to = fromTo[1];
+                    if (sdo.containsKey(from)) {
+                        SceneDataValue infoValue1 = sdo.get(from);
+                        SceneDataValue infoValue2 = new SceneDataValue(null, sdo, to, null);
+                        infoValue2.value_prim = infoValue1.value_prim;
+                        sdo.put(to, infoValue2);
+                    }
+                }
+            });
+        });
     }
-
 
 }
