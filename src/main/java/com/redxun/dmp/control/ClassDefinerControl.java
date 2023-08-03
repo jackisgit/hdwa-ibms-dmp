@@ -21,7 +21,7 @@ public class ClassDefinerControl {
     private ClassDefinerService loadClassDataService;
 
     /**
-     * @return 查询类型定义数据列表
+     * @return 加载类型定义数据
      */
     @PostMapping("/loadClassDefinerData")
     public Object loadClassDefinerData(@RequestBody ClassDefinerParam param) {
@@ -29,8 +29,13 @@ public class ClassDefinerControl {
     }
 
 
-    @PostMapping("/listCacheClassDefiner")
-    public Object listCacheClassDefiner(@RequestBody ClassDefinerParam param) {
-        return loadClassDataService.listCacheClassDefiner(param);
+    /**
+     * 查询类型定义数据
+     * @param param
+     * @return
+     */
+    @PostMapping("/listClassDefiner")
+    public Object listClassDefiner(@RequestBody ClassDefinerParam param) {
+        return loadClassDataService.listClassDefiner(param);
     }
 }

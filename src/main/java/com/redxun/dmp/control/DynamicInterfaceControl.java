@@ -1,12 +1,18 @@
 package com.redxun.dmp.control;
 
+import com.redxun.dmp.constant.BaseDecConstant;
+import com.redxun.dmp.entity.param.InterfaceParam;
+import com.redxun.dmp.entity.param.PhysicalParam;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.entity.repository.RepositoryProject;
 import com.redxun.dmp.service.DynamicInterfaceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 /**
  * @author abao
@@ -20,15 +26,12 @@ public class DynamicInterfaceControl {
     private DynamicInterfaceService dynamicInterfaceService;
 
     /**
-     * @return 加载接口
+     * @return 静态数据和动态接口数据融合
      */
     @PostMapping("/loadInterface")
-    public Object loadInterface() {
-        //项目信息
-        RepositoryProject repositoryProject = new RepositoryProject("WD", "Pj3413020010");
-        //数据仓库
-        RepositoryImpl repository = new RepositoryImpl(repositoryProject, false, false, 1, 1L);
-
-        return dynamicInterfaceService.loadInterface( repository);
+    public Object loadInterface(@RequestBody Map<String,String> map) {
+        InterfaceParam param = new InterfaceParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
+        param.setRepository(new RepositoryImpl(new RepositoryProject(param.getGroupCode(), param.getProjectId()), false, false, 1, 1L));
+        return dynamicInterfaceService.loadInterface(param);
     }
 }

@@ -33,6 +33,11 @@ public class PathApiParam {
         this.path = path;
     }
 
+    public PathApiParam(String projectId, JSONArray path) {
+        this.projectId = projectId;
+        this.path = path;
+    }
+
     public PathApiParam() {
     }
 }

@@ -4,8 +4,12 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.PathApiParam;
+import com.redxun.dmp.entity.repository.PathDataContainer;
+import com.redxun.dmp.entity.repository.RepositoryImpl;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -15,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.Iterator;
 
 /**
@@ -28,6 +33,9 @@ public class ClassDefinerService {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+
+    @Autowired
+    private PathApiService pathApiService;
 
     /**
      * 加载类型定义数据
@@ -81,17 +89,28 @@ public class ClassDefinerService {
     }
 
     /**
-     * 查询缓存类型定义数据
+     * 查询类型定义数据
      *
      * @param param
      * @return
      */
-    public JSONArray listCacheClassDefiner(ClassDefinerParam param) {
+    public JSONArray listClassDefiner(ClassDefinerParam param) {
         try {
-            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
-            return classArray;
+            if (param.getCondition().containsKey(BaseDecConstant.IBMS) || param.getCondition().containsKey(BaseDecConstant.IBMS_SCENE_CODE) || param.getCondition().containsKey(BaseDecConstant.IBMS_CLASS_CODE)) {
+                RepositoryImpl repository = PathDataContainer.projectMap.get(param.getProjectId());
+                //路径数组
+                JSONArray pathArray = new JSONArray();
+                pathArray.addAll(Arrays.asList(BaseDecConstant.BASE, BaseDecConstant.PRODUCT_MODULE));
+                //基础数据列表{"别名","名称","id","管理对象"}
+                JSONArray sceneArray = (JSONArray) pathApiService.post(new PathApiParam(param.getProjectId(),pathArray));
+                return sceneArray;
+            }
+
+            //原始缓存数据
+            //JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
+            return null;
         } catch (Exception e) {
-            log.error("查询缓存类型定义数据异常", e);
+            log.error("查询类型定义数据异常", e);
         }
         return null;
     }

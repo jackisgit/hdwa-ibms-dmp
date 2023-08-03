@@ -4,6 +4,7 @@ import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.service.RelationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,10 +20,10 @@ public class RelationControl {
     private RelationService relationService;
 
     /**
-     * @return 查询关系数据列表
+     * @return 加载关系数据
      */
-    @PostMapping("/listRelation")
-    public Object listPointDefinerData() {
-        return relationService.loadRelationData(new RelationParam());
+    @PostMapping("/loadRelationData")
+    public Object loadRelationData(@RequestBody RelationParam param) {
+        return relationService.loadRelationData(param);
     }
 }

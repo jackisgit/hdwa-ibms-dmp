@@ -3,9 +3,11 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
-import com.redxun.dmp.clinet.TestRwdApi;
+import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -23,28 +25,30 @@ import java.util.Map;
  * @since 2023/7/18
  * 加载对象数据包括：建筑、系统、楼层、设备、空间
  */
+@Slf4j
 @Service
 public class ObjectDataService {
 
     @Autowired
-    private ClassDefinerService loadClassDataService;
+    private ClassDefinerService classDefinerService;
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
     /**
-     * 查询对象数据
+     * 加载对象数据
      *
-     * @param objectParam
+     * @param param
      * @return
      */
-    public Map<String, JSONArray> loadObjectData(ObjectParam objectParam) {
-
+    public Map<String, JSONArray> loadObjectData(ObjectParam param) {
         try {
-            //加载类型定义数据
-            JSONArray classArray = loadClassDataService.loadClassDefinerData(new ClassDefinerParam(objectParam.getGroupCode(),objectParam.getProjectId()));
+            //先读取类型定义数据
+            if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
+                classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
+            }
+            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
 
-            int fla = 0;
             //根据类型定义数据查询出可使用的点位定义数据
             JSONObject requestBody;
             OkHttpClient httpClient = new OkHttpClient();
@@ -79,17 +83,18 @@ public class ObjectDataService {
                     continue;
                 }
 
-                JSONObject param = new JSONObject();
-                param.put(TestRwdApi.CLASS_CODE, code);
-                param.put(TestRwdApi.OBJ_TYPE, objType);
-                param.put(TestRwdApi.VALID, BigInteger.ONE);
+                JSONObject paramTemp = new JSONObject();
+                paramTemp.put(TestRwdApi.CLASS_CODE, code);
+                paramTemp.put(TestRwdApi.OBJ_TYPE, objType);
+                paramTemp.put(TestRwdApi.VALID, BigInteger.ONE);
                 requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, param);
-
+                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                //url的拼接参数
+                String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(com.alibaba.nacos.common.http.param.MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_OBJECT_URL)
+                        .url(TestRwdApi.LOAD_OBJECT_URL + urlParam)
                         .post(res)
                         .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
                         .build();
@@ -109,21 +114,15 @@ public class ObjectDataService {
                 //添加到集合
                 classToObjectMap.put(code, pointArray);
                 response.close();
-
-                //返回几条条数据测试
-                //fla++;
-                //if (fla == 10) {
-                //    return classToObjectMap;
-                //}
             }
 
-            redisTemplate.opsForValue().set("WD_Pj3413020010_object", JSON.toJSONString(classToObjectMap));
+            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
             // 输出步骤所用的时间
-            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
 
             return classToObjectMap;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("加载对象数据异常", e);
         }
 
 

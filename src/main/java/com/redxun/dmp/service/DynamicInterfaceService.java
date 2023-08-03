@@ -4,13 +4,15 @@ import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
+import com.redxun.dmp.entity.param.InterfaceParam;
+import com.redxun.dmp.entity.param.PhysicalParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.entity.scene.SceneDataSet;
 import com.redxun.dmp.entity.scene.SceneDataValue;
 import com.redxun.dmp.entity.scene.SceneObject;
 import com.redxun.dmp.entity.scene.SceneProperty;
-import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.utils.FastJsonUtil;
 import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
@@ -40,20 +42,21 @@ public class DynamicInterfaceService {
     private PhysicalWorldService physicalWorldService;
 
     /**
-     * 加载接口
+     * 静态数据和动态接口数据融合
      */
-    public Object loadInterface(RepositoryImpl repository) {
+    public Object loadInterface(InterfaceParam param) {
 
-        //加载数据
-        physicalWorldService.loadPhysicalWorld(repository);
+        //加载物理世界数据
+        physicalWorldService.loadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId(), param.getRepository()));
 
-        analysisConfig(repository, "config/10001_BASE.json");
+        //加载接口数据
+        analysisConfig(param.getRepository(), "config/10001_BASE.json");
 
+        //融合接口和数据
+        analysisData(param.getRepository());
 
-        analysisData(repository);
-
-        PathDataContainer.projectMap.put("Pj3413020010", repository);
-        return null;
+        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
+        return "ok";
     }
 
     /**

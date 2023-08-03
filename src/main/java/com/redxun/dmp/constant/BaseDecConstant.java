@@ -34,6 +34,18 @@ public class BaseDecConstant {
      */
     public static final String ID = "id";
     /**
+     * ibms String
+     */
+    public static final String IBMS = "ibms";
+    /**
+     * ibmsSceneCode String
+     */
+    public static final String IBMS_SCENE_CODE = "ibmsSceneCode";
+    /**
+     * ibmsClassCode String
+     */
+    public static final String IBMS_CLASS_CODE = "ibmsClassCode";
+    /**
      * -id string
      */
     public static final String ID2 = "-id";
@@ -272,6 +284,17 @@ public class BaseDecConstant {
      * relation String
      */
     public static final String RELATION = "relation";
+
+
+    /**
+     * groupCode String
+     */
+    public static final String GROUP_CODE = "groupCode";
+
+    /**
+     * projectId String
+     */
+    public static final String PROJECT_ID = "projectId";
 
 
 }

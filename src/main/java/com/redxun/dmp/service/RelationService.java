@@ -5,9 +5,10 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
 import com.redxun.dmp.entity.param.RelationParam;
-import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
@@ -40,7 +41,7 @@ public class RelationService {
      *
      * @return
      */
-    public Map<String, JSONArray> loadRelationData(RelationParam relationParam) {
+    public Map<String, JSONArray> loadRelationData(RelationParam param) {
         try {
             OkHttpClient httpClient = new OkHttpClient();
             //存放关系数据集合，key为关系编码---value为此关系的数据
@@ -55,17 +56,18 @@ public class RelationService {
                 //关系编码
                 String relCode = rel.getRelCode();
                 //查询数据
-                JSONObject param = new JSONObject();
-                param.put(TestRwdApi.GRAPH_CODE, type);
-                param.put(TestRwdApi.REL_CODE, relCode);
+                JSONObject paramTemp = new JSONObject();
+                paramTemp.put(TestRwdApi.GRAPH_CODE, type);
+                paramTemp.put(TestRwdApi.REL_CODE, relCode);
 
                 JSONObject requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, param);
-
+                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                //url的拼接参数
+                String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_RELATION_URL)
+                        .url(TestRwdApi.LOAD_RELATION_URL + urlParam)
                         .post(res)
                         .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
                         .build();
@@ -86,12 +88,12 @@ public class RelationService {
             }
 
             //写入缓存
-            redisTemplate.opsForValue().set("WD_Pj3413020010_relation", JSON.toJSONString(relCodeToRelDataMap));
+            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION, JSON.toJSONString(relCodeToRelDataMap));
             // 输出步骤所用的时间
             log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return relCodeToRelDataMap;
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("加载关系数据异常", e);
         }
 
         return null;

@@ -3,7 +3,9 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
+import com.redxun.dmp.entity.param.PhysicalParam;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataPrimitive;
@@ -39,36 +41,30 @@ public class PhysicalWorldService {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
-
-    private final String redisClassKey = "WD_Pj3413020010_classDefiner";
-    private final String redisPointKey = "WD_Pj3413020010_pointDefiner";
-    private final String redisObjectKey = "WD_Pj3413020010_object";
-    private final String redisRelationKey = "WD_Pj3413020010_relation";
-
-
     /**
      * 加载物理世界
      */
-    public Object loadPhysicalWorld(RepositoryImpl repository) {
-        loadClassArray(repository);
-        loadPintArray(repository);
-        loadObjectArray(repository);
-        loadRelationConfig(repository);
-        loadRelationArray(repository);
-        loadRelationRef(repository);
-        return "物理世界数据加载完成";
+    public Object loadPhysicalWorld(PhysicalParam param) {
+        loadClassArray(param);
+        loadPintArray(param);
+        loadObjectArray(param);
+        loadRelationConfig(param);
+        loadRelationArray(param);
+        loadRelationRef(param);
+        return "ok";
     }
 
     /**
      * 加载类型定义数据
      *
-     * @param repository
+     * @param param
      */
-    private void loadClassArray(RepositoryImpl repository) {
+    private void loadClassArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
+        RepositoryImpl repository = param.getRepository();
         log.warn("*****开始加载-物理世界-类型定义数据");
         try {
-            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(redisClassKey));
+            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
             Map<String, JSONObject> tempClassMap = new HashMap<>(16);
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
@@ -98,13 +94,14 @@ public class PhysicalWorldService {
     /**
      * 加载点位定义数据
      *
-     * @param repository
+     * @param param
      */
-    private void loadPintArray(RepositoryImpl repository) {
+    private void loadPintArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
+        RepositoryImpl repository = param.getRepository();
         log.warn("*****开始加载-物理世界-点位定义数据");
         try {
-            JSONObject pointMap = JSON.parseObject(redisTemplate.opsForValue().get(redisPointKey));
+            JSONObject pointMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER));
             Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
             pointMap.forEach((o, o2) -> {
                 SceneDataSet sds = new SceneDataSet(false);
@@ -121,13 +118,15 @@ public class PhysicalWorldService {
     /**
      * 加载对象数据
      *
-     * @param repository
+     * @param param
      */
-    private void loadObjectArray(RepositoryImpl repository) {
+    private void loadObjectArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
+        RepositoryImpl repository = param.getRepository();
+
         log.warn("*****开始加载-物理世界-对象数据");
         try {
-            JSONObject objectMap = JSON.parseObject(redisTemplate.opsForValue().get(redisObjectKey));
+            JSONObject objectMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT));
             Map<String, SceneDataSet> objectArray = new ConcurrentHashMap<>(16);
 
             for (Object temp : objectMap.keySet()) {
@@ -183,9 +182,10 @@ public class PhysicalWorldService {
      * 加载关系配置
      * 根据关系枚举匹配对象类型和对象数据
      *
-     * @param repository
+     * @param param
      */
-    public void loadRelationConfig(RepositoryImpl repository) {
+    public void loadRelationConfig(PhysicalParam param) {
+        RepositoryImpl repository = param.getRepository();
         //根据关系枚举匹配对象类型和对象数据
         Map<String, Map<String, SceneDataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
         RelationModel.listObjType().forEach(objType -> {
@@ -204,13 +204,14 @@ public class PhysicalWorldService {
     /**
      * 加载关系数据
      *
-     * @param repository
+     * @param param
      */
-    public void loadRelationArray(RepositoryImpl repository) {
+    public void loadRelationArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
         log.warn("*****开始加载-物理世界-关系数据");
+        RepositoryImpl repository = param.getRepository();
         try {
-            JSONObject relationArray = JSONArray.parseObject(redisTemplate.opsForValue().get(redisRelationKey));
+            JSONObject relationArray = JSONArray.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION));
             Map<String, Map<String, SceneDataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
             Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<>(16);
             Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<>(16);
@@ -295,12 +296,12 @@ public class PhysicalWorldService {
     /**
      * 加载关系引用数据
      *
-     * @param repository
+     * @param param
      */
-    public void loadRelationRef(RepositoryImpl repository) {
+    public void loadRelationRef(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
         log.warn("*****开始加载-物理世界-关系引用数据");
-
+        RepositoryImpl repository = param.getRepository();
         try {
             addProperName(repository);
             addProperValue(repository);

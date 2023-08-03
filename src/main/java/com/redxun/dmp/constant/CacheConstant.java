@@ -16,4 +16,19 @@ public class CacheConstant {
      * 类型定义 String
      */
     public static final String CLASS_DEFINER = "classDefiner";
+
+    /**
+     * 点位定义 String
+     */
+    public static final String POINT_DEFINER = "pointDefiner";
+
+    /**
+     * 对象定义 String
+     */
+    public static final String OBJECT = "object";
+
+    /**
+     * 关系 String
+     */
+    public static final String RELATION = "relation";
 }
