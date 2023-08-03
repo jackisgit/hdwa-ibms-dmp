@@ -1,7 +1,7 @@
 package com.redxun.dmp.control;
 
-import com.redxun.dmp.Entity.repository.RepositoryImpl;
-import com.redxun.dmp.Entity.repository.RepositoryProject;
+import com.redxun.dmp.entity.repository.RepositoryImpl;
+import com.redxun.dmp.entity.repository.RepositoryProject;
 import com.redxun.dmp.service.LoadPhysicalWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

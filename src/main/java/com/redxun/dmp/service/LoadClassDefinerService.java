@@ -3,7 +3,7 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.Entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.clinet.TestRwdApi;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;

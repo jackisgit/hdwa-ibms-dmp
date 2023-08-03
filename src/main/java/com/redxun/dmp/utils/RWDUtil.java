@@ -2,10 +2,10 @@ package com.redxun.dmp.utils;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.scene.SceneDataObject;
-import com.redxun.dmp.Entity.scene.SceneDataPrimitive;
-import com.redxun.dmp.Entity.scene.SceneDataSet;
-import com.redxun.dmp.Entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.SceneDataObject;
+import com.redxun.dmp.entity.scene.SceneDataPrimitive;
+import com.redxun.dmp.entity.scene.SceneDataSet;
+import com.redxun.dmp.entity.scene.SceneDataValue;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 
 import java.util.List;

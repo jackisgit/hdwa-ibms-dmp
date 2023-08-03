@@ -1,8 +1,8 @@
 package com.redxun.dmp.utils.fresh;
 
-import com.redxun.dmp.Entity.repository.RepositoryBase;
-import com.redxun.dmp.Entity.scene.SceneObject;
-import com.redxun.dmp.Entity.scene.SceneProperty;
+import com.redxun.dmp.entity.repository.RepositoryBase;
+import com.redxun.dmp.entity.scene.SceneObject;
+import com.redxun.dmp.entity.scene.SceneProperty;
 
 import java.util.concurrent.ConcurrentHashMap;
 

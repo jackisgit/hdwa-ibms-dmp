@@ -1,6 +1,6 @@
 package com.redxun.dmp.control;
 
-import com.redxun.dmp.Entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.service.LoadClassDefinerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

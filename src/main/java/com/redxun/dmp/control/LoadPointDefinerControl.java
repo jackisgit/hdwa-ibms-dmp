@@ -1,6 +1,6 @@
 package com.redxun.dmp.control;
 
-import com.redxun.dmp.Entity.param.PointDefinerParam;
+import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.service.LoadPointDefinerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;

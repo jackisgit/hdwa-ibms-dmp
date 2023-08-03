@@ -4,12 +4,12 @@ import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.repository.RepositoryContainer;
-import com.redxun.dmp.Entity.repository.RepositoryImpl;
-import com.redxun.dmp.Entity.scene.SceneDataSet;
-import com.redxun.dmp.Entity.scene.SceneDataValue;
-import com.redxun.dmp.Entity.scene.SceneObject;
-import com.redxun.dmp.Entity.scene.SceneProperty;
+import com.redxun.dmp.entity.repository.PathDataContainer;
+import com.redxun.dmp.entity.repository.RepositoryImpl;
+import com.redxun.dmp.entity.scene.SceneDataSet;
+import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.SceneObject;
+import com.redxun.dmp.entity.scene.SceneProperty;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.utils.FastJsonUtil;
 import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
@@ -52,7 +52,7 @@ public class LoadDynamicInterfaceService {
 
         analysisData(repository);
 
-        RepositoryContainer.projectMap.put("Pj3413020010", repository);
+        PathDataContainer.projectMap.put("Pj3413020010", repository);
         return null;
     }
 

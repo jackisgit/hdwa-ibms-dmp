@@ -2,9 +2,9 @@ package com.redxun.dmp.utils.fresh;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.Entity.scene.SceneDataObject;
-import com.redxun.dmp.Entity.scene.SceneObject;
-import com.redxun.dmp.Entity.scene.SceneProperty;
+import com.redxun.dmp.entity.scene.SceneDataObject;
+import com.redxun.dmp.entity.scene.SceneObject;
+import com.redxun.dmp.entity.scene.SceneProperty;
 import com.redxun.dmp.constant.BaseDecConstant;
 
 import java.util.List;
