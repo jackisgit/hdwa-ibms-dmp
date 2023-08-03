@@ -1,7 +1,7 @@
 package com.redxun.dmp.control;
 
 import com.redxun.dmp.entity.param.ObjectParam;
-import com.redxun.dmp.service.LoadObjectDataService;
+import com.redxun.dmp.service.ObjectDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,16 +13,16 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RequestMapping("/objectData")
 @RestController
-public class LoadObjectDataControl {
+public class ObjectDataControl {
 
     @Autowired
-    private LoadObjectDataService loadObjectDataService;
+    private ObjectDataService objectDataService;
 
     /**
      * @return 查询对象数据列表
      */
     @PostMapping("/listObjectData")
     public Object listObjectData() {
-        return loadObjectDataService.loadObjectData(new ObjectParam());
+        return objectDataService.loadObjectData(new ObjectParam());
     }
 }

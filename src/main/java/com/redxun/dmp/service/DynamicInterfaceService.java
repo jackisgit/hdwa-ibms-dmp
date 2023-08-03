@@ -34,10 +34,10 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 @Slf4j
 @Service
-public class LoadDynamicInterfaceService {
+public class DynamicInterfaceService {
 
     @Autowired
-    private LoadPhysicalWorldService loadPhysicalWorldService;
+    private PhysicalWorldService physicalWorldService;
 
     /**
      * 加载接口
@@ -45,7 +45,7 @@ public class LoadDynamicInterfaceService {
     public Object loadInterface(RepositoryImpl repository) {
 
         //加载数据
-        loadPhysicalWorldService.loadPhysicalWorld(repository);
+        physicalWorldService.loadPhysicalWorld(repository);
 
         analysisConfig(repository, "config/10001_BASE.json");
 

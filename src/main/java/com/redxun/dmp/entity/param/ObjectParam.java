@@ -21,4 +21,11 @@ public class ObjectParam {
      */
     private String projectId;
 
+    public ObjectParam(String groupCode, String projectId) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+    }
+
+    public ObjectParam() {
+    }
 }

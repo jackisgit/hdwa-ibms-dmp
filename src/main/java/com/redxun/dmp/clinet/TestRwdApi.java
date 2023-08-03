@@ -74,7 +74,7 @@ public class TestRwdApi {
     /**
      * 测试 查询类型定义接口
      */
-    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?projectId=Pj3413020010&groupCode=WD";
+    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?";
 
 
     /**

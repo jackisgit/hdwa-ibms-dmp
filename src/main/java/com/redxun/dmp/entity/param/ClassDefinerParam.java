@@ -21,4 +21,12 @@ public class ClassDefinerParam {
      */
     private String projectId;
 
+    public ClassDefinerParam(String groupCode, String projectId) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+    }
+
+    public ClassDefinerParam() {
+
+    }
 }

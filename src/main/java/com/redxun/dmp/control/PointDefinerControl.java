@@ -1,7 +1,7 @@
 package com.redxun.dmp.control;
 
 import com.redxun.dmp.entity.param.PointDefinerParam;
-import com.redxun.dmp.service.LoadPointDefinerService;
+import com.redxun.dmp.service.PointDefinerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,16 +13,16 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RequestMapping("/pointDefiner")
 @RestController
-public class LoadPointDefinerControl {
+public class PointDefinerControl {
 
     @Autowired
-    private LoadPointDefinerService loadPointDefinerService;
+    private PointDefinerService pointDefinerService;
 
     /**
      * @return 查询点位定义数据列表
      */
     @PostMapping("/listPointDefiner")
     public Object listPointDefinerData() {
-        return loadPointDefinerService.loadPointDefinerData(new PointDefinerParam());
+        return pointDefinerService.loadPointDefinerData(new PointDefinerParam());
     }
 }

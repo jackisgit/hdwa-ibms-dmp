@@ -1,12 +1,15 @@
 package com.redxun.dmp.service;
 
+import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.entity.param.ClassDefinerParam;
-import com.redxun.dmp.entity.param.PointDefinerParam;
+import com.redxun.dmp.entity.enums.RelationModel;
+import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
+import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -16,56 +19,53 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * @author abao
- * @since 2023/7/19
- * 加载点位定义数据
+ * @since 2023/7/24
+ * 加载关系数据
  */
+@Slf4j
 @Service
-public class LoadPointDefinerService {
+public class RelationService {
 
-    @Autowired
-    private LoadClassDefinerService loadClassDefinerService;
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
     /**
-     * 加载点位定义数据
+     * 加载关系数据
      *
-     * @param pointDefinerParam
      * @return
      */
-    public Map<String, JSONArray> loadPointDefinerData(PointDefinerParam pointDefinerParam) {
-
+    public Map<String, JSONArray> loadRelationData(RelationParam relationParam) {
         try {
-            //加载类型定义数据
-            JSONArray classArray = loadClassDefinerService.loadClassDefinerData(new ClassDefinerParam());
-
-            //存放点位集合，key为class类型---value为该类型可用的point点位数组
-            Map<String, JSONArray> classToPointMap = new HashMap<>(16);
-
-            int fla = 0;
-            //根据类型定义数据查询出可使用的点位定义数据
-            JSONObject requestBody;
             OkHttpClient httpClient = new OkHttpClient();
+            //存放关系数据集合，key为关系编码---value为此关系的数据
+            Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
             // 步骤开始时间
             long startTime = System.currentTimeMillis();
-
-            for (Object object : classArray) {
-                JSONObject temp = (JSONObject) object;
-                String code = temp.getString("code");
+            //关系模版
+            List<RelationModel.Rel> relList = RelationModel.listRelation();
+            for (RelationModel.Rel rel : relList) {
+                //图类型
+                String type = rel.getGraphCode();
+                //关系编码
+                String relCode = rel.getRelCode();
+                //查询数据
                 JSONObject param = new JSONObject();
-                param.put(TestRwdApi.CLASS_CODE, code);
-                requestBody = new JSONObject();
+                param.put(TestRwdApi.GRAPH_CODE, type);
+                param.put(TestRwdApi.REL_CODE, relCode);
+
+                JSONObject requestBody = new JSONObject();
                 requestBody.put(TestRwdApi.CRITERIA, param);
 
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_POINT_URL)
+                        .url(TestRwdApi.LOAD_RELATION_URL)
                         .post(res)
                         .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
                         .build();
@@ -82,27 +82,27 @@ public class LoadPointDefinerService {
                     responseBody = response.body().string();
                 }
                 JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
-
-                //添加到集合
-                classToPointMap.put(code, pointArray);
-                response.close();
-
-                // TODO: 2023/7/26  写入一部分数据测试
-               /* fla++;
-                if (fla == 10) {
-                    //写入缓存
-                    redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
-                }*/
+                relCodeToRelDataMap.put(relCode, pointArray);
             }
-            //写入缓存
-            redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
-            // 输出步骤所用的时间
-            System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) /1000+ " 秒");
 
-            return null;
+            //写入缓存
+            redisTemplate.opsForValue().set("WD_Pj3413020010_relation", JSON.toJSONString(relCodeToRelDataMap));
+            // 输出步骤所用的时间
+            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return relCodeToRelDataMap;
         } catch (Exception e) {
             e.printStackTrace();
         }
+
         return null;
+    }
+
+
+    /**
+     * 加载关系模版
+     */
+    public List<Map<String, String>> loadRelModel() {
+        ClassPathResource resource = new ClassPathResource("config/object_relation_model.xlsx");
+        return ExcelDisposeUtil.parseExcelToList(resource.getAbsolutePath());
     }
 }

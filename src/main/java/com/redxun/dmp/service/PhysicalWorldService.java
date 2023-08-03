@@ -34,7 +34,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 @Slf4j
 @Service
-public class LoadPhysicalWorldService {
+public class PhysicalWorldService {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;

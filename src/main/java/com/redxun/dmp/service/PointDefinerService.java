@@ -3,9 +3,10 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.entity.param.ClassDefinerParam;
-import com.redxun.dmp.entity.param.ObjectParam;
+import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.PointDefinerParam;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
@@ -14,35 +15,37 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author abao
- * @since 2023/7/18
- * 加载对象数据包括：建筑、系统、楼层、设备、空间
+ * @since 2023/7/19
+ * 加载点位定义数据
  */
 @Service
-public class LoadObjectDataService {
+public class PointDefinerService {
 
     @Autowired
-    private LoadClassDefinerService loadClassDataService;
+    private ClassDefinerService classDefinerService;
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
     /**
-     * 查询对象数据
+     * 加载点位定义数据
      *
-     * @param objectParam
+     * @param pointDefinerParam
      * @return
      */
-    public Map<String, JSONArray> loadObjectData(ObjectParam objectParam) {
+    public Map<String, JSONArray> loadPointDefinerData(PointDefinerParam pointDefinerParam) {
 
         try {
             //加载类型定义数据
-            JSONArray classArray = loadClassDataService.loadClassDefinerData(new ClassDefinerParam());
+            JSONArray classArray = classDefinerService.loadClassDefinerData(new ClassDefinerParam(pointDefinerParam.getGroupCode(), pointDefinerParam.getProjectId()));
+
+            //存放点位集合，key为class类型---value为该类型可用的point点位数组
+            Map<String, JSONArray> classToPointMap = new HashMap<>(16);
 
             int fla = 0;
             //根据类型定义数据查询出可使用的点位定义数据
@@ -51,45 +54,18 @@ public class LoadObjectDataService {
             // 步骤开始时间
             long startTime = System.currentTimeMillis();
 
-            //存放点位集合，key为class类型---value为该类型下的对象数据
-            Map<String, JSONArray> classToObjectMap = new HashMap<>(16);
-
-            //存放对象类型集合
-            Map<String, Boolean> objTypeMap = new HashMap<>(16);
-
-            //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
-                if (code.equals(objType)) {
-                    objTypeMap.put(objType, false);
-                } else {
-                    objTypeMap.put(objType, true);
-                }
-            }
-
-            for (Object object : classArray) {
-                JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
-
-                //筛选类型
-                if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
-                    continue;
-                }
-
+                String code = temp.getString("code");
                 JSONObject param = new JSONObject();
                 param.put(TestRwdApi.CLASS_CODE, code);
-                param.put(TestRwdApi.OBJ_TYPE, objType);
-                param.put(TestRwdApi.VALID, BigInteger.ONE);
                 requestBody = new JSONObject();
                 requestBody.put(TestRwdApi.CRITERIA, param);
 
-                RequestBody res = RequestBody.create(okhttp3.MediaType.parse(com.alibaba.nacos.common.http.param.MediaType.APPLICATION_JSON), requestBody.toJSONString());
+                RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_OBJECT_URL)
+                        .url(TestRwdApi.LOAD_POINT_URL)
                         .post(res)
                         .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
                         .build();
@@ -106,27 +82,27 @@ public class LoadObjectDataService {
                     responseBody = response.body().string();
                 }
                 JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
+
                 //添加到集合
-                classToObjectMap.put(code, pointArray);
+                classToPointMap.put(code, pointArray);
                 response.close();
 
-                //返回几条条数据测试
-                //fla++;
-                //if (fla == 10) {
-                //    return classToObjectMap;
-                //}
+                // TODO: 2023/7/26  写入一部分数据测试
+               /* fla++;
+                if (fla == 10) {
+                    //写入缓存
+                    redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
+                }*/
             }
-
-            redisTemplate.opsForValue().set("WD_Pj3413020010_object", JSON.toJSONString(classToObjectMap));
+            //写入缓存
+            redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
             // 输出步骤所用的时间
             System.out.println("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
 
-            return classToObjectMap;
+            return null;
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-
         return null;
     }
 }
