@@ -3,9 +3,9 @@ package com.redxun.dmp.utils.fresh;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.repository.RepositoryBase;
 import com.redxun.dmp.entity.scene.*;
-import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.exception.ExceptionItem;
 import com.redxun.dmp.utils.*;
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +14,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * @author abao
@@ -219,10 +220,10 @@ public class CalculateApiJsonUtil {
                 List<SceneDataValue> sdvList = repositoryBase.property2SDV.get(property);
 
                 // TODO: 2023/8/2 if不进来
-                if (repositoryBase.use_thread) {
-                    itemList.addAll(sdvList);
-                } else {
-                    // TODO: 2023/8/1 打印
+                //if (repositoryBase.use_thread) {
+                //    itemList.addAll(sdvList);
+                //}
+                // TODO: 2023/8/1 打印
                    /* String path = null;
                     try {
                         path = PathUtil.getPropertyPath(repositoryBase, property);
@@ -231,22 +232,22 @@ public class CalculateApiJsonUtil {
                     }
                     log.warn("ComputeOnce:" + path);*/
 
-                    for (SceneDataValue sdv : sdvList) {
-                        try {
-                            calculateProperty(repositoryBase, sdv);
-                        } catch (Exception e) {
-                            log.error(e.getMessage(), e);
+                for (SceneDataValue sdv : sdvList) {
+                    try {
+                        calculateProperty(repositoryBase, sdv);
+                    } catch (Exception e) {
+                        log.error(e.getMessage(), e);
 
-                            // TODO: 2023/8/1 打印
+                        // TODO: 2023/8/1 打印
                             /*try {
                                 String pathInner = PathUtil.getPropertyPath(repositoryBase, sdv.rel_property);
                                 log.warn(pathInner + " ");
                             } catch (Exception e1) {
                                 log.error(e.getMessage(), e);
                             }*/
-                        }
                     }
                 }
+
             });
         });
     }
@@ -349,6 +350,7 @@ public class CalculateApiJsonUtil {
 
     /**
      * 计算属性查询
+     *
      * @param repositoryBase
      * @param sceneProperty
      * @param sv
@@ -359,11 +361,11 @@ public class CalculateApiJsonUtil {
         SceneDataObject objectData = sv.parentObjectData;
         boolean computeValueChanged = false;
         Object valueBeforeCompute = null;
-        if (repositoryBase.enable_factor) {
-            valueBeforeCompute = sv.toJSON(true, 1);
-        }
+        //if (repositoryBase.enable_factor) {
+        //    valueBeforeCompute = sv.toJSON(true, 1);
+        //}
         JSONObject sqlJson = (JSONObject) JSON.parse(sceneProperty.query_sql);
-        QueryAssist queryAssist = new QueryAssist(repositoryBase.enable_factor);
+        QueryAssist queryAssist = new QueryAssist(false);
         Object queryResult = QueryUtil.query(repositoryBase, sv, sqlJson, queryAssist);
         if (queryAssist.rowChangeNeed) {
             sv.rowFactor = queryAssist.rowFactor;
@@ -573,17 +575,18 @@ public class CalculateApiJsonUtil {
             }
         }
         sv.finish = true;
-        Object valueAfterCompute;
-        if (repositoryBase.enable_factor) {
+       /* Object valueAfterCompute;
+        if (repositoryBase) {
             valueAfterCompute = sv.toJSON(true, 1);
             computeValueChanged = !FastJsonCompareUtil.Instance().CompareObject(valueBeforeCompute, valueAfterCompute, true);
-        }
+        }*/
 
         return computeValueChanged;
     }
 
     /**
      * 获取数据
+     *
      * @param repositoryBase
      * @param valuePath
      * @return
@@ -648,6 +651,7 @@ public class CalculateApiJsonUtil {
 
     /**
      * 读取数据
+     *
      * @param tmpData
      * @return
      */
@@ -672,6 +676,7 @@ public class CalculateApiJsonUtil {
 
     /**
      * 读取数据
+     *
      * @param tmpData
      * @return
      */
@@ -681,6 +686,7 @@ public class CalculateApiJsonUtil {
 
     /**
      * 读取数据
+     *
      * @param tmpData
      * @return
      */

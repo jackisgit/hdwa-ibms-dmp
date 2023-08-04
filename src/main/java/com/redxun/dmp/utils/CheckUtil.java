@@ -22,7 +22,7 @@ public class CheckUtil {
 	public static JSONObject check(JSONObject sceneJSON_ori) {
 		JSONObject result = new JSONObject();
 		try {
-			RepositoryBase Repository = new RepositoryBase(false, false, 1, 100L);
+			RepositoryBase Repository = new RepositoryBase();
 			SceneObject sceneObject = new SceneObject();
 			{
 				JSONArray PropertyList_ori = sceneJSON_ori.getJSONArray("PropertyList");

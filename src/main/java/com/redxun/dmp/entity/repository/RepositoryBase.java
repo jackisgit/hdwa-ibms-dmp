@@ -19,8 +19,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 @Data
 public class RepositoryBase {
-    public boolean use_thread;
-    public boolean enable_factor;
 
     public boolean check_static_value_basic = false;
     public boolean check_Criteria_useless_item = false;// expression quote trend curve
@@ -116,31 +114,11 @@ public class RepositoryBase {
 
     public RepositoryDependency dependency = new RepositoryDependency();
 
-    public int thread_count;
-    public List<RepositoryComputeThread> threadList = new CopyOnWriteArrayList<RepositoryComputeThread>();
     public WaitComputeQueue WaitCompute = new WaitComputeQueue();
 
-    public RepositoryBase(boolean use_thread, boolean enable_factor, int thread_count, long interval_between_compute) {
-        this.use_thread = use_thread;
-        this.enable_factor = enable_factor;
-        this.thread_count = thread_count;
-        for (int i = 0; i < this.thread_count; i++) {
-            RepositoryComputeThread thread = new RepositoryComputeThread(this, interval_between_compute);
-            threadList.add(thread);
-        }
+    public RepositoryBase() {
     }
 
-    public void threadStart() {
-        for (RepositoryComputeThread thread : this.threadList) {
-            thread.start();
-        }
-    }
-
-    public void threadStop() {
-        for (RepositoryComputeThread thread : this.threadList) {
-            thread.requestStop();
-        }
-    }
 
     public ConcurrentHashMap<SceneDataPrimitive, String> sdv2point() {
         return new ConcurrentHashMap<SceneDataPrimitive, String>();

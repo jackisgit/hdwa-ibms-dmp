@@ -1,9 +1,9 @@
 package com.redxun.dmp.entity.repository;
 
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.constant.BaseDecConstant;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,6 +14,16 @@ import java.util.concurrent.ConcurrentHashMap;
  * 数据仓库
  */
 public class RepositoryImpl extends RepositoryBase {
+
+    /**
+     * 集团编码
+     */
+    public String groupCode;
+
+    /**
+     * 项目id
+     */
+    public String projectId;
 
     /**
      * <p>类型定义-全量数据</p>
@@ -125,16 +135,10 @@ public class RepositoryImpl extends RepositoryBase {
     public ConcurrentHashMap<String, ConcurrentHashMap<String, String>> info2point = new ConcurrentHashMap<String, ConcurrentHashMap<String, String>>();
 
 
-    // 黑名单
-    public JSONObject blacklistJSON = new JSONObject();
-
-    RepositoryProject RepositoryProject;
-
-
-    public RepositoryImpl(RepositoryProject RepositoryProject, boolean use_thread, boolean enable_factor, int thread_count,
-                          long interval_between_compute) {
-        super(use_thread, enable_factor, thread_count, interval_between_compute);
-        this.RepositoryProject = RepositoryProject;
+    public RepositoryImpl(String groupCode, String projectId) {
+        super();
+        this.groupCode = groupCode;
+        this.projectId = projectId;
     }
 
 
