@@ -39,6 +39,11 @@ public class RelationParam {
         this.relCode = relCode;
     }
 
+    public RelationParam(String groupCode, String projectId) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+    }
+
     public RelationParam() {
     }
 }

@@ -28,6 +28,11 @@ public class InterfaceParam {
      */
     private RepositoryImpl repository;
 
+    /**
+     * config.json位置
+     */
+    private String path;
+
 
     public InterfaceParam(String groupCode, String projectId) {
         this.groupCode = groupCode;
@@ -38,6 +43,13 @@ public class InterfaceParam {
         this.groupCode = groupCode;
         this.projectId = projectId;
         this.repository = repository;
+    }
+
+    public InterfaceParam(String groupCode, String projectId, RepositoryImpl repository, String path) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+        this.repository = repository;
+        this.path = path;
     }
 
     public InterfaceParam() {

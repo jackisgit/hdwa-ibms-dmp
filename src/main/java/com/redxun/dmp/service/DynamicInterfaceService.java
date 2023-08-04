@@ -32,30 +32,22 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * @author abao
  * @since 2023/7/24
- * 加载动态接口
+ * 动态接口
  */
 @Slf4j
 @Service
 public class DynamicInterfaceService {
 
-    @Autowired
-    private PhysicalWorldService physicalWorldService;
-
     /**
-     * 静态数据和动态接口数据融合
+     * 加载动态接口
      */
     public Object loadInterface(InterfaceParam param) {
-
-        //加载物理世界数据
-        physicalWorldService.loadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId(), param.getRepository()));
-
+        // TODO: 2023/8/4 根据广场判断使用配置
+        param.setPath("config/10001_BASE.json");
         //加载接口数据
-        analysisConfig(param.getRepository(), "config/10001_BASE.json");
-
+        analysisConfig(param.getRepository(), param.getPath());
         //融合接口和数据
         analysisData(param.getRepository());
-
-        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
         return "ok";
     }
 

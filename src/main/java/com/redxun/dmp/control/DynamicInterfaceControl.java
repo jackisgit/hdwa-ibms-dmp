@@ -15,6 +15,7 @@ import java.util.Map;
 /**
  * @author abao
  * @since 2023/7/24
+ * 动态接口
  */
 @RequestMapping("/dynamicInterface")
 @RestController
@@ -24,7 +25,7 @@ public class DynamicInterfaceControl {
     private DynamicInterfaceService dynamicInterfaceService;
 
     /**
-     * @return 静态数据和动态接口数据融合
+     * @return 加载动态接口
      */
     @PostMapping("/loadInterface")
     public Object loadInterface(@RequestBody Map<String, String> map) {

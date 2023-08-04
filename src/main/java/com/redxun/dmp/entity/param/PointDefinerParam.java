@@ -33,6 +33,11 @@ public class PointDefinerParam {
         this.classCode = classCode;
     }
 
+    public PointDefinerParam(String groupCode, String projectId) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+    }
+
     public PointDefinerParam() {
     }
 }

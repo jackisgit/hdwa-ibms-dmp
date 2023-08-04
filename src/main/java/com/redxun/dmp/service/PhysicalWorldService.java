@@ -3,16 +3,16 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
-import com.redxun.dmp.entity.param.PhysicalParam;
+import com.redxun.dmp.entity.param.*;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataPrimitive;
 import com.redxun.dmp.entity.scene.SceneDataSet;
 import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.clinet.TestRwdApi;
-import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.utils.RWDUtil;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -41,16 +41,46 @@ public class PhysicalWorldService {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
+    @Autowired
+    private ClassDefinerService classDefinerService;
+
+    @Autowired
+    private ObjectDataService objectDataService;
+
+    @Autowired
+    private PointDefinerService pointDefinerService;
+
+    @Autowired
+    private RelationService relationService;
+
     /**
-     * 加载物理世界
+     * 下载物理世界数据
+     *
+     * @param param
+     * @return
+     */
+    public Object downLoadPhysicalWorld(PhysicalParam param) {
+        log.warn("*********开始下载物理世界数据****" + param.getProjectId());
+        classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
+        objectDataService.loadObjectData(new ObjectParam(param.getGroupCode(), param.getProjectId()));
+        pointDefinerService.loadPointDefiner(new PointDefinerParam(param.getGroupCode(), param.getProjectId()));
+        relationService.loadRelationData(new RelationParam(param.getGroupCode(), param.getProjectId()));
+        log.warn("*********结束下载物理世界数据****" + param.getProjectId());
+        return "ok";
+    }
+
+    /**
+     * 加载物理世界数据
      */
     public Object loadPhysicalWorld(PhysicalParam param) {
+        log.warn("*********开始加载物理世界数据****" + param.getProjectId());
         loadClassArray(param);
         loadPintArray(param);
         loadObjectArray(param);
         loadRelationConfig(param);
         loadRelationArray(param);
         loadRelationRef(param);
+        log.warn("*********结束加载物理世界数据****" + param.getProjectId());
         return "ok";
     }
 
@@ -335,7 +365,7 @@ public class PhysicalWorldService {
                                     } else {
                                         //说明有多个关系
                                         if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + tempSdv.value_object.get(BaseDecConstant.ID) + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + (tempSdo.value_object != null ? tempSdv.value_object.get(BaseDecConstant.ID) : "null") + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
                                         }
                                     }
                                 });
@@ -370,7 +400,7 @@ public class PhysicalWorldService {
                                     } else {
                                         //说明有多个关系
                                         if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + tempSdv.value_object.get(BaseDecConstant.ID) + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + (tempSdv.value_object != null ? tempSdv.value_object.get(BaseDecConstant.ID) : "null") + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
                                         }
                                     }
                                 });
