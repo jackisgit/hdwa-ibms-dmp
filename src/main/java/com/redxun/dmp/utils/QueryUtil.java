@@ -4,7 +4,10 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.redxun.dmp.entity.criteria.*;
+import com.redxun.dmp.entity.criteria.Criteria;
+import com.redxun.dmp.entity.criteria.CriteriaBase;
+import com.redxun.dmp.entity.criteria.Match;
+import com.redxun.dmp.entity.criteria.MatchBase;
 import com.redxun.dmp.entity.expression.AdvancedExpressionLexer;
 import com.redxun.dmp.entity.expression.AdvancedExpressionParser;
 import com.redxun.dmp.entity.expression.AdvancedExpressionScanner;
@@ -110,7 +113,7 @@ public class QueryUtil {
                     CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
                     Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
                     for (String var : varDict.keySet()) {
-                        Match_e me = (Match_e) CriteriaDefault.column2MatchList.get(var).get(0);
+                        Match.MatchE me = (Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }
@@ -135,7 +138,7 @@ public class QueryUtil {
                         }
                     }
                     for (String var : varStringDict.keySet()) {
-                        Match_e me = (Match_e) CriteriaDefault.column2MatchList.get(var).get(0);
+                        Match.MatchE me = ( Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }
@@ -167,8 +170,8 @@ public class QueryUtil {
                     SceneDataSet resultTmp = new SceneDataSet(true);
                     result = resultTmp;
                     resultTmp.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
-                    if (MatchBase instanceof Match_in) {
-                        Match_in me = (Match_in) MatchBase;
+                    if (MatchBase instanceof Match.MatchIn) {
+                        Match.MatchIn me = (Match.MatchIn) MatchBase;
                         if (me.change()) {
                             resultTmp.setRowChange(true);
                         }
@@ -185,14 +188,14 @@ public class QueryUtil {
                 } else {
                     SceneDataPrimitive SceneValuePrimitive = new SceneDataPrimitive();
                     result = SceneValuePrimitive;
-                    if (MatchBase instanceof Match_e) {
-                        Match_e me = (Match_e) MatchBase;
+                    if (MatchBase instanceof Match.MatchE) {
+                        Match.MatchE me = ( Match.MatchE) MatchBase;
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }
                         SceneValuePrimitive.value = me.value;
-                    } else if (MatchBase instanceof Match_in) {
-                        Match_in me = (Match_in) MatchBase;
+                    } else if (MatchBase instanceof Match.MatchIn) {
+                        Match.MatchIn me = (Match.MatchIn) MatchBase;
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }
@@ -545,9 +548,8 @@ public class QueryUtil {
             Limit = (JSONObject) sql_json.get("Limit");
         }
 
-        Object result = select_execute(targetSet, criteria, Aggregation, GroupBy, OrderBy, Limit, ReturnColumns, UniqueReturnColumn,
+        return select_execute(targetSet, criteria, Aggregation, GroupBy, OrderBy, Limit, ReturnColumns, UniqueReturnColumn,
                 new QueryAssist());
-        return result;
     }
 
     private static Object select_execute(SceneDataSet targetSet, CriteriaBase criteria, Object Aggregation, JSONArray GroupBy, JSONArray OrderBy,
@@ -576,13 +578,13 @@ public class QueryUtil {
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
                 List<CriteriaBase> criteriaList = new CopyOnWriteArrayList<CriteriaBase>();
-                for (int i = 0; i < Criterias.size(); i++) {
-                    JSONObject CriteriaObjectInner = (JSONObject) Criterias.get(i);
+                for (Object o : Criterias) {
+                    JSONObject CriteriaObjectInner = (JSONObject) o;
                     CriteriaBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
                     criteriaList.add(criteriaInner);
                 }
                 if (LogicOperatorString.equals("and")) {
-                    Criteria.CriteriaAnd Criteria_and =new  Criteria.CriteriaAnd();
+                    Criteria.CriteriaAnd Criteria_and = new Criteria.CriteriaAnd();
                     Criteria_and.criteriaList = criteriaList;
                     criteria = Criteria_and;
                 } else {
@@ -613,159 +615,232 @@ public class QueryUtil {
                         if (QueryAssistInner.rowChangeNeed) {
                             queryAssist.rowFactor.merge(QueryAssistInner.rowFactor);
                         }
-                        Match_e MatchInner = new Match_e(svInner_value_primitive.value, svInner_value_primitive.change);
+                        Match.MatchE MatchInner = new Match.MatchE(svInner_value_primitive.value, svInner_value_primitive.change);
                         matchList.add(MatchInner);
                     } else {
                         for (String itemKeyInner : valueInner.keySet()) {
                             Object itemValueInner = valueInner.get(itemKeyInner);
-                            if (itemKeyInner.equals("e") || itemKeyInner.equals("ne") || itemKeyInner.equals("gt") || itemKeyInner.equals("gte")
-                                    || itemKeyInner.equals("lt") || itemKeyInner.equals("lte") || itemKeyInner.equals("regex")
-                                    || itemKeyInner.equals("contain") || itemKeyInner.equals("startwith") || itemKeyInner.equals("array_size")) {
-                                boolean change = false;
-                                if (itemValueInner instanceof JSONObject) {
-                                    JSONObject valueInnerInner = (JSONObject) itemValueInner;
-                                    if (valueInnerInner.get("ref") != null) {
+                            switch (itemKeyInner) {
+                                case "e":
+                                case "ne":
+                                case "gt":
+                                case "gte":
+                                case "lt":
+                                case "lte":
+                                case "regex":
+                                case "contain":
+                                case "startwith":
+                                case "array_size": {
+                                    boolean change = false;
+                                    if (itemValueInner instanceof JSONObject) {
+                                        JSONObject valueInnerInner = (JSONObject) itemValueInner;
+                                        if (valueInnerInner.get("ref") != null) {
+                                            QueryAssist QueryAssistInner = new QueryAssist(queryAssist.rowChangeNeed);
+                                            SceneDataPrimitive svInner_value_primitive = parseCriteriaRef(Repository, valueInnerInner, sv,
+                                                    QueryAssistInner);
+                                            if (QueryAssistInner.rowChangeNeed) {
+                                                queryAssist.rowFactor.merge(QueryAssistInner.rowFactor);
+                                            }
+                                            itemValueInner = svInner_value_primitive.value;
+                                            change = svInner_value_primitive.change;
+                                        }
+                                    }
+                                    switch (itemKeyInner) {
+                                        case "e": {
+                                            Match.MatchE MatchInner = new Match.MatchE(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "ne": {
+                                            Match.MatchNe MatchInner = new Match.MatchNe(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "gt": {
+                                            Match.MatchGt MatchInner = new Match.MatchGt(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "gte": {
+                                            Match.MatchGte MatchInner = new Match.MatchGte(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "lt": {
+                                            Match.MatchLt MatchInner = new Match.MatchLt(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "lte": {
+                                            Match.MatchLte MatchInner = new Match.MatchLte(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "regex": {
+                                            Match.MatchRegex MatchInner = new Match.MatchRegex(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "contain": {
+                                            Match.MatchContain MatchInner = new Match.MatchContain(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "startwith": {
+                                            Match.MatchStartwith MatchInner = new Match.MatchStartwith(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                        case "array_size": {
+                                            Match.MatchArraySize MatchInner = new Match.MatchArraySize(itemValueInner, change);
+                                            matchList.add(MatchInner);
+                                            break;
+                                        }
+                                    }
+                                    break;
+                                }
+                                case "in":
+                                case "notin":
+                                case "array_e":
+                                case "array_ne":
+                                case "array_include":
+                                case "array_included":
+                                case "array_exclude":
+                                case "array_intersect":
+                                    if (itemValueInner instanceof JSONObject && ((JSONObject) itemValueInner).containsKey("pass")) {
+                                        switch (itemKeyInner) {
+                                            case "in": {
+                                                Match.MatchIn MatchInner = new Match.MatchIn(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "notin": {
+                                                Match.MatchNotin MatchInner = new Match.MatchNotin(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_e": {
+                                                Match.MatchArrayE MatchInner = new Match.MatchArrayE(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_ne": {
+                                                Match.MatchArrayNe MatchInner = new Match.MatchArrayNe(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_include": {
+                                                Match.MatchArrayInclude MatchInner = new Match.MatchArrayInclude(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_included": {
+                                                Match.MatchArrayIncluded MatchInner = new Match.MatchArrayIncluded(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_exclude": {
+                                                Match.MatchArrayExclude MatchInner = new Match.MatchArrayExclude(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_intersect": {
+                                                Match.MatchArrayIntersect MatchInner = new Match.MatchArrayIntersect(null, false);
+                                                MatchInner.pass = true;
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                        }
+                                    } else {
+                                        HashSet<Object> valueSet = new HashSet<Object>();
                                         QueryAssist QueryAssistInner = new QueryAssist(queryAssist.rowChangeNeed);
-                                        SceneDataPrimitive svInner_value_primitive = parseCriteriaRef(Repository, valueInnerInner, sv,
-                                                QueryAssistInner);
+                                        SceneDataSet resultArray = parseSet(Repository, sv, itemValueInner, QueryAssistInner, true);
                                         if (QueryAssistInner.rowChangeNeed) {
                                             queryAssist.rowFactor.merge(QueryAssistInner.rowFactor);
                                         }
-                                        itemValueInner = svInner_value_primitive.value;
-                                        change = svInner_value_primitive.change;
-                                    }
-                                }
-                                if (itemKeyInner.equals("e")) {
-                                    Match_e MatchInner = new Match_e(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("ne")) {
-                                    Match_ne MatchInner = new Match_ne(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("gt")) {
-                                    Match_gt MatchInner = new Match_gt(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("gte")) {
-                                    Match_gte MatchInner = new Match_gte(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("lt")) {
-                                    Match_lt MatchInner = new Match_lt(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("lte")) {
-                                    Match_lte MatchInner = new Match_lte(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("regex")) {
-                                    Match_regex MatchInner = new Match_regex(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("contain")) {
-                                    Match_contain MatchInner = new Match_contain(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("startwith")) {
-                                    Match_startwith MatchInner = new Match_startwith(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("array_size")) {
-                                    Match_array_size MatchInner = new Match_array_size(itemValueInner, change);
-                                    matchList.add(MatchInner);
-                                }
-                            } else if (itemKeyInner.equals("in") || itemKeyInner.equals("notin") || itemKeyInner.equals("array_e")
-                                    || itemKeyInner.equals("array_ne") || itemKeyInner.equals("array_include")
-                                    || itemKeyInner.equals("array_included") || itemKeyInner.equals("array_exclude")
-                                    || itemKeyInner.equals("array_intersect")) {
-                                if (itemValueInner instanceof JSONObject && ((JSONObject) itemValueInner).containsKey("pass")) {
-                                    if (itemKeyInner.equals("in")) {
-                                        Match_in MatchInner = new Match_in(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("notin")) {
-                                        Match_notin MatchInner = new Match_notin(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_e")) {
-                                        Match_array_e MatchInner = new Match_array_e(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_ne")) {
-                                        Match_array_ne MatchInner = new Match_array_ne(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_include")) {
-                                        Match_array_include MatchInner = new Match_array_include(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_included")) {
-                                        Match_array_included MatchInner = new Match_array_included(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_exclude")) {
-                                        Match_array_exclude MatchInner = new Match_array_exclude(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_intersect")) {
-                                        Match_array_intersect MatchInner = new Match_array_intersect(null, false);
-                                        MatchInner.pass = true;
-                                        matchList.add(MatchInner);
-                                    }
-                                } else {
-                                    HashSet<Object> valueSet = new HashSet<Object>();
-                                    QueryAssist QueryAssistInner = new QueryAssist(queryAssist.rowChangeNeed);
-                                    SceneDataSet resultArray = parseSet(Repository, sv, itemValueInner, QueryAssistInner, true);
-                                    if (QueryAssistInner.rowChangeNeed) {
-                                        queryAssist.rowFactor.merge(QueryAssistInner.rowFactor);
-                                    }
-                                    for (SceneDataValue resultItem : resultArray.singleValueSet) {
-                                        SceneDataValue resultItemValue = (resultItem);
-                                        if (resultItemValue == null || resultItemValue.value_prim == null
-                                                || resultItemValue.value_prim.value == null) {
-                                            valueSet.add(null);
-                                        } else {
-                                            Object normalize_value = DataUtil.primitive_normalize(resultItemValue.value_prim.value);
-                                            if (!valueSet.contains(normalize_value)) {
-                                                valueSet.add(normalize_value);
+                                        for (SceneDataValue resultItem : resultArray.singleValueSet) {
+                                            SceneDataValue resultItemValue = (resultItem);
+                                            if (resultItemValue == null || resultItemValue.value_prim == null
+                                                    || resultItemValue.value_prim.value == null) {
+                                                valueSet.add(null);
+                                            } else {
+                                                Object normalize_value = DataUtil.primitive_normalize(resultItemValue.value_prim.value);
+                                                if (!valueSet.contains(normalize_value)) {
+                                                    valueSet.add(normalize_value);
+                                                }
+                                            }
+                                        }
+                                        switch (itemKeyInner) {
+                                            case "in": {
+                                                Match.MatchIn MatchInner = new Match.MatchIn(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "notin": {
+                                                Match.MatchNotin MatchInner = new Match.MatchNotin(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_e": {
+                                                Match.MatchArrayE MatchInner = new Match.MatchArrayE(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_ne": {
+                                                Match.MatchArrayNe MatchInner = new Match.MatchArrayNe(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_include": {
+                                                Match.MatchArrayInclude MatchInner = new Match.MatchArrayInclude(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_included": {
+                                                Match.MatchArrayIncluded MatchInner = new Match.MatchArrayIncluded(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_exclude": {
+                                                Match.MatchArrayExclude MatchInner = new Match.MatchArrayExclude(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
+                                            }
+                                            case "array_intersect": {
+                                                Match.MatchArrayIntersect MatchInner = new Match.MatchArrayIntersect(valueSet, resultArray.getRowChange());
+                                                matchList.add(MatchInner);
+                                                break;
                                             }
                                         }
                                     }
-                                    if (itemKeyInner.equals("in")) {
-                                        Match_in MatchInner = new Match_in(valueSet, resultArray.getRowChange());
+                                    break;
+                                case "array_elemMatch_exist":
+                                case "array_elemMatch_all": {
+                                    boolean change = false;
+                                    JSONObject itemValueInnerJSON = (JSONObject) itemValueInner;
+                                    CriteriaBase criteria_elemMatch = parseCriteria(Repository, sv, itemValueInnerJSON, new QueryAssist(),
+                                            new ConcurrentHashMap<String, Boolean>());
+                                    if ("array_elemMatch_exist".equals(itemKeyInner)) {
+                                        Match.MatchArrayElemMatchExist MatchInner = new Match.MatchArrayElemMatchExist(criteria_elemMatch, change);
                                         matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("notin")) {
-                                        Match_notin MatchInner = new Match_notin(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_e")) {
-                                        Match_array_e MatchInner = new Match_array_e(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_ne")) {
-                                        Match_array_ne MatchInner = new Match_array_ne(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_include")) {
-                                        Match_array_include MatchInner = new Match_array_include(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_included")) {
-                                        Match_array_included MatchInner = new Match_array_included(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_exclude")) {
-                                        Match_array_exclude MatchInner = new Match_array_exclude(valueSet, resultArray.getRowChange());
-                                        matchList.add(MatchInner);
-                                    } else if (itemKeyInner.equals("array_intersect")) {
-                                        Match_array_intersect MatchInner = new Match_array_intersect(valueSet, resultArray.getRowChange());
+                                    } else if ("array_elemMatch_all".equals(itemKeyInner)) {
+                                        Match.MatchArrayElemMatchAll MatchInner = new Match.MatchArrayElemMatchAll(criteria_elemMatch, change);
                                         matchList.add(MatchInner);
                                     }
-                                }
-                            } else if (itemKeyInner.equals("array_elemMatch_exist") || itemKeyInner.equals("array_elemMatch_all")) {
-                                boolean change = false;
-                                JSONObject itemValueInnerJSON = (JSONObject) itemValueInner;
-                                CriteriaBase criteria_elemMatch = parseCriteria(Repository, sv, itemValueInnerJSON, new QueryAssist(),
-                                        new ConcurrentHashMap<String, Boolean>());
-                                if (itemKeyInner.equals("array_elemMatch_exist")) {
-                                    Match_array_elemMatch_exist MatchInner = new Match_array_elemMatch_exist(criteria_elemMatch, change);
-                                    matchList.add(MatchInner);
-                                } else if (itemKeyInner.equals("array_elemMatch_all")) {
-                                    Match_array_elemMatch_all MatchInner = new Match_array_elemMatch_all(criteria_elemMatch, change);
-                                    matchList.add(MatchInner);
+                                    break;
                                 }
                             }
                         }
                     }
                 } else {
-                    Match_e Match_e = new Match_e(itemValue, false);
+                    Match.MatchE Match_e = new Match.MatchE(itemValue, false);
                     matchList.add(Match_e);
                 }
                 CriteriaDefault.column2MatchList.put(itemKey, matchList);

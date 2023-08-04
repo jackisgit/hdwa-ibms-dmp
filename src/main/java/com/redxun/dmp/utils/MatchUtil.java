@@ -1,4 +1,4 @@
-package com.redxun.dmp.entity.criteria;
+package com.redxun.dmp.utils;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -76,7 +76,7 @@ public class MatchUtil {
                             : (noString1 instanceof Long ? (Long) noString1 : ((BigInteger) noString1).longValue());
                     Double value2 = noString2 instanceof Float ? (Float) noString2
                             : (noString2 instanceof Double ? (Double) noString2 : ((BigDecimal) noString2).doubleValue());
-                    compareRsult = 0 - value2.compareTo(value1.doubleValue());
+                    compareRsult = -value2.compareTo(value1.doubleValue());
                 }
             } else {
                 Long value1 = noString1 instanceof Integer ? (Integer) noString1
