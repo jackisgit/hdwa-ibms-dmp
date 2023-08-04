@@ -78,9 +78,9 @@ public class PathApiService {
      * @param sqlJson
      * @return
      */
-    public Object query(JSONObject sqlJson) {
-        Object content;
+    private Object query(JSONObject sqlJson) {
         try {
+            Object content;
             String projectId = (String) sqlJson.get(BaseDecConstant.PROJECT_ID);
             RepositoryImpl repository = PathDataContainer.projectMap.get(projectId);
             Integer level = (Integer) sqlJson.get(BaseDecConstant.READ_LEVEL);

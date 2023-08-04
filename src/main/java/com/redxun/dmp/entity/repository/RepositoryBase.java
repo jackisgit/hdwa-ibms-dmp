@@ -20,7 +20,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Data
 public class RepositoryBase {
 
-    public boolean check_static_value_basic = false;
     public boolean check_Criteria_useless_item = false;// expression quote trend curve
 
 
@@ -119,79 +118,15 @@ public class RepositoryBase {
     public RepositoryBase() {
     }
 
-
     public ConcurrentHashMap<SceneDataPrimitive, String> sdv2point() {
-        return new ConcurrentHashMap<SceneDataPrimitive, String>();
+        return new ConcurrentHashMap<>(16);
     }
 
     public ConcurrentHashMap<SceneDataPrimitive, String> sdv2set() {
-        return new ConcurrentHashMap<SceneDataPrimitive, String>();
+        return new ConcurrentHashMap<>(16);
     }
 
     public SceneDataSet parseSource(JSONObject descSet, String source) {
         return null;
-    }
-
-    public int addWaitCompute(SceneDataSet set) {
-        int add_count = 0;
-        try {
-            List<SceneDataValue> sdvAffectList = new CopyOnWriteArrayList<SceneDataValue>();
-            JSONObject result = new JSONObject();
-            this.dependency.get_after_value_array(set, sdvAffectList, result);
-            for (SceneDataValue sdvAffect : sdvAffectList) {
-                this.WaitCompute.offer(new WaitItem(sdvAffect, new Date()));
-                add_count++;
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return add_count;
-    }
-
-    public void addWaitCompute(SceneDataSet value_array, String col) {
-        if (this.dependency.SetColumn2sdv.containsKey(value_array)) {
-            Map<String, Map<SceneDataValue, Boolean>> Column2sdv = this.dependency.SetColumn2sdv.get(value_array);
-            if (Column2sdv.containsKey(col)) {
-                Map<SceneDataValue, Boolean> afterList = Column2sdv.get(col);
-                for (SceneDataValue key : afterList.keySet()) {
-                    this.WaitCompute.offer(new WaitItem(key, new Date()));
-                }
-            }
-        }
-    }
-
-    public int addWaitCompute(SceneDataValue sdv) {
-        int add_count = 0;
-        try {
-            List<SceneDataValue> sdvAffectList = new CopyOnWriteArrayList<SceneDataValue>();
-            this.dependency.get_after(this, sdv, sdvAffectList);
-            for (SceneDataValue sdvAffect : sdvAffectList) {
-                this.WaitCompute.offer(new WaitItem(sdvAffect, new Date()));
-                add_count++;
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return add_count;
-    }
-
-    public void ComputeOccur(SceneDataValue sdv) {
-
-    }
-
-    public void log_step_count(int step_count) {
-
-    }
-
-    public void log_step_begin(int step, int property_count, int value_count) {
-
-    }
-
-    public void log_step_end(int step, int finish_count) {
-
-    }
-
-    public void log_error(String path, String message) {
-
     }
 }

@@ -103,7 +103,6 @@ public class CalculateApiJsonUtil {
         properties.stream()
                 .filter(property -> property.getPropertyValueType().equals(BaseDecConstant.STATIC))
                 .filter(property -> !property.propertyValueSchema.equals(BaseDecConstant.JSONARRAY) && !property.propertyValueSchema.equals(BaseDecConstant.JSONOBJECT))
-                .filter(property -> repositoryBase.check_static_value_basic)
                 .filter(property -> property.static_value == null || property.static_value.length() == 0)
                 .forEach(property -> {
                     ExceptionItem exceptionItem = null;
@@ -210,9 +209,6 @@ public class CalculateApiJsonUtil {
      */
     public static void calculateAll(RepositoryBase repositoryBase, List<List<SceneProperty>> propertyList) throws Exception {
         repositoryBase.objectData = new SceneDataObject(repositoryBase, null, null, null, repositoryBase.sceneObject, null, null);
-        repositoryBase.log_step_count(propertyList.size());
-        final int[] step = {1};
-
         propertyList.forEach(sceneProperties -> {
             List<SceneDataValue> itemList = new CopyOnWriteArrayList<>();
 

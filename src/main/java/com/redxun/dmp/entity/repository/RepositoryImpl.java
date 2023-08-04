@@ -132,9 +132,6 @@ public class RepositoryImpl extends RepositoryBase {
     public SceneDataSet relationAll = new SceneDataSet(false);
 
 
-    public ConcurrentHashMap<String, ConcurrentHashMap<String, String>> info2point = new ConcurrentHashMap<String, ConcurrentHashMap<String, String>>();
-
-
     public RepositoryImpl(String groupCode, String projectId) {
         super();
         this.groupCode = groupCode;
