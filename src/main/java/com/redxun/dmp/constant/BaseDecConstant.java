@@ -30,9 +30,24 @@ public class BaseDecConstant {
     public static final String MANAGED_OBJECT = "管理对象";
 
     /**
+     * 字典编码 String
+     */
+    public static final String DICTIONARY_ENCODING = "字典编码";
+
+    /**
      * idString
      */
     public static final String ID = "id";
+
+    /**
+     * name String
+     */
+    public static final String NAME = "name";
+
+    /**
+     * aliasName String
+     */
+    public static final String ALIAS_NAME = "aliasName";
     /**
      * ibms String
      */
@@ -85,7 +100,6 @@ public class BaseDecConstant {
      * from string
      */
     public static final String FROM = "from";
-
 
 
     /**
@@ -214,6 +228,11 @@ public class BaseDecConstant {
      * QueryType String
      */
     public static final String QUERY_TYPE = "QueryType";
+
+    /**
+     * select String
+     */
+    public static final String SELECT = "select";
     /**
      * expression String
      */
@@ -295,6 +314,53 @@ public class BaseDecConstant {
      * projectId String
      */
     public static final String PROJECT_ID = "projectId";
+
+
+    /**
+     * read_level String
+     */
+    public static final String READ_LEVEL = "read_level";
+
+
+    /**
+     * result String
+     */
+    public static final String RESULT = "result";
+
+
+    /**
+     * data String
+     */
+    public static final String DATA = "data";
+
+
+    /**
+     * count String
+     */
+    public static final String COUNT = "count";
+
+    /**
+     * Source String
+     */
+    public static final String SOURCE = "Source";
+
+
+    /**
+     * Target String
+     */
+    public static final String TARGET = "Target";
+
+
+    /**
+     * success String
+     */
+    public static final String SUCCESS = "success";
+
+
+    /**
+     * onlyCount String
+     */
+    public static final String ONLY_COUNT = "onlyCount";
 
 
 }
