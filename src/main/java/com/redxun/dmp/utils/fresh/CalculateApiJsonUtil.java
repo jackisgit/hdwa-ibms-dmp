@@ -57,27 +57,27 @@ public class CalculateApiJsonUtil {
                     }
 
                     //检查表达式格式
-                    if (sqlJson != null) {
-                        String queryType = (String) sqlJson.get(BaseDecConstant.QUERY_TYPE);
-                        if (queryType != null) {
-                            if (queryType.equals(BaseDecConstant.EXPRESSION)) {
-                                String expression = (String) sqlJson.get(BaseDecConstant.EXPRESSION);
-                                JSONObject criteriaObject = (JSONObject) sqlJson.get(BaseDecConstant.CRITERIA);
-                                try {
-                                    List<ExceptionItem> exceptionListInner = ExpressionUtil.buildAndPut(repositoryBase, property, expression, criteriaObject);
-                                    exceptionList.addAll(exceptionListInner);
-                                } catch (Exception e) {
-                                    ExceptionItem exceptionItem = null;
-                                    try {
-                                        exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "表达式格式错误", expression);
-                                    } catch (Exception e2) {
-                                        log.error("检查：" + BaseDecConstant.EXPRESSION + "---出现异常");
-                                    }
-                                    exceptionList.add(exceptionItem);
-                                }
-                            }
-                        }
-                    }
+                    //if (sqlJson != null) {
+                    //    String queryType = (String) sqlJson.get(BaseDecConstant.QUERY_TYPE);
+                    //    if (queryType != null) {
+                    //        if (queryType.equals(BaseDecConstant.EXPRESSION)) {
+                    //            String expression = (String) sqlJson.get(BaseDecConstant.EXPRESSION);
+                    //            JSONObject criteriaObject = (JSONObject) sqlJson.get(BaseDecConstant.CRITERIA);
+                    //            try {
+                    //                List<ExceptionItem> exceptionListInner = ExpressionUtil.buildAndPut(repositoryBase, property, expression, criteriaObject);
+                    //                exceptionList.addAll(exceptionListInner);
+                    //            } catch (Exception e) {
+                    //                ExceptionItem exceptionItem = null;
+                    //                try {
+                    //                    exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "表达式格式错误", expression);
+                    //                } catch (Exception e2) {
+                    //                    log.error("检查：" + BaseDecConstant.EXPRESSION + "---出现异常");
+                    //                }
+                    //                exceptionList.add(exceptionItem);
+                    //            }
+                    //        }
+                    //    }
+                    //}
                 });
 
         //检查deamon
