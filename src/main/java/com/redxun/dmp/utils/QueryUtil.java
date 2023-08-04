@@ -108,7 +108,7 @@ public class QueryUtil {
                     SceneDataPrimitive SceneValuePrimitive = new SceneDataPrimitive();
                     result = SceneValuePrimitive;
                     CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
-                    CriteriaDefault CriteriaDefault = (CriteriaDefault) criteria;
+                    Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
                     for (String var : varDict.keySet()) {
                         Match_e me = (Match_e) CriteriaDefault.column2MatchList.get(var).get(0);
                         if (me.change()) {
@@ -161,7 +161,7 @@ public class QueryUtil {
                 }
             } else if (QueryType.equals("quote")) {
                 CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
-                CriteriaDefault CriteriaDefault = (CriteriaDefault) criteria;
+                Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
                 MatchBase MatchBase = CriteriaDefault.column2MatchList.get("quote").get(0);
                 if (sv != null && sv.rel_property != null && sv.rel_property.propertyValueSchema.equals("JSONArray")) {
                     SceneDataSet resultTmp = new SceneDataSet(true);
@@ -582,25 +582,25 @@ public class QueryUtil {
                     criteriaList.add(criteriaInner);
                 }
                 if (LogicOperatorString.equals("and")) {
-                    Criteria_and Criteria_and = new Criteria_and();
+                    Criteria.CriteriaAnd Criteria_and =new  Criteria.CriteriaAnd();
                     Criteria_and.criteriaList = criteriaList;
                     criteria = Criteria_and;
                 } else {
-                    Criteria_or Criteria_or = new Criteria_or();
+                    Criteria.CriteriaOr Criteria_or = new Criteria.CriteriaOr();
                     Criteria_or.criteriaList = criteriaList;
                     criteria = Criteria_or;
                 }
             } else if (LogicOperatorString.equals("not")) {
                 JSONObject CriteriaObjectInner = (JSONObject) CriteriaObject.get("Criteria");
                 CriteriaBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
-                Criteria_not Criteria_not = new Criteria_not();
+                Criteria.CriteriaNot Criteria_not = new Criteria.CriteriaNot();
                 Criteria_not.criteria = criteriaInner;
                 criteria = Criteria_not;
             } else {
                 criteria = null;
             }
         } else {
-            CriteriaDefault CriteriaDefault = new CriteriaDefault();
+            Criteria.CriteriaDefault CriteriaDefault = new Criteria.CriteriaDefault();
             for (String itemKey : CriteriaObject.keySet()) {
                 CriteriaColumns.put(itemKey, true);
                 Object itemValue = CriteriaObject.get(itemKey);
@@ -1287,13 +1287,13 @@ public class QueryUtil {
     }
 
     private static boolean criteriaColumnChange(Map<String, Boolean> colChangeMap, CriteriaBase criteria) {
-        if (criteria instanceof Criteria_and || criteria instanceof Criteria_or) {
+        if (criteria instanceof Criteria.CriteriaAnd || criteria instanceof Criteria.CriteriaOr) {
             List<CriteriaBase> criteriaList;
-            if (criteria instanceof Criteria_and) {
-                Criteria_and Criteria_and = (Criteria_and) criteria;
+            if (criteria instanceof Criteria.CriteriaAnd) {
+                Criteria.CriteriaAnd Criteria_and = (Criteria.CriteriaAnd) criteria;
                 criteriaList = Criteria_and.criteriaList;
             } else {
-                Criteria_or Criteria_or = (Criteria_or) criteria;
+                Criteria.CriteriaOr Criteria_or = (Criteria.CriteriaOr) criteria;
                 criteriaList = Criteria_or.criteriaList;
             }
             for (CriteriaBase criteriaInner : criteriaList) {
@@ -1303,13 +1303,13 @@ public class QueryUtil {
                 }
             }
             return false;
-        } else if (criteria instanceof Criteria_not) {
-            Criteria_not Criteria_not = (Criteria_not) criteria;
+        } else if (criteria instanceof Criteria.CriteriaNot) {
+            Criteria.CriteriaNot Criteria_not = (Criteria.CriteriaNot) criteria;
             CriteriaBase criteriaInner = Criteria_not.criteria;
             boolean tmp = criteriaColumnChange(colChangeMap, criteriaInner);
             return tmp;
-        } else if (criteria instanceof CriteriaDefault) {
-            CriteriaDefault CriteriaDefault = (CriteriaDefault) criteria;
+        } else if (criteria instanceof Criteria.CriteriaDefault) {
+            Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
                 if (colChangeMap.containsKey(col)) {
                     return true;
@@ -1321,13 +1321,13 @@ public class QueryUtil {
     }
 
     private static boolean criteriaValueChange(CriteriaBase criteria) {
-        if (criteria instanceof Criteria_and || criteria instanceof Criteria_or) {
+        if (criteria instanceof Criteria.CriteriaAnd || criteria instanceof Criteria.CriteriaOr) {
             List<CriteriaBase> criteriaList;
-            if (criteria instanceof Criteria_and) {
-                Criteria_and Criteria_and = (Criteria_and) criteria;
+            if (criteria instanceof Criteria.CriteriaAnd) {
+                Criteria.CriteriaAnd Criteria_and = (Criteria.CriteriaAnd) criteria;
                 criteriaList = Criteria_and.criteriaList;
             } else {
-                Criteria_or Criteria_or = (Criteria_or) criteria;
+                Criteria.CriteriaOr Criteria_or = (Criteria.CriteriaOr) criteria;
                 criteriaList = Criteria_or.criteriaList;
             }
             for (CriteriaBase criteriaInner : criteriaList) {
@@ -1337,13 +1337,13 @@ public class QueryUtil {
                 }
             }
             return false;
-        } else if (criteria instanceof Criteria_not) {
-            Criteria_not Criteria_not = (Criteria_not) criteria;
+        } else if (criteria instanceof Criteria.CriteriaNot) {
+            Criteria.CriteriaNot Criteria_not = (Criteria.CriteriaNot) criteria;
             CriteriaBase criteriaInner = Criteria_not.criteria;
             boolean tmp = criteriaValueChange(criteriaInner);
             return tmp;
-        } else if (criteria instanceof CriteriaDefault) {
-            CriteriaDefault CriteriaDefault = (CriteriaDefault) criteria;
+        } else if (criteria instanceof Criteria.CriteriaDefault) {
+            Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
                 List<MatchBase> matchList = CriteriaDefault.column2MatchList.get(col);
                 for (MatchBase matchBase : matchList) {
