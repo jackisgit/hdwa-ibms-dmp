@@ -96,7 +96,6 @@ public class RWDUtil {
     }
 
 
-
     public static boolean isRunParam(List<SceneDataObject> infoArray, String code) {
         for (int i = 0; i < infoArray.size(); i++) {
             SceneDataObject infoJSON = infoArray.get(i);

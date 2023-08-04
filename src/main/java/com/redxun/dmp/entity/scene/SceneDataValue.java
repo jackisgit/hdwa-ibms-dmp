@@ -26,7 +26,7 @@ public class SceneDataValue {
 
     public SceneProperty rel_property;
 
-    public SceneDataObject value_object ;
+    public SceneDataObject value_object;
     public SceneDataSet value_array;
     public SceneDataPrimitive value_prim;
 

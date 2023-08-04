@@ -187,36 +187,36 @@ public enum RelationModel {
         this.graphCode = graphCode;
     }
 
-    public void setObjFrom(String objFrom) {
-        this.objFrom = objFrom;
-    }
-
-    public void setObjTo(String objTo) {
-        this.objTo = objTo;
-    }
-
     public String getObjFrom() {
         return objFrom;
+    }
+
+    public void setObjFrom(String objFrom) {
+        this.objFrom = objFrom;
     }
 
     public String getObjTo() {
         return objTo;
     }
 
-    public void setFromName(String fromName) {
-        this.fromName = fromName;
-    }
-
-    public void setToName(String toName) {
-        this.toName = toName;
+    public void setObjTo(String objTo) {
+        this.objTo = objTo;
     }
 
     public String getFromName() {
         return fromName;
     }
 
+    public void setFromName(String fromName) {
+        this.fromName = fromName;
+    }
+
     public String getToName() {
         return toName;
+    }
+
+    public void setToName(String toName) {
+        this.toName = toName;
     }
 
     public String getFromMultiple() {

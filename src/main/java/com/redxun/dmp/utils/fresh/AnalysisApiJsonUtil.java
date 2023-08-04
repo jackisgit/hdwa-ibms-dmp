@@ -15,6 +15,7 @@ public class AnalysisApiJsonUtil {
 
     /**
      * 解析入口
+     *
      * @param repository
      */
     public static void analysisMain(RepositoryBase repository) {

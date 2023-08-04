@@ -2,10 +2,10 @@ package com.redxun.dmp.utils.fresh;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneObject;
 import com.redxun.dmp.entity.scene.SceneProperty;
-import com.redxun.dmp.constant.BaseDecConstant;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -19,6 +19,7 @@ public class BaseApiUtil {
 
     /**
      * 获取下级所有非custom自定义类型的对象
+     *
      * @param object
      * @return
      */
@@ -32,6 +33,7 @@ public class BaseApiUtil {
 
     /**
      * 获取下级所有非custom自定义类型的属性
+     *
      * @param property
      * @return
      */

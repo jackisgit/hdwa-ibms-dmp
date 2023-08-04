@@ -28,7 +28,7 @@ public class PhysicalWorldControl {
      * @return 下载物理世界数据
      */
     @PostMapping("/downLoadPhysicalWorld")
-    public Object downLoadPhysicalWorld(@RequestBody Map<String,String> map) {
+    public Object downLoadPhysicalWorld(@RequestBody Map<String, String> map) {
         PhysicalParam param = new PhysicalParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
         param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
         return physicalWorldService.downLoadPhysicalWorld(param);
@@ -38,7 +38,7 @@ public class PhysicalWorldControl {
      * @return 加载物理世界数据
      */
     @PostMapping("/loadPhysicalWorld")
-    public Object loadPhysicalWorld(@RequestBody Map<String,String> map) {
+    public Object loadPhysicalWorld(@RequestBody Map<String, String> map) {
         PhysicalParam param = new PhysicalParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
         param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
         return physicalWorldService.loadPhysicalWorld(param);

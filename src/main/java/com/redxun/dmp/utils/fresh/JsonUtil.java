@@ -18,11 +18,12 @@ import java.nio.file.Paths;
 public class JsonUtil {
 
     /**
-     *  加载json文件为jsonObject
+     * 加载json文件为jsonObject
+     *
      * @param path 文件绝对路径
      * @return
      */
-    public static JSONObject loadJsonFileToJsonObject(String path){
+    public static JSONObject loadJsonFileToJsonObject(String path) {
         try {
             Reader reader = new InputStreamReader(Files.newInputStream(Paths.get(path)), StandardCharsets.UTF_8);
             return (JSONObject) new JSONReader(reader).readObject();

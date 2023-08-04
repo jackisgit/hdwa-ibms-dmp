@@ -138,7 +138,7 @@ public class QueryUtil {
                         }
                     }
                     for (String var : varStringDict.keySet()) {
-                        Match.MatchE me = ( Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
+                        Match.MatchE me = (Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }
@@ -189,7 +189,7 @@ public class QueryUtil {
                     SceneDataPrimitive SceneValuePrimitive = new SceneDataPrimitive();
                     result = SceneValuePrimitive;
                     if (MatchBase instanceof Match.MatchE) {
-                        Match.MatchE me = ( Match.MatchE) MatchBase;
+                        Match.MatchE me = (Match.MatchE) MatchBase;
                         if (me.change()) {
                             SceneValuePrimitive.change = true;
                         }

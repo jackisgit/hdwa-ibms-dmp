@@ -9,9 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * 路径数据容器
  */
 public class PathDataContainer {
-	/**
-	 * <p>数据容器</p>
-	 * <p>projectId-----数据</p>
-	 */
+    /**
+     * <p>数据容器</p>
+     * <p>projectId-----数据</p>
+     */
     public static Map<String, RepositoryImpl> projectMap = new ConcurrentHashMap<>(16);
 }
