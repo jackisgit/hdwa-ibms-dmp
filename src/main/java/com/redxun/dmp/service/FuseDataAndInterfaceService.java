@@ -2,7 +2,6 @@ package com.redxun.dmp.service;
 
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.entity.param.PhysicalParam;
-import com.redxun.dmp.entity.repository.PathDataContainer;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,7 +19,7 @@ public class FuseDataAndInterfaceService {
     private PhysicalWorldService physicalWorldService;
 
     @Autowired
-    private DynamicInterfaceService dynamicInterfaceService;
+    private DynamicInterfaceAndMergeDataService dynamicInterfaceAndMergeDataService;
 
     /**
      * 融合物理世界数据和动态接口数据
@@ -30,9 +29,7 @@ public class FuseDataAndInterfaceService {
         //加载物理世界数据
         physicalWorldService.loadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId(), param.getRepository()));
         //加载接口融合数据
-        dynamicInterfaceService.loadInterface(param);
-        //保存到数据容器
-        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
+        dynamicInterfaceAndMergeDataService.loadInterfaceAndMergeData(param);
         log.warn("*********结束融合物理世界数据和动态接口****" + param.getProjectId());
         return "ok";
     }
@@ -49,9 +46,7 @@ public class FuseDataAndInterfaceService {
         //加载物理世界数据
         physicalWorldService.loadPhysicalWorld(physicalParam);
         //加载接口融合数据
-        dynamicInterfaceService.loadInterface(param);
-        //保存到数据容器
-        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
+        dynamicInterfaceAndMergeDataService.loadInterfaceAndMergeData(param);
         log.warn("*********结束全流程操作****" + param.getProjectId());
         return "ok";
     }

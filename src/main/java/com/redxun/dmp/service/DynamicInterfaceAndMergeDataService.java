@@ -6,7 +6,6 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
-import com.redxun.dmp.entity.param.PhysicalParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.entity.scene.SceneDataSet;
@@ -19,7 +18,6 @@ import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import com.redxun.dmp.utils.fresh.JsonUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -32,22 +30,24 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * @author abao
  * @since 2023/7/24
- * 动态接口
+ * 动态接口融合数据
  */
 @Slf4j
 @Service
-public class DynamicInterfaceService {
+public class DynamicInterfaceAndMergeDataService {
 
     /**
-     * 加载动态接口
+     * 加载动态接口融合数据
      */
-    public Object loadInterface(InterfaceParam param) {
+    public Object loadInterfaceAndMergeData(InterfaceParam param) {
         // TODO: 2023/8/4 根据广场判断使用配置
         param.setPath("config/10001_BASE.json");
         //加载接口数据
         analysisConfig(param.getRepository(), param.getPath());
         //融合接口和数据
         analysisData(param.getRepository());
+        //保存到数据容器
+        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
         return "ok";
     }
 

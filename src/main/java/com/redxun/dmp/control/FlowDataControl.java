@@ -15,11 +15,11 @@ import java.util.Map;
 /**
  * @author abao
  * @since 2023/8/4
- * 融合数据
+ * 数据流程
  */
-@RequestMapping("/fuse")
+@RequestMapping("/flow")
 @RestController
-public class FuseDataAndInterfaceControl {
+public class FlowDataControl {
 
     @Autowired
     private FuseDataAndInterfaceService fuseDataAndInterfaceService;
