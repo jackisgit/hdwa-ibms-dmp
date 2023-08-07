@@ -72,6 +72,7 @@ public class QueryUtil {
                         lock = WalkerWrapper.lock;
                     }
                 } else {
+                    // TODO: 2023/8/4 要修改
                     ANTLRInputStream input = new ANTLRInputStream(new ByteArrayInputStream((sql_json.get("expression") + "$").getBytes()));
                     AdvancedExpressionLexer lexer = new AdvancedExpressionLexer(input);
                     CommonTokenStream tokens = new CommonTokenStream(lexer);

@@ -21,10 +21,24 @@ public class PointDefinerControl {
     private PointDefinerService pointDefinerService;
 
     /**
-     * @return 加载点位定义数据
+     * 加载点位定义数据
+     *
+     * @return
      */
     @PostMapping("/loadPointDefiner")
     public Object loadPointDefiner(@RequestBody PointDefinerParam param) {
         return pointDefinerService.loadPointDefiner(param);
+    }
+
+
+    /**
+     * 查询点位定义数据
+     *
+     * @param param
+     * @return
+     */
+    @RequestMapping("/listPointDefiner")
+    public Object listPointDefiner(@RequestBody PointDefinerParam param) {
+        return pointDefinerService.listPointDefiner(param);
     }
 }

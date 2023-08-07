@@ -22,6 +22,7 @@ public class PathApiControl {
 
 
     /**
+     * 路径查询接口
      * @param param
      * @return
      */

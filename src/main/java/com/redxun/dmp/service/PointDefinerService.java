@@ -5,8 +5,10 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
@@ -17,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -34,6 +37,9 @@ public class PointDefinerService {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+
+    @Autowired
+    private PathApiService pathApiService;
 
     /**
      * 加载点位定义数据
@@ -108,6 +114,53 @@ public class PointDefinerService {
             return classToPointMap;
         } catch (Exception e) {
             log.error("加载点位定义数据异常", e);
+        }
+        return null;
+    }
+
+
+    /**
+     * 查询点位定义数据
+     *
+     * @param param
+     * @return
+     */
+    public Object listPointDefiner(PointDefinerParam param) {
+        try {
+            //条件筛选，满足查询rwd数据
+            JSONObject criteria = new JSONObject();
+            param.getCondition().forEach((s, o) -> {
+                if (s.equals(BaseDecConstant.PROJECT_ID)
+                        || s.equals(BaseDecConstant.GROUP_CODE)
+                        || s.equals(BaseDecConstant.CLASS_CODE)
+                        || s.equals(BaseDecConstant.IBMS_SCENE_CODE)
+                        || s.equals(BaseDecConstant.IBMS_CLASS_CODE)) {
+                    return;
+                }
+                criteria.put(s, o);
+            });
+            //类型编码
+            String classCode = (String) param.getCondition().get(BaseDecConstant.CLASS_CODE);
+            //查询ibms数据
+            if (param.getCondition().containsKey(BaseDecConstant.IBMS_SCENE_CODE) || param.getCondition().containsKey(BaseDecConstant.IBMS_CLASS_CODE)) {
+                //路径数组
+                JSONArray pathArray = new JSONArray();
+                pathArray.addAll(Arrays.asList(BaseDecConstant.BASE, BaseDecConstant.PRODUCT_MODULE, param.getCondition().get(BaseDecConstant.IBMS_SCENE_CODE), BaseDecConstant.MANAGED_OBJECT, param.getCondition().get(BaseDecConstant.IBMS_CLASS_CODE), BaseDecConstant.DICTIONARY_ENCODING));
+                classCode = (String) pathApiService.post(new PathApiParam(param.getProjectId(), pathArray));
+            }
+
+            JSONObject querySql = new JSONObject();
+            JSONObject target = new JSONObject();
+            querySql.put(BaseDecConstant.QUERY_TYPE, BaseDecConstant.SELECT);
+            target.put(BaseDecConstant.SOURCE, BaseDecConstant.RWD);
+            target.put(BaseDecConstant.RWD, BaseDecConstant.INFO);
+            target.put(BaseDecConstant.CLASS_CODE, classCode);
+            querySql.put(BaseDecConstant.TARGET, target);
+            querySql.put(BaseDecConstant.CRITERIA, criteria);
+            querySql.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
+            return pathApiService.queryRwd(querySql);
+        } catch (Exception e) {
+            log.error("查询点位定义数据出现异常" + e);
         }
         return null;
     }

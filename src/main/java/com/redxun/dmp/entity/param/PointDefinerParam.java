@@ -1,5 +1,6 @@
 package com.redxun.dmp.entity.param;
 
+import com.alibaba.fastjson.JSONObject;
 import lombok.Data;
 
 /**
@@ -27,6 +28,11 @@ public class PointDefinerParam {
      */
     private String classCode;
 
+    /**
+     * 条件
+     */
+    private JSONObject condition;
+
     public PointDefinerParam(String groupCode, String projectId, String classCode) {
         this.groupCode = groupCode;
         this.projectId = projectId;
@@ -36,6 +42,13 @@ public class PointDefinerParam {
     public PointDefinerParam(String groupCode, String projectId) {
         this.groupCode = groupCode;
         this.projectId = projectId;
+    }
+
+    public PointDefinerParam(String groupCode, String projectId, String classCode, JSONObject condition) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+        this.classCode = classCode;
+        this.condition = condition;
     }
 
     public PointDefinerParam() {
