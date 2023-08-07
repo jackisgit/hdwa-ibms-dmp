@@ -1,5 +1,6 @@
 package com.redxun.dmp.entity.param;
 
+import com.alibaba.fastjson.JSONObject;
 import lombok.Data;
 
 /**
@@ -31,6 +32,19 @@ public class RelationParam {
      * 关系编码
      */
     private String relCode;
+
+    /**
+     * 条件
+     */
+    private JSONObject condition;
+
+    public RelationParam(String groupCode, String projectId, String graphCode, String relCode, JSONObject condition) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+        this.graphCode = graphCode;
+        this.relCode = relCode;
+        this.condition = condition;
+    }
 
     public RelationParam(String groupCode, String projectId, String graphCode, String relCode) {
         this.groupCode = groupCode;

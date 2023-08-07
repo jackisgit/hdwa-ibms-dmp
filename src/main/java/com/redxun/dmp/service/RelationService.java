@@ -6,9 +6,11 @@ import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
 import com.redxun.dmp.entity.param.RelationParam;
+import com.redxun.dmp.utils.QueryJSONConvert;
 import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
@@ -35,6 +37,9 @@ public class RelationService {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+
+    @Autowired
+    private PathApiService pathApiService;
 
     /**
      * 加载关系数据
@@ -96,6 +101,24 @@ public class RelationService {
             log.error("加载关系数据异常", e);
         }
 
+        return null;
+    }
+
+    /**
+     * 查询关系数据
+     *
+     * @param param
+     * @return
+     */
+    public Object listRelationData(RelationParam param) {
+        try {
+            JSONObject sqlJson = new JSONObject();
+            sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
+            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
+            return pathApiService.queryRwd(sqlJson);
+        } catch (Exception e) {
+            log.error("查询关系数据异常", e);
+        }
         return null;
     }
 
