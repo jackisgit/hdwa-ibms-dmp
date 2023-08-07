@@ -20,10 +20,24 @@ public class RelationControl {
     private RelationService relationService;
 
     /**
-     * @return 加载关系数据
+     * 加载关系数据
+     *
+     * @return
      */
     @PostMapping("/loadRelationData")
     public Object loadRelationData(@RequestBody RelationParam param) {
         return relationService.loadRelationData(param);
+    }
+
+
+    /**
+     * 查询关系数据
+     *
+     * @param param
+     * @return
+     */
+    @RequestMapping("/listRelationData")
+    public Object listRelationData(@RequestBody RelationParam param) {
+        return relationService.listRelationData(param);
     }
 }
