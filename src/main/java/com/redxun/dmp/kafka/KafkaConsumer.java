@@ -20,7 +20,7 @@ public class KafkaConsumer {
      * @author cgd
      * @date 2023/8/7 1:42 PM
      */
-    @KafkaListener(topics = {"${kafka.topic.shishi}"})
+    @KafkaListener(topics = {"${kafka.topic.shishi}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
     public void receiveSsMsg(ConsumerRecord<String, String> record) {
         log.info("接收到实施消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
@@ -32,7 +32,7 @@ public class KafkaConsumer {
      * @author cgd
      * @date 2023/8/7 1:42 PM
      */
-    @KafkaListener(topics = {"${kafka.topic.huiyun}"})
+    @KafkaListener(topics = {"${kafka.topic.huiyun}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
     public void receiveHyMsp(ConsumerRecord<String, String> record) {
         log.info("接收到慧云消息：{}", record.value());
     }
