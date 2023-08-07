@@ -4,9 +4,11 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
+import com.redxun.dmp.utils.QueryJSONConvert;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -34,6 +36,9 @@ public class ObjectDataService {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+
+    @Autowired
+    private PathApiService pathApiService;
 
     /**
      * 加载对象数据
@@ -126,6 +131,24 @@ public class ObjectDataService {
         }
 
 
+        return null;
+    }
+
+    /**
+     * 查询对象数据
+     *
+     * @param param
+     * @return
+     */
+    public Object listObjectData(ObjectParam param) {
+        try {
+            JSONObject sqlJson = new JSONObject();
+            sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
+            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
+            return pathApiService.queryRwd(sqlJson);
+        } catch (Exception e) {
+            log.error("查询对象数据出现异常", e);
+        }
         return null;
     }
 }

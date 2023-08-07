@@ -1,5 +1,6 @@
 package com.redxun.dmp.entity.param;
 
+import com.alibaba.fastjson.JSONObject;
 import lombok.Data;
 
 /**
@@ -21,9 +22,20 @@ public class ObjectParam {
      */
     private String projectId;
 
+    /**
+     * 条件
+     */
+    private JSONObject condition;
+
     public ObjectParam(String groupCode, String projectId) {
         this.groupCode = groupCode;
         this.projectId = projectId;
+    }
+
+    public ObjectParam(String groupCode, String projectId, JSONObject condition) {
+        this.groupCode = groupCode;
+        this.projectId = projectId;
+        this.condition = condition;
     }
 
     public ObjectParam() {

@@ -2,20 +2,32 @@ package com.redxun.dmp.utils;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * 查询语句转换类
+ */
 public class QueryJSONConvert {
 
-    public static void Parse_query(JSONObject param, JSONObject sdk_query_json, String type) {
-        JSONObject criteria = (JSONObject) param.get("criteria");
-        QueryJSONConvert.Parse_criteria(criteria, sdk_query_json, type);
+    /**
+     * 解析查询条件
+     *
+     * @param param
+     * @param queryJson
+     * @param type
+     */
+    public static void parseQuery(JSONObject param, JSONObject queryJson, String type) {
+        JSONObject criteria = new JSONObject((Map<String, Object>) param.get(BaseDecConstant.CRITERIA_2));
+        QueryJSONConvert.Parse_criteria(criteria, queryJson, type);
         if (param.containsKey("onlyCount") && param.get("onlyCount").equals(true)) {
-            JSONObject Aggregation = new JSONObject();
-            Aggregation.put("Function", "count");
-            sdk_query_json.put("Aggregation", Aggregation);
+            JSONObject aggregation = new JSONObject();
+            aggregation.put("Function", "count");
+            queryJson.put("Aggregation", aggregation);
         } else {
+            // TODO: 2023/8/7 其它条件不生效 
             if (param.containsKey("orders")) {
                 JSONArray OrderBy = new JSONArray();
                 JSONArray orders = param.getJSONArray("orders");
@@ -30,19 +42,19 @@ public class QueryJSONConvert {
                     }
                     OrderBy.add(OrderByItem);
                 }
-                sdk_query_json.put("OrderBy", OrderBy);
+                queryJson.put("OrderBy", OrderBy);
             }
             if (param.containsKey("size")) {
-                JSONObject Limit = new JSONObject();
+                JSONObject limit = new JSONObject();
                 int size = param.getInteger("size");
-                Limit.put("Count", size);
+                limit.put("Count", size);
                 if (param.containsKey("page")) {
                     int page = param.getInteger("page");
-                    Limit.put("Skip", (page - 1) * size);
+                    limit.put("Skip", (page - 1) * size);
                 } else {
-                    Limit.put("Skip", 0);
+                    limit.put("Skip", 0);
                 }
-                sdk_query_json.put("Limit", Limit);
+                queryJson.put("Limit", limit);
             }
             if (param.containsKey("withColumns")) {
                 JSONArray withColumns = param.getJSONArray("withColumns");
@@ -51,6 +63,7 @@ public class QueryJSONConvert {
                     String column = withColumns.getString(i);
                     columnMap.put(column, true);
                 }
+                //默认显示的字段
                 String[] needs = {"id", "name", "localId", "localName", "projectId", "classCode", "objType", "valid", "createTime", "createApp",
                         "updateTime", "updateApp", "grouping", "virtualInfoCodes"};
                 for (String need : needs) {
@@ -58,7 +71,7 @@ public class QueryJSONConvert {
                         withColumns.add(need);
                     }
                 }
-                sdk_query_json.put("ReturnColumns", withColumns);
+                queryJson.put("ReturnColumns", withColumns);
             }
         }
     }
@@ -299,7 +312,7 @@ public class QueryJSONConvert {
         JSONObject queryInner = new JSONObject();
         JSONObject param = new JSONObject();
         param.put("criteria", relationFrom);
-        Parse_query(param, queryInner, "object");
+        parseQuery(param, queryInner, "object");
         queryInner.put("UniqueReturnColumn", "id");
         JSONObject in = new JSONObject();
         in.put("in", queryInner);

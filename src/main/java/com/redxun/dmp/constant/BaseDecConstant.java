@@ -178,6 +178,10 @@ public class BaseDecConstant {
      * 标准 String
      */
     public static final String CRITERIA = "Criteria";
+    /**
+     * criteria String
+     */
+    public static final String CRITERIA_2 = "criteria";
 
     /**
      * 标准复数 String

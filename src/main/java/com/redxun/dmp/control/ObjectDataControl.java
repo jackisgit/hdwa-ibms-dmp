@@ -21,10 +21,24 @@ public class ObjectDataControl {
     private ObjectDataService objectDataService;
 
     /**
-     * @return 加载对象数据
+     * 加载对象数据
+     *
+     * @return
      */
     @PostMapping("/loadObjectData")
     public Object loadObjectData(@RequestBody ObjectParam param) {
         return objectDataService.loadObjectData(param);
     }
+
+    /**
+     * 查询对象数据
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listObjectData")
+    public Object listObjectData(@RequestBody ObjectParam param) {
+        return objectDataService.listObjectData(param);
+    }
+
 }
