@@ -115,7 +115,7 @@ spring:
       default-binder: kafka
   kafka:
     #bootstrap-servers:
-    bootstrap-servers:  ${spring.kafka.server}
+    bootstrap-servers: ${spring.kafka.server}
     #生产者配置
     producer:
       retries: 3

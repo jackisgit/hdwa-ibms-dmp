@@ -18,16 +18,16 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 /**
  * @author abao
  * @since 2023/7/18
- * */
+ */
 @EnableDiscoveryClient
 @EnableTransactionManagement
 @EnableFeignInterceptor
 @EnableFeignClients
-@SpringBootApplication
+@SpringBootApplication()
 @EnableBinding({LogOutput.class, ErrLogOutput.class, MsgOutput.class})
 public class HdwaIbmsDmpApplication {
     public static void main(String[] args) {
-        System.setProperty("nacos.logging.default.config.enabled","false");
+        System.setProperty("nacos.logging.default.config.enabled", "false");
         SpringApplication springApplication = new SpringApplication(HdwaIbmsDmpApplication.class);
         //启动完成后执行授权接口监听器。
         springApplication.run(args);

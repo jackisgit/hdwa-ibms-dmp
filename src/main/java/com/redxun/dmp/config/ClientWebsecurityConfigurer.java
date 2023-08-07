@@ -41,8 +41,8 @@ public class ClientWebsecurityConfigurer extends WebSecurityConfigurerAdapter {
         http
                 .authorizeRequests()
                 .antMatchers("/", "/login", "/demo/**", "/restApi/**", "/executor/**",
-                        "/actuator/**", "/wxent/**", "/msg/**", "/classDefiner/**", "/pointDefiner/**", "/objectData/**", "/relation/**",
-                        "/global/**", "/druid/**", "/v2/api-docs/**", "/dynamicInterface/**").permitAll()
+                        "/actuator/**", "/wxent/**", "/dd/**", "/classDefiner/**", "/pointDefiner/**", "/objectData/**", "/relation/**",
+                        "/global/**", "/druid/**", "/v2/api-docs/**", "/interfaceAndMerge/**", "/physicalWorld/**", "/pathApi/**", "/flow/**").permitAll()
                 .anyRequest().authenticated()
                 .withObjectPostProcessor(urlObjectPostProcessor());
 

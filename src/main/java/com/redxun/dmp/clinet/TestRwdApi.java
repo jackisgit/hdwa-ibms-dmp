@@ -52,8 +52,16 @@ public class TestRwdApi {
     public static final String OBJ_TYPE = "objType";
 
 
-    public static final String VALID = "valid";
+    /**
+     * 名称string
+     */
+    public static final String NAME = "name";
 
+
+    /**
+     * 有效状态 string
+     */
+    public static final String VALID = "valid";
 
 
     /**
@@ -65,22 +73,22 @@ public class TestRwdApi {
     /**
      * 测试 查询类型定义接口
      */
-    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?projectId=Pj3413020010&groupCode=WD";
+    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?";
 
 
     /**
      * 测试 查询点位定义接口
      */
-    public static final String LOAD_POINT_URL = "http://10.199.87.73:9930/rwd/def/funcid?projectId=Pj3413020010&groupCode=WD";
+    public static final String LOAD_POINT_URL = "http://10.199.87.73:9930/rwd/def/funcid?";
 
     /**
      * 测试 查询对象数据接口
      */
-    public static final String LOAD_OBJECT_URL = "http://10.199.87.73:9930/rwd/instance/object/query?projectId=Pj3413020010&groupCode=WD";
+    public static final String LOAD_OBJECT_URL = "http://10.199.87.73:9930/rwd/instance/object/query?";
 
 
     /**
      * 测试 查询关系数据接口
      */
-    public static final String LOAD_RELATION_URL = "http://10.199.87.73:9930/rwd/instance/relation/query?projectId=Pj3413020010&groupCode=WD";
+    public static final String LOAD_RELATION_URL = "http://10.199.87.73:9930/rwd/instance/relation/query?";
 }
