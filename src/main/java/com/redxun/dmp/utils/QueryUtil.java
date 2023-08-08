@@ -1311,7 +1311,6 @@ public class QueryUtil {
                 result.set = new CopyOnWriteArrayList<SceneDataObject>();
                 for (SceneDataValue svTmp : svList) {
                     if (svTmp.value_array == null) {
-                        System.out.println(svTmp);
                         continue;
                     }
                     if (svTmp.value_array.getRowChange()) {
@@ -1327,13 +1326,13 @@ public class QueryUtil {
                         }
                     }
                 }
-                if (!result.getRowChange()) {
+             /*   if (!result.getRowChange()) {
                     for (SceneDataValue svTmp : svList) {
                         for (String col : svTmp.value_array.getColChange().keySet()) {
                             result.setColChange(col);
                         }
                     }
-                }
+                }*/
             }
         }
 
