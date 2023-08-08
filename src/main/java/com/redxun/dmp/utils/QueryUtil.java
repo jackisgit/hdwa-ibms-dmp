@@ -974,7 +974,6 @@ public class QueryUtil {
                 String refString = (descSet.get("ref")).toString();
                 result = parseSetRef(Repository, sv, refString, QueryAssist, isSingleValueSet, false);
             } else {
-                //result = ParseApiUtil.parseSource(Repository,descSet, Source);
                 result = Repository.parseSource(descSet, Source);
                 if (QueryAssist.rowChangeNeed) {
                     QueryAssist.rowFactor.rowChange.put(result, true);

@@ -20,10 +20,14 @@ public class KafkaProducer {
 
     @NacosValue(value = "${kafka.topic.huiyun}", autoRefreshed = true)
     private String topic;
+
     @Autowired
     private KafkaTemplate kafkaTemplate;
 
+
     public <K, T> void sendMessage(T message) {
+        // TODO: 2023/8/8 测试先从请求中去topic 
+        String topic = ((MessageDto) message).getTopic();
         log.info("send kafka message,topic:{},message:{}", topic, message);
         ListenableFuture<SendResult<K, T>> listenableFuture = kafkaTemplate.send(topic, message);
 

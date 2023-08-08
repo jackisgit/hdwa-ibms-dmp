@@ -64,7 +64,7 @@ public class DynamicInterfaceAndMergeDataService {
         fileNames.sort(Collections.reverseOrder());
         //读取最大数的接口
         param.setPath(file.getAbsolutePath() + "/" + fileNames.get(0));
-        log.warn("*****加载接口路径：" + param.getPath());
+        log.warn(param.getProjectId() + "*****加载接口路径：" + param.getPath());
         //加载接口数据
         analysisConfig(param.getRepository(), param.getPath());
         //融合接口和数据
@@ -81,7 +81,7 @@ public class DynamicInterfaceAndMergeDataService {
      */
     private void analysisData(RepositoryImpl repository) {
         long startTime = System.currentTimeMillis();
-        log.warn("*****开始-解析计算对象和属性");
+        log.warn(repository.projectId + "*****开始-解析计算对象和属性****");
         try {
             repository.property2SDV_enable = true;
             repository.property2SDV.clear();
@@ -92,9 +92,9 @@ public class DynamicInterfaceAndMergeDataService {
             repository.property2SDV.clear();
             analysisInfo(repository);
         } catch (Exception e) {
-            log.error("解析-解析计算对象和属性-出现错误", e);
+            log.error(repository.projectId + "解析-解析计算对象和属性-出现错误", e);
         }
-        log.warn("*****结束-解析计算对象和属性-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(repository.projectId + "*****结束-解析计算对象和属性****用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
     /**
@@ -105,7 +105,7 @@ public class DynamicInterfaceAndMergeDataService {
      */
     private void analysisConfig(RepositoryImpl repository, String path) {
         long startTime = System.currentTimeMillis();
-        log.warn("*****开始-解析config.json");
+        log.warn(repository.projectId + "*****开始-解析config.json");
         try {
             JSONObject jsonObject = JsonUtil.loadJsonFileToJsonObject(path);
             // 将 JSON 对象转换为 Java 实体类
@@ -140,9 +140,9 @@ public class DynamicInterfaceAndMergeDataService {
             repository.sceneJSON = jsonObject;
             repository.sceneObject = baseObjectSec;
         } catch (Exception e) {
-            log.error("解析-config.json-出现错误", e);
+            log.error(repository.projectId + "解析-config.json-出现错误", e);
         }
-        log.warn("*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(repository.projectId + "*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
 

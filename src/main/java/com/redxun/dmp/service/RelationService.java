@@ -47,12 +47,12 @@ public class RelationService {
      * @return
      */
     public Map<String, JSONArray> loadRelationData(RelationParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始加载-关系数据");
         try {
             OkHttpClient httpClient = new OkHttpClient();
             //存放关系数据集合，key为关系编码---value为此关系的数据
             Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
-            // 步骤开始时间
-            long startTime = System.currentTimeMillis();
             //关系模版
             List<RelationModel.Rel> relList = RelationModel.listRelation();
             for (RelationModel.Rel rel : relList) {
@@ -94,11 +94,10 @@ public class RelationService {
 
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION, JSON.toJSONString(relCodeToRelDataMap));
-            // 输出步骤所用的时间
-            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            log.warn(param.getProjectId() + "*****结束加载-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return relCodeToRelDataMap;
         } catch (Exception e) {
-            log.error("加载关系数据异常", e);
+            log.error(param.getProjectId() + "加载关系数据异常", e);
         }
 
         return null;
@@ -124,7 +123,7 @@ public class RelationService {
 
 
     /**
-     * 加载关系模版
+     * 加载关系模版（暂不使用）
      */
     public List<Map<String, String>> loadRelModel() {
         ClassPathResource resource = new ClassPathResource("config/object_relation_model.xlsx");

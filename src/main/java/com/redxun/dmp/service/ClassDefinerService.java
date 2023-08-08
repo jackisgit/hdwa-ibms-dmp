@@ -46,6 +46,8 @@ public class ClassDefinerService {
      * @return
      */
     public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
         try {
             JSONObject requestBody = new JSONObject();
             requestBody.put(TestRwdApi.CRITERIA, new JSONObject());
@@ -83,9 +85,10 @@ public class ClassDefinerService {
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
 
+            log.warn(param.getProjectId() + "*****结束加载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return jsonArray;
         } catch (Exception e) {
-            log.error("加载类型定义数据异常", e);
+            log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
     }

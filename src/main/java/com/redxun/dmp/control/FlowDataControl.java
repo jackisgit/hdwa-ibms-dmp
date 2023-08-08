@@ -2,7 +2,6 @@ package com.redxun.dmp.control;
 
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
-import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,7 +31,6 @@ public class FlowDataControl {
     @PostMapping("/fuseDataAndApi")
     public Object fuseDataAndApi(@RequestBody Map<String, String> map) {
         InterfaceParam param = new InterfaceParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
-        param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
         return fuseDataAndInterfaceService.fuseDataAndApi(param);
     }
 
@@ -44,7 +42,6 @@ public class FlowDataControl {
     @PostMapping("/allMain")
     public Object allMain(@RequestBody Map<String, String> map) {
         InterfaceParam param = new InterfaceParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
-        param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
         return fuseDataAndInterfaceService.allMain(param);
     }
 }

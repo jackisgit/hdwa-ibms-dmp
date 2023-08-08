@@ -49,21 +49,18 @@ public class PointDefinerService {
      */
     public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
+            long startTime = System.currentTimeMillis();
+            log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
                 classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
             }
             JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
-
             //存放点位集合，key为class类型---value为该类型可用的point点位数组
             Map<String, JSONArray> classToPointMap = new HashMap<>(16);
-
-            int fla = 0;
             //根据类型定义数据查询出可使用的点位定义数据
             JSONObject requestBody;
             OkHttpClient httpClient = new OkHttpClient();
-            // 步骤开始时间
-            long startTime = System.currentTimeMillis();
 
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
@@ -98,22 +95,13 @@ public class PointDefinerService {
                 //添加到集合
                 classToPointMap.put(code, pointArray);
                 response.close();
-
-                // TODO: 2023/7/26  写入一部分数据测试
-               /* fla++;
-                if (fla == 10) {
-                    //写入缓存
-                    redisTemplate.opsForValue().set("WD_Pj3413020010_pointDefiner", JSON.toJSONString(classToPointMap));
-                }*/
             }
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));
-            // 输出步骤所用的时间
-            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-
+            log.warn(param.getProjectId() + "*****结束加载-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return classToPointMap;
         } catch (Exception e) {
-            log.error("加载点位定义数据异常", e);
+            log.error(param.getProjectId() + "加载点位定义数据异常", e);
         }
         return null;
     }

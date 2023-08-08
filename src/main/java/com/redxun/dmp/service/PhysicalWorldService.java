@@ -60,12 +60,12 @@ public class PhysicalWorldService {
      * @return
      */
     public Object downLoadPhysicalWorld(PhysicalParam param) {
-        log.warn("*********开始下载物理世界数据****" + param.getProjectId());
+        log.warn(param.getProjectId() + "*******开始加载数据库数据****");
         classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
         objectDataService.loadObjectData(new ObjectParam(param.getGroupCode(), param.getProjectId()));
         pointDefinerService.loadPointDefiner(new PointDefinerParam(param.getGroupCode(), param.getProjectId()));
         relationService.loadRelationData(new RelationParam(param.getGroupCode(), param.getProjectId()));
-        log.warn("*********结束下载物理世界数据****" + param.getProjectId());
+        log.warn(param.getProjectId() + "*******结束加载数据库数据****" + param.getProjectId());
         return "ok";
     }
 
@@ -73,14 +73,14 @@ public class PhysicalWorldService {
      * 加载物理世界数据
      */
     public Object loadPhysicalWorld(PhysicalParam param) {
-        log.warn("*********开始加载物理世界数据****" + param.getProjectId());
+        log.warn(param.getProjectId() + "*******开始加载物理世界数据****");
         loadClassArray(param);
         loadPintArray(param);
         loadObjectArray(param);
         loadRelationConfig(param);
         loadRelationArray(param);
         loadRelationRef(param);
-        log.warn("*********结束加载物理世界数据****" + param.getProjectId());
+        log.warn(param.getProjectId() + "*******结束加载物理世界数据****");
         return "ok";
     }
 
@@ -92,7 +92,7 @@ public class PhysicalWorldService {
     private void loadClassArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
         RepositoryImpl repository = param.getRepository();
-        log.warn("*****开始加载-物理世界-类型定义数据");
+        log.warn(param.getProjectId() + "*****开始加载-物理世界-类型定义数据");
         try {
             JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
             Map<String, JSONObject> tempClassMap = new HashMap<>(16);
@@ -115,10 +115,10 @@ public class PhysicalWorldService {
             repository.classArray.set = RWDUtil.array2SDOList(classArray);
             repository.classMap = tempClassMap;
         } catch (Exception e) {
-            log.error("加载-物理世界-类型定义数据-出现错误", e);
+            log.error(param.getProjectId() + "加载-物理世界-类型定义数据-出现错误", e);
         }
 
-        log.warn("*****结束加载-物理世界-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(param.getProjectId() + "*****结束加载-物理世界-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
     /**
@@ -129,7 +129,7 @@ public class PhysicalWorldService {
     private void loadPintArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
         RepositoryImpl repository = param.getRepository();
-        log.warn("*****开始加载-物理世界-点位定义数据");
+        log.warn(param.getProjectId() + "*****开始加载-物理世界-点位定义数据");
         try {
             JSONObject pointMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER));
             Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
@@ -140,9 +140,9 @@ public class PhysicalWorldService {
             });
             repository.infoArrayDic = infoArrayDic;
         } catch (Exception e) {
-            log.error("加载-物理世界-点位定义数据-出现错误", e);
+            log.error(param.getProjectId() + "加载-物理世界-点位定义数据-出现错误", e);
         }
-        log.warn("*****结束加载-物理世界-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(param.getProjectId() + "*****结束加载-物理世界-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
     /**
@@ -154,7 +154,7 @@ public class PhysicalWorldService {
         long startTime = System.currentTimeMillis();
         RepositoryImpl repository = param.getRepository();
 
-        log.warn("*****开始加载-物理世界-对象数据");
+        log.warn(param.getProjectId() + "*****开始加载-物理世界-对象数据");
         try {
             JSONObject objectMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT));
             Map<String, SceneDataSet> objectArray = new ConcurrentHashMap<>(16);
@@ -203,9 +203,9 @@ public class PhysicalWorldService {
             }
             repository.objectArrayDic = objectArray;
         } catch (Exception e) {
-            log.error("加载-物理世界-对象数据-出现错误", e);
+            log.error(param.getProjectId() + "加载-物理世界-对象数据-出现错误", e);
         }
-        log.warn("*****结束加载-物理世界-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(param.getProjectId() + "*****结束加载-物理世界-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
     /**
@@ -238,7 +238,7 @@ public class PhysicalWorldService {
      */
     public void loadRelationArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn("*****开始加载-物理世界-关系数据");
+        log.warn(param.getProjectId() + "*****开始加载-物理世界-关系数据");
         RepositoryImpl repository = param.getRepository();
         try {
             JSONObject relationArray = JSONArray.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION));
@@ -317,9 +317,9 @@ public class PhysicalWorldService {
                         });
             });
         } catch (Exception e) {
-            log.error("加载-物理世界-关系数据-出现错误", e);
+            log.error(param.getProjectId() + "加载-物理世界-关系数据-出现错误", e);
         }
-        log.warn("*****结束加载-物理世界-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(param.getProjectId() + "*****结束加载-物理世界-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
 
@@ -330,7 +330,7 @@ public class PhysicalWorldService {
      */
     public void loadRelationRef(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn("*****开始加载-物理世界-关系引用数据");
+        log.warn(param.getProjectId() + "*****开始加载-物理世界-关系引用数据");
         RepositoryImpl repository = param.getRepository();
         try {
             addProperName(repository);
@@ -411,9 +411,9 @@ public class PhysicalWorldService {
                 }
             });
         } catch (Exception e) {
-            log.error("加载-物理世界-关系引用数据-出现错误", e);
+            log.error(param.getProjectId() + "加载-物理世界-关系引用数据-出现错误", e);
         }
-        log.warn("*****结束加载-物理世界-关系引用数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+        log.warn(param.getProjectId() + "*****结束加载-物理世界-关系引用数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
 
