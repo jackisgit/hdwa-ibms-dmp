@@ -47,6 +47,8 @@ public class ObjectDataService {
      * @return
      */
     public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始加载-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
@@ -57,8 +59,6 @@ public class ObjectDataService {
             //根据类型定义数据查询出可使用的点位定义数据
             JSONObject requestBody;
             OkHttpClient httpClient = new OkHttpClient();
-            // 步骤开始时间
-            long startTime = System.currentTimeMillis();
 
             //存放点位集合，key为class类型---value为该类型下的对象数据
             Map<String, JSONArray> classToObjectMap = new HashMap<>(16);
@@ -122,12 +122,12 @@ public class ObjectDataService {
             }
 
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
-            // 输出步骤所用的时间
-            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+
+            log.warn(param.getProjectId() + "*****结束加载-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
 
             return classToObjectMap;
         } catch (Exception e) {
-            log.error("加载对象数据异常", e);
+            log.error(param.getProjectId() + "加载对象数据异常", e);
         }
 
 

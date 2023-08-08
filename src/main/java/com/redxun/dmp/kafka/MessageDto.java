@@ -27,6 +27,11 @@ public class MessageDto {
     private String projectId;
 
     /**
+     * 集团编码
+     */
+    private String groupCode;
+
+    /**
      * 消息类型
      */
     private String msgType;
