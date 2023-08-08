@@ -12,6 +12,48 @@ public class BaseDecConstant {
      */
     public static final String BASE = "基础";
 
+
+    /**
+     * CBD接口路径 String
+     */
+    public static final String CBD_API_JSON = "BJCBD";
+
+    /**
+     * CBD项目id String
+     */
+    public static final String CBD_PROJECT_ID = "Pj1101050001";
+
+    /**
+     * 增城项目id String
+     */
+    public static final String ZNEG_CHENG_PROJECT_ID = "Pj4401830001";
+
+    /**
+     * 浦西项目id String
+     */
+    public static final String PU_XI_PROJECT_ID = "Pj3505030030";
+
+    /**
+     * 增城接口路径 String
+     */
+    public static final String ZENG_CHENG_API_JSON = "GZZC";
+
+    /**
+     * 浦西接口路径 String
+     */
+    public static final String PU_XI_API_JSON = "QZPX";
+
+    /**
+     * 其它接口路径 String
+     */
+    public static final String BASE_API_JSON = "BASE";
+
+    /**
+     * 接口json路径 String
+     */
+    public static final String JSON_PATH = "config/";
+
+
     /**
      * 产品模块String
      */
@@ -269,6 +311,11 @@ public class BaseDecConstant {
      * rwd String
      */
     public static final String RWD = "rwd";
+
+    /**
+     * WD String
+     */
+    public static final String WD = "WD";
 
     /**
      * class String

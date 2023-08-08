@@ -23,13 +23,8 @@ public class JsonUtil {
      * @param path 文件绝对路径
      * @return
      */
-    public static JSONObject loadJsonFileToJsonObject(String path) {
-        try {
-            Reader reader = new InputStreamReader(Files.newInputStream(Paths.get(path)), StandardCharsets.UTF_8);
-            return (JSONObject) new JSONReader(reader).readObject();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return null;
+    public static JSONObject loadJsonFileToJsonObject(String path) throws IOException {
+        Reader reader = new InputStreamReader(Files.newInputStream(Paths.get(path)), StandardCharsets.UTF_8);
+        return (JSONObject) new JSONReader(reader).readObject();
     }
 }

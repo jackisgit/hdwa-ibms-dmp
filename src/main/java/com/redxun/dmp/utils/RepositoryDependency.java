@@ -215,7 +215,7 @@ public class RepositoryDependency {
                     continue;
                 }
                 String path = PathUtil.getDataPath(parentSet);
-                if (path == null || path.length() == 0) {
+                if (path.length() == 0) {
                     path = parentSet.value_array.path;
                 }
                 JSONObject SetColumnJSON = new JSONObject();
@@ -278,18 +278,12 @@ public class RepositoryDependency {
     }
 
     public void membership_add(SceneDataObject arrayItemTmp, SceneDataObject sod) {
-        if (this.sdv2Father.containsKey(sod)) {
-            System.out.println();
-        }
         this.sdv2Children.putIfAbsent(arrayItemTmp, new ConcurrentHashMap<SceneDataObject, Boolean>());
         this.sdv2Children.get(arrayItemTmp).put(sod, true);
         this.sdv2Father.put(sod, arrayItemTmp);
     }
 
     public void membership_delete(SceneDataObject sod) {
-        if (!this.sdv2Father.containsKey(sod)) {
-            System.out.println();
-        }
         SceneDataObject arrayItemTmp = this.sdv2Father.get(sod);
         Map<SceneDataObject, Boolean> children = this.sdv2Children.get(arrayItemTmp);
         children.remove(sod);

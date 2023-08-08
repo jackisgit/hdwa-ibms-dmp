@@ -1,6 +1,5 @@
 package com.redxun.dmp.service;
 
-import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -20,9 +19,8 @@ import com.redxun.dmp.utils.fresh.JsonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.io.File;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicReference;
@@ -40,8 +38,33 @@ public class DynamicInterfaceAndMergeDataService {
      * 加载动态接口融合数据
      */
     public Object loadInterfaceAndMergeData(InterfaceParam param) {
-        // TODO: 2023/8/4 根据广场判断使用配置
-        param.setPath("config/10001_BASE.json");
+        //路径
+        File file;
+        switch (param.getProjectId()) {
+            case BaseDecConstant.CBD_PROJECT_ID:
+                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.CBD_API_JSON);
+                break;
+            case BaseDecConstant.ZNEG_CHENG_PROJECT_ID:
+                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.ZENG_CHENG_API_JSON);
+                break;
+            case BaseDecConstant.PU_XI_PROJECT_ID:
+                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.PU_XI_API_JSON);
+                break;
+            default:
+                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.BASE_API_JSON);
+                break;
+        }
+        File[] files = file.listFiles();
+        //名称集合
+        List<String> fileNames = new ArrayList<>();
+        for (File temp : files) {
+            fileNames.add(temp.getName());
+        }
+        //排序
+        fileNames.sort(Collections.reverseOrder());
+        //读取最大数的接口
+        param.setPath(file.getAbsolutePath() + "/" + fileNames.get(0));
+        log.warn("*****加载接口路径：" + param.getPath());
         //加载接口数据
         analysisConfig(param.getRepository(), param.getPath());
         //融合接口和数据
@@ -84,9 +107,7 @@ public class DynamicInterfaceAndMergeDataService {
         long startTime = System.currentTimeMillis();
         log.warn("*****开始-解析config.json");
         try {
-            // TODO: 2023/8/1 不同的广场 加载不同的json文件
-            ClassPathResource resource = new ClassPathResource(path);
-            JSONObject jsonObject = JsonUtil.loadJsonFileToJsonObject(resource.getAbsolutePath());
+            JSONObject jsonObject = JsonUtil.loadJsonFileToJsonObject(path);
             // 将 JSON 对象转换为 Java 实体类
             SceneObject baseObjectSec = new SceneObject();
             FastJsonUtil.Set_JavaObject(jsonObject, baseObjectSec);
