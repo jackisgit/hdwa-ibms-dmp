@@ -40,7 +40,7 @@ public class KafkaConsumer {
      * @author cgd
      * @date 2023/8/7 1:42 PM
      */
-    @KafkaListener(topics = {"${kafka.topic.shishi}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
+    @KafkaListener(topics = {"${kafka.topic.buildToDmp}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
     public void receiveSsMsg(ConsumerRecord<String, String> record) {
         log.warn("=======开始消费实施端消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
@@ -60,7 +60,7 @@ public class KafkaConsumer {
      * @author cgd
      * @date 2023/8/7 1:42 PM
      */
-    @KafkaListener(topics = {"${kafka.topic.huiyun}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
+    @KafkaListener(topics = {"${kafka.topic.sdkToDmp}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
     public void receiveHyMsp(ConsumerRecord<String, String> record) {
         log.warn("=======开始消费业务接口消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
