@@ -18,7 +18,7 @@ import org.springframework.util.concurrent.SuccessCallback;
 @Component
 public class KafkaProducer {
 
-    @NacosValue(value = "${kafka.topic.huiyun}", autoRefreshed = true)
+    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
     private String topic;
 
     @Autowired
