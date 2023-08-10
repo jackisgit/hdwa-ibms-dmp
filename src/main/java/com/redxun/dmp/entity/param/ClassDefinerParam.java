@@ -26,7 +26,7 @@ public class ClassDefinerParam {
     /**
      * 条件
      */
-    private JSONObject condition;
+    private JSONObject condition = new JSONObject();
 
     public ClassDefinerParam(String groupCode, String projectId) {
         this.groupCode = groupCode;
