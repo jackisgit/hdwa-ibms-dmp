@@ -1,5 +1,7 @@
 package com.redxun.dmp.control;
 
+import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.service.PathApiService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,13 +25,16 @@ public class PathApiControl {
 
     /**
      * 路径查询接口
+     *
      * @param param
      * @return
      */
     @PostMapping(path = {"/post"})
     public Object post(@RequestBody PathApiParam param) {
         //return JSONObject.toJSONString(pathApiService.post(projectId, path), SerializerFeature.WriteMapNullValue);
-        return pathApiService.post(param);
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put(BaseDecConstant.DATA, pathApiService.post(param));
+        return jsonObject;
     }
 
 

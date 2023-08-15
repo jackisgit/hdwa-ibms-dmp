@@ -308,10 +308,10 @@ public class PhysicalWorldService {
                                 if (isExist == null) {
                                     isExist = new SceneDataValue();
                                     isExist.value_prim = new SceneDataPrimitive();
-                                    obj.put("manualAutoSet", isExist);
+                                    obj.put(BaseDecConstant.MANUAL_AUTO_SET, isExist);
                                 }
                                 //重写手自动点位值
-                                isExist.value_prim.value = "manualAutoSet" + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
+                                isExist.value_prim.value = BaseDecConstant.MANUAL_AUTO_SET + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
                             });
 
                         });
