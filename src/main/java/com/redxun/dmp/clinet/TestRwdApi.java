@@ -62,6 +62,7 @@ public class TestRwdApi {
      * 有效状态 string
      */
     public static final String VALID = "valid";
+    public static final String STATUS = "status";
 
 
     /**
