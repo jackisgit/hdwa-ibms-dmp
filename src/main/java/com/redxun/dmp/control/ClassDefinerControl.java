@@ -39,4 +39,15 @@ public class ClassDefinerControl {
     public Object listClassDefiner(@RequestBody ClassDefinerParam param) {
         return loadClassDataService.listClassDefiner(param);
     }
+
+    /**
+     * 查询类型定义数据Feign
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listClassDefinerFeign")
+    public Object listClassDefinerFeign(@RequestBody ClassDefinerParam param) {
+        return loadClassDataService.listClassDefiner(param);
+    }
 }

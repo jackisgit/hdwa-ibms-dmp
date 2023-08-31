@@ -3,7 +3,8 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.common.base.entity.JsonResult;
+import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -12,6 +13,9 @@ import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -47,7 +51,7 @@ public class PointDefinerService {
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
+    /*public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
             log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
@@ -59,44 +63,9 @@ public class PointDefinerService {
             //存放点位集合，key为class类型---value为该类型可用的point点位数组
             Map<String, JSONArray> classToPointMap = new HashMap<>(16);
             //根据类型定义数据查询出可使用的点位定义数据
-            JSONObject requestBody;
-            OkHttpClient httpClient = new OkHttpClient();
-
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString("classCode");
-//                JSONObject paramTemp = new JSONObject();
-//                paramTemp.put(TestRwdApi.CLASS_CODE, code);
-//                requestBody = new JSONObject();
-//                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
-//                //url的拼接参数
-//                String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
-//                RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
-//                // 创建 POST 请求
-//                Request request = new Request.Builder()
-//                        .url(TestRwdApi.LOAD_POINT_URL + urlParam)
-//                        .post(res)
-//                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
-//                        .build();
-//                // 执行 POST 请求并接收响应
-//                Response response = httpClient.newCall(request).execute();
-//
-//                // 获取响应状态码和响应数据
-//                if (response.code() != 200) {
-//                    return null;
-//                }
-//
-//                String responseBody = null;
-//                if (response.body() != null) {
-//                    responseBody = response.body().string();
-//                }
-//                JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
-//
-//                //添加到集合
-//                classToPointMap.put(code, pointArray);
-//                response.close();
-
-
+                String code = temp.getString(BaseDecConstant.CLASS_CODE);
                 JsonResult jsonResult = donstructionClient.getDevicePointByClassCode(param.getProjectId(), code);
                 if (jsonResult.isSuccess()) {
                     JSONArray pointArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
@@ -104,7 +73,72 @@ public class PointDefinerService {
                         classToPointMap.put(code, pointArray);
                     }
                 }
+            }
+            //写入缓存
+            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));
+            log.warn(param.getProjectId() + "*****结束加载-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return classToPointMap;
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "加载点位定义数据异常", e);
+        }
+        return null;
+    }*/
 
+    /**
+     * 加载点位定义数据（老接口）
+     *
+     * @param param
+     * @return
+     */
+    public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
+        try {
+            long startTime = System.currentTimeMillis();
+            log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
+            //先读取类型定义数据
+            if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
+                classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
+            }
+            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
+
+            //存放点位集合，key为class类型---value为该类型可用的point点位数组
+            Map<String, JSONArray> classToPointMap = new HashMap<>(16);
+            //根据类型定义数据查询出可使用的点位定义数据
+            JSONObject requestBody;
+            OkHttpClient httpClient = new OkHttpClient();
+
+            for (Object object : classArray) {
+                JSONObject temp = (JSONObject) object;
+                String code = temp.getString("code");
+                JSONObject paramTemp = new JSONObject();
+                paramTemp.put(TestRwdApi.CLASS_CODE, code);
+                requestBody = new JSONObject();
+                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                //url的拼接参数
+                String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
+                RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
+                // 创建 POST 请求
+                Request request = new Request.Builder()
+                        .url(TestRwdApi.LOAD_POINT_URL + urlParam)
+                        .post(res)
+                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                        .build();
+                // 执行 POST 请求并接收响应
+                Response response = httpClient.newCall(request).execute();
+
+                // 获取响应状态码和响应数据
+                if (response.code() != 200) {
+                    return null;
+                }
+
+                String responseBody = null;
+                if (response.body() != null) {
+                    responseBody = response.body().string();
+                }
+                JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
+
+                //添加到集合
+                classToPointMap.put(code, pointArray);
+                response.close();
             }
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));

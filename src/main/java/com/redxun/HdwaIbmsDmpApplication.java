@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableDiscoveryClient
 @EnableTransactionManagement
 @EnableFeignInterceptor
-@EnableFeignClients
+@EnableFeignClients(basePackages = {"com.hdwa.*", "com.redxun.*"})
 @SpringBootApplication()
 @EnableBinding({LogOutput.class, ErrLogOutput.class, MsgOutput.class})
 public class HdwaIbmsDmpApplication {

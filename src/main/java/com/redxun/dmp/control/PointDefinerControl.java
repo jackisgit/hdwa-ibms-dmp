@@ -41,4 +41,16 @@ public class PointDefinerControl {
     public Object listPointDefiner(@RequestBody PointDefinerParam param) {
         return pointDefinerService.listPointDefiner(param);
     }
+
+
+    /**
+     * 查询点位定义数据Feign
+     *
+     * @param param
+     * @return
+     */
+    @RequestMapping("/loadPointDefinerFeign")
+    public Object loadPointDefinerFeign(@RequestBody PointDefinerParam param) {
+        return pointDefinerService.listPointDefiner(param);
+    }
 }
