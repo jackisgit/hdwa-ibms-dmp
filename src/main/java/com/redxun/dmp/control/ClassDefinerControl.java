@@ -1,12 +1,17 @@
 package com.redxun.dmp.control;
 
+import com.alibaba.fastjson.JSONArray;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.service.ClassDefinerService;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 /**
  * @author abao
@@ -18,14 +23,14 @@ public class ClassDefinerControl {
 
 
     @Autowired
-    private ClassDefinerService loadClassDataService;
+    private ClassDefinerService classDefinerService;
 
     /**
      * @return 加载类型定义数据
      */
     @PostMapping("/loadClassDefinerData")
     public Object loadClassDefinerData(@RequestBody ClassDefinerParam param) {
-        return loadClassDataService.loadClassDefinerData(param);
+        return classDefinerService.loadClassDefinerData(param);
     }
 
 
@@ -37,7 +42,7 @@ public class ClassDefinerControl {
      */
     @PostMapping("/listClassDefiner")
     public Object listClassDefiner(@RequestBody ClassDefinerParam param) {
-        return loadClassDataService.listClassDefiner(param);
+        return classDefinerService.listClassDefiner(param);
     }
 
     /**
@@ -48,6 +53,36 @@ public class ClassDefinerControl {
      */
     @PostMapping("/listClassDefinerFeign")
     public Object listClassDefinerFeign(@RequestBody ClassDefinerParam param) {
-        return loadClassDataService.listClassDefiner(param);
+        return classDefinerService.listClassDefiner(param);
+    }
+
+
+    /**
+     * 根据classCode类型编码查询类型定义数据Feign
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/getClassDefinerByCodeFeign")
+    public Object getClassDefinerByCodeFeign(@RequestBody ClassDefinerParam param) {
+        if (StringUtils.isEmpty(param.getProjectId())) {
+            return new RuntimeException(BaseDecConstant.PROJECT_ID + "：属性不存在");
+        }
+
+        if (StringUtils.isEmpty(param.getClassCode())) {
+            return new RuntimeException(BaseDecConstant.CLASS_CODE + "：属性不存在");
+        }
+
+        //参数
+        param.getCondition().put(BaseDecConstant.CODE, param.getClassCode());
+        if (param.isIbms()) {
+            param.getCondition().put(BaseDecConstant.IBMS, true);
+        }
+
+        Map<String, Object> map = classDefinerService.listClassDefiner(param);
+        if (((JSONArray) map.get(BaseDecConstant.DATA)).size() > 0) {
+            map.put(BaseDecConstant.DATA, ((JSONArray) map.get(BaseDecConstant.DATA)).get(0));
+        }
+        return map;
     }
 }

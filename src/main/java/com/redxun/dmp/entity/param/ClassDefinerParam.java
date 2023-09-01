@@ -22,6 +22,15 @@ public class ClassDefinerParam {
      */
     private String projectId;
 
+    /**
+     * 类型
+     */
+    private String classCode;
+
+    /**
+     * ibms
+     */
+    private boolean ibms;
 
     /**
      * 条件

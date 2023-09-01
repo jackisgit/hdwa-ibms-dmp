@@ -170,8 +170,8 @@ public class RelationService {
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("查询关系数据异常", e);
+            throw new RuntimeException(e);
         }
-        return null;
     }
 
 

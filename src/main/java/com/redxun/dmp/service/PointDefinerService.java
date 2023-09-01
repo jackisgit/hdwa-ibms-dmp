@@ -193,7 +193,7 @@ public class PointDefinerService {
             return pathApiService.queryRwd(querySql);
         } catch (Exception e) {
             log.error("查询点位定义数据出现异常" + e);
+            throw new RuntimeException(e);
         }
-        return null;
     }
 }

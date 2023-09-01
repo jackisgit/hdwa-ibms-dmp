@@ -3,6 +3,7 @@ package com.redxun.dmp.control;
 import com.hdwa.core.entity.DmpInParam;
 import com.hdwa.core.feign.DmpFeignClient;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
+import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +39,19 @@ public class FeignTestControl {
     }
 
     /**
+     * 根据classCode类型编码查询类型定义数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/getClassDefinerByCodeFeign")
+    public Object getClassDefinerByCodeFeign(@RequestBody ClassDefinerParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.getClassDefinerByCodeFeign(dmpInParam);
+    }
+
+    /**
      * 查询点位定义数据 feignTest
      *
      * @param param
@@ -47,6 +61,48 @@ public class FeignTestControl {
     public Object loadPointDefinerFeign(@RequestBody PointDefinerParam param) {
         DmpInParam dmpInParam = new DmpInParam();
         BeanUtils.copyProperties(param, dmpInParam);
-        return dmpFeignClient.listPointDefiner(dmpInParam);
+        return dmpFeignClient.listPointDefinerFeign(dmpInParam);
     }
+
+
+    /**
+     * 查询对象数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listObjectDataFeign")
+    public Object listObjectDataFeign(@RequestBody PointDefinerParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.listObjectDataFeign(dmpInParam);
+    }
+
+    /**
+     * 根据id查询对象数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/getObjectDataByIdFeign")
+    public Object getObjectDataByIdFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.getObjectDataByIdFeign(dmpInParam);
+    }
+
+    /**
+     * 查询关系数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listRelationDataFeign")
+    public Object listRelationDataFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.listRelationDataFeign(dmpInParam);
+    }
+
+
 }
