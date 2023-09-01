@@ -2390,7 +2390,7 @@
 														"PropertyValueType":"static"
 													}
 												]
-											},
+											}
 										],
 										"PropertyValueSchema":"JSONArray",
 										"PropertyVisible":false,
@@ -5051,7 +5051,7 @@
 														"PropertyValueType":"static"
 													}
 												]
-											},
+											}
 										],
 										"PropertyValueSchema":"JSONArray",
 										"PropertyVisible":false,
@@ -17049,7 +17049,7 @@
 														"PropertyValueType":"static"
 													}
 												]
-											},
+											}
 										],
 										"PropertyValueSchema":"JSONArray",
 										"PropertyVisible":false,
@@ -20362,7 +20362,7 @@
 														"PropertyValueType":"static"
 													}
 												]
-											},
+											}
 										],
 										"PropertyValueSchema":"JSONArray",
 										"PropertyVisible":false,
@@ -21592,7 +21592,7 @@
 										"PropertyValueType":"static"
 									}
 								]
-							},
+							}
 						],
 						"PropertyValueSchema":"JSONArray",
 						"PropertyVisible":false,
