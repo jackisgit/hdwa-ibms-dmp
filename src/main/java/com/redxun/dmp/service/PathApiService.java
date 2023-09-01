@@ -15,6 +15,9 @@ import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * @author abao
  * @since 2023/8/2
@@ -55,9 +58,9 @@ public class PathApiService {
      * @param queryJson
      * @return
      */
-    public JSONObject queryRwd(JSONObject queryJson) {
+    public Map<String, Object> queryRwd(JSONObject queryJson) {
         Object queryResult = query(queryJson);
-        JSONObject result = new JSONObject();
+        Map<String, Object> result = new HashMap<>(16);
         result.put(BaseDecConstant.RESULT, BaseDecConstant.SUCCESS);
         //只查询数量
         if (queryJson.containsKey(BaseDecConstant.ONLY_COUNT) && queryJson.getBooleanValue(BaseDecConstant.ONLY_COUNT)) {

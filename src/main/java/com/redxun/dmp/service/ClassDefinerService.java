@@ -23,7 +23,9 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 
 /**
  * @author abao
@@ -138,7 +140,7 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-    public Object listClassDefiner(ClassDefinerParam param) {
+    public Map<String, Object> listClassDefiner(ClassDefinerParam param) {
         try {
             //按ibms查询
             if (param.getCondition().containsKey(BaseDecConstant.IBMS) || param.getCondition().containsKey(BaseDecConstant.IBMS_SCENE_CODE) || param.getCondition().containsKey(BaseDecConstant.IBMS_CLASS_CODE)) {
@@ -190,7 +192,7 @@ public class ClassDefinerService {
                     }
                 });
 
-                JSONObject result = new JSONObject();
+                Map<String, Object> result = new HashMap<>(16);
                 result.put(BaseDecConstant.RESULT, BaseDecConstant.SOURCE);
                 result.put(BaseDecConstant.DATA, matchArray);
                 result.put(BaseDecConstant.COUNT, matchArray.size());
@@ -210,8 +212,8 @@ public class ClassDefinerService {
             }
         } catch (Exception e) {
             log.error("查询类型定义数据异常", e);
+            throw new RuntimeException(e);
         }
-        return null;
     }
 
 }

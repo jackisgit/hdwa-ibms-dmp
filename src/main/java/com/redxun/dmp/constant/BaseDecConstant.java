@@ -220,6 +220,11 @@ public class BaseDecConstant {
      * 标准 String
      */
     public static final String CRITERIA = "Criteria";
+
+    /**
+     * condition String
+     */
+    public static final String CONDITION = "condition";
     /**
      * criteria String
      */

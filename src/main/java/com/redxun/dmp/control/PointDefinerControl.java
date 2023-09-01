@@ -1,7 +1,9 @@
 package com.redxun.dmp.control;
 
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.service.PointDefinerService;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -49,8 +51,14 @@ public class PointDefinerControl {
      * @param param
      * @return
      */
-    @RequestMapping("/loadPointDefinerFeign")
-    public Object loadPointDefinerFeign(@RequestBody PointDefinerParam param) {
+    @RequestMapping("/listPointDefinerFeign")
+    public Object listPointDefinerFeign(@RequestBody PointDefinerParam param) {
+        if (StringUtils.isEmpty(param.getProjectId())) {
+            return new RuntimeException(BaseDecConstant.PROJECT_ID + "：属性不存在");
+        }
+        if (param.getCondition().size() == 0) {
+            return new RuntimeException(BaseDecConstant.CONDITION + "：参数不能为空jsonObject");
+        }
         return pointDefinerService.listPointDefiner(param);
     }
 }
