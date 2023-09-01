@@ -15,12 +15,14 @@ import com.redxun.dmp.utils.FastJsonUtil;
 import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
-import com.redxun.dmp.utils.fresh.JsonUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.io.File;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicReference;
@@ -34,44 +36,49 @@ import java.util.concurrent.atomic.AtomicReference;
 @Service
 public class DynamicInterfaceAndMergeDataService {
 
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
+
     /**
      * 加载动态接口融合数据
      */
     public Object loadInterfaceAndMergeData(InterfaceParam param) {
-        //路径
-        File file;
-        switch (param.getProjectId()) {
-            case BaseDecConstant.CBD_PROJECT_ID:
-                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.CBD_API_JSON);
-                break;
-            case BaseDecConstant.ZNEG_CHENG_PROJECT_ID:
-                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.ZENG_CHENG_API_JSON);
-                break;
-            case BaseDecConstant.PU_XI_PROJECT_ID:
-                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.PU_XI_API_JSON);
-                break;
-            default:
-                file = new File(BaseDecConstant.WD + "/" + BaseDecConstant.JSON_PATH + BaseDecConstant.BASE_API_JSON);
-                break;
-        }
-        File[] files = file.listFiles();
-        //名称集合
-        List<String> fileNames = new ArrayList<>();
-        for (File temp : files) {
-            fileNames.add(temp.getName());
-        }
-        //排序
-        fileNames.sort(Collections.reverseOrder());
-        //读取最大数的接口
-        param.setPath(file.getAbsolutePath() + "/" + fileNames.get(0));
-        log.warn(param.getProjectId() + "*****加载接口路径：" + param.getPath());
+        //加载配置数据
+        JSONObject jsonObject = loadConfig(param);
         //加载接口数据
-        analysisConfig(param.getRepository(), param.getPath());
+        analysisConfig(param.getRepository(), jsonObject);
         //融合接口和数据
         analysisData(param.getRepository());
         //保存到数据容器
         PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
         return "ok";
+    }
+
+
+    /**
+     * 加载接口配置
+     *
+     * @param param
+     * @return
+     */
+    private JSONObject loadConfig(InterfaceParam param) {
+        JSONObject jsonObject;
+        //从redis读取配置数据
+        switch (param.getProjectId()) {
+            case BaseDecConstant.CBD_PROJECT_ID:
+                jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.CBD_API_JSON));
+                break;
+            case BaseDecConstant.ZNEG_CHENG_PROJECT_ID:
+                jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.ZENG_CHENG_API_JSON));
+                break;
+            case BaseDecConstant.PU_XI_PROJECT_ID:
+                jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.PU_XI_API_JSON));
+                break;
+            default:
+                jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.BASE_API_JSON));
+                break;
+        }
+        return jsonObject;
     }
 
     /**
@@ -101,13 +108,12 @@ public class DynamicInterfaceAndMergeDataService {
      * 解析接口
      *
      * @param repository
-     * @param path
+     * @param jsonObject
      */
-    private void analysisConfig(RepositoryImpl repository, String path) {
+    private void analysisConfig(RepositoryImpl repository, JSONObject jsonObject) {
         long startTime = System.currentTimeMillis();
         log.warn(repository.projectId + "*****开始-解析config.json");
         try {
-            JSONObject jsonObject = JsonUtil.loadJsonFileToJsonObject(path);
             // 将 JSON 对象转换为 Java 实体类
             SceneObject baseObjectSec = new SceneObject();
             FastJsonUtil.Set_JavaObject(jsonObject, baseObjectSec);

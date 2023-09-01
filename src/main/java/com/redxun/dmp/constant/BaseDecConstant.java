@@ -16,7 +16,7 @@ public class BaseDecConstant {
     /**
      * CBD接口路径 String
      */
-    public static final String CBD_API_JSON = "BJCBD";
+    public static final String CBD_API_JSON = "BJCBD_API";
 
     /**
      * CBD项目id String
@@ -36,17 +36,17 @@ public class BaseDecConstant {
     /**
      * 增城接口路径 String
      */
-    public static final String ZENG_CHENG_API_JSON = "GZZC";
+    public static final String ZENG_CHENG_API_JSON = "GZZC_API";
 
     /**
      * 浦西接口路径 String
      */
-    public static final String PU_XI_API_JSON = "QZPX";
+    public static final String PU_XI_API_JSON = "QZPX_API";
 
     /**
      * 其它接口路径 String
      */
-    public static final String BASE_API_JSON = "BASE";
+    public static final String BASE_API_JSON = "BASE_API";
 
     /**
      * 接口json路径 String
@@ -394,6 +394,11 @@ public class BaseDecConstant {
      * count String
      */
     public static final String COUNT = "count";
+
+    /**
+     * config String
+     */
+    public static final String CONFIG = "config";
 
     /**
      * Source String

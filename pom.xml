@@ -10,7 +10,6 @@
     <packaging>jar</packaging>
     <artifactId>hdwa-ibms-dmp</artifactId>
     <version>6.7.0-SNAPSHOT</version>
-    <description>demo项目</description>
     <name>hdwa-ibms-dmp</name>
 
     <properties>
@@ -25,6 +24,12 @@
 
 
     <dependencies>
+
+        <dependency>
+            <groupId>com.hdwa</groupId>
+            <artifactId>hdwa-core-common</artifactId>
+            <version>1.0.0</version>
+        </dependency>
 
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
@@ -148,22 +153,22 @@
         </dependency>
 
 
-<!--        <dependency>-->
-<!--            <groupId>io.seata</groupId>-->
-<!--            <artifactId>seata-spring-boot-starter</artifactId>-->
+        <!--        <dependency>-->
+        <!--            <groupId>io.seata</groupId>-->
+        <!--            <artifactId>seata-spring-boot-starter</artifactId>-->
 
-<!--        </dependency>-->
-<!--        <dependency>-->
-<!--            <groupId>com.alibaba.cloud</groupId>-->
-<!--            <artifactId>spring-cloud-starter-alibaba-seata</artifactId>-->
+        <!--        </dependency>-->
+        <!--        <dependency>-->
+        <!--            <groupId>com.alibaba.cloud</groupId>-->
+        <!--            <artifactId>spring-cloud-starter-alibaba-seata</artifactId>-->
 
-<!--        </dependency>-->
+        <!--        </dependency>-->
 
-<!--        <dependency>-->
-<!--            <groupId>io.seata</groupId>-->
-<!--            <artifactId>seata-all</artifactId>-->
+        <!--        <dependency>-->
+        <!--            <groupId>io.seata</groupId>-->
+        <!--            <artifactId>seata-all</artifactId>-->
 
-<!--        </dependency>-->
+        <!--        </dependency>-->
 
 
         <dependency>
@@ -248,12 +253,12 @@
                     <!--${env.LEARN_HOME}为项目配置的环境变量，下同-->
                     <outputDirectory>${output.jar.file.path}</outputDirectory>
                     <!-- 将配置文件排除在jar包 -->
-                   <!-- <excludes>
-                        <exclude>*.properties</exclude>
-                        <exclude>*.yml</exclude>
-                        <exclude>*.xml</exclude>
-                        <exclude>*.txt</exclude>
-                    </excludes>-->
+                    <!-- <excludes>
+                         <exclude>*.properties</exclude>
+                         <exclude>*.yml</exclude>
+                         <exclude>*.xml</exclude>
+                         <exclude>*.txt</exclude>
+                     </excludes>-->
                     <archive>
                         <!-- 生成的jar中，包含pom.xml和pom.properties这两个文件 -->
                         <addMavenDescriptor>true</addMavenDescriptor>
@@ -278,7 +283,7 @@
                             资源，这个时候使用这个插件，classPath里面是不会添加，所以你得手动把这个依赖添加进这个地方 -->
                             <!--MANIFEST.MF 中 Class-Path 加入自定义路径，多个路径用空格隔开 -->
                             <!--此处resources文件夹的内容，需要maven-resources-plugin插件补充上-->
-                            <Class-Path>../conf/jpaas </Class-Path>
+                            <Class-Path>../conf/jpaas</Class-Path>
                         </manifestEntries>
                     </archive>
                 </configuration>
