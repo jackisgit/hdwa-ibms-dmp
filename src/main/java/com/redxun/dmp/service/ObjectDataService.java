@@ -206,7 +206,7 @@ public class ObjectDataService {
      * @param param
      * @return
      */
-    public Object listObjectData(ObjectParam param) {
+    public Map<String, Object> listObjectData(ObjectParam param) {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
@@ -214,7 +214,7 @@ public class ObjectDataService {
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("查询对象数据出现异常", e);
+            throw new RuntimeException(e);
         }
-        return null;
     }
 }
