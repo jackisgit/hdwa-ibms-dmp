@@ -61,7 +61,6 @@ public class PathApiService {
     public Map<String, Object> queryRwd(JSONObject queryJson) {
         Object queryResult = query(queryJson);
         Map<String, Object> result = new HashMap<>(16);
-        result.put(BaseDecConstant.RESULT, BaseDecConstant.SUCCESS);
         //只查询数量
         if (queryJson.containsKey(BaseDecConstant.ONLY_COUNT) && queryJson.getBooleanValue(BaseDecConstant.ONLY_COUNT)) {
             result.put(BaseDecConstant.COUNT, queryResult);

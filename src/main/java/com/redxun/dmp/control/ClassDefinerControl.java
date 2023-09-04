@@ -1,6 +1,7 @@
 package com.redxun.dmp.control;
 
 import com.alibaba.fastjson.JSONArray;
+import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.service.ClassDefinerService;
@@ -66,11 +67,11 @@ public class ClassDefinerControl {
     @PostMapping("/getClassDefinerByCodeFeign")
     public Object getClassDefinerByCodeFeign(@RequestBody ClassDefinerParam param) {
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return new RuntimeException(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
         }
 
         if (StringUtils.isEmpty(param.getClassCode())) {
-            return new RuntimeException(BaseDecConstant.CLASS_CODE + "：属性不存在");
+            return R.failed(BaseDecConstant.CLASS_CODE + "：属性不存在");
         }
 
         //参数

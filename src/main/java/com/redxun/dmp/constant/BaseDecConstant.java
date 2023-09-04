@@ -82,6 +82,11 @@ public class BaseDecConstant {
     public static final String ID = "id";
 
     /**
+     * ids String
+     */
+    public static final String IDS = "ids";
+
+    /**
      * name String
      */
     public static final String NAME = "name";

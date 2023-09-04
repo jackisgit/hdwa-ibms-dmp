@@ -1,5 +1,6 @@
 package com.redxun.dmp.control;
 
+import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.service.PointDefinerService;
@@ -54,10 +55,10 @@ public class PointDefinerControl {
     @RequestMapping("/listPointDefinerFeign")
     public Object listPointDefinerFeign(@RequestBody PointDefinerParam param) {
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return new RuntimeException(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
         }
         if (param.getCondition().size() == 0) {
-            return new RuntimeException(BaseDecConstant.CONDITION + "：参数不能为空jsonObject");
+            return R.failed(BaseDecConstant.CONDITION + "：参数不能为空jsonObject");
         }
         return pointDefinerService.listPointDefiner(param);
     }
