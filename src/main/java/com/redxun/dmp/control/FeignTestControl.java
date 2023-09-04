@@ -105,6 +105,19 @@ public class FeignTestControl {
     }
 
     /**
+     * 根据关系查询对象 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listObjectDataByRelationFeign")
+    public Object listObjectDataByRelationFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.listObjectDataByRelationFeign(dmpInParam);
+    }
+
+    /**
      * 查询关系数据 feignTest
      *
      * @param param
