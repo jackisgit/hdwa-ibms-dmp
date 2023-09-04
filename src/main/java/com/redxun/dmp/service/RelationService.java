@@ -162,7 +162,7 @@ public class RelationService {
      * @param param
      * @return
      */
-    public Object listRelationData(RelationParam param) {
+    public Map<String, Object> listRelationData(RelationParam param) {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
