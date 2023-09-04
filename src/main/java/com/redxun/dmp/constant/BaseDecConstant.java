@@ -19,12 +19,6 @@ public class BaseDecConstant {
 
 
     /**
-     * 测试请求参数
-     */
-    public static final String CRITERIA = "criteria";
-
-
-    /**
      * 类型编码string
      */
     public static final String CLASS_CODE = "classCode";
@@ -314,6 +308,11 @@ public class BaseDecConstant {
      * and String
      */
     public static final String AND = "and";
+
+    /**
+     * 标准首字母大写 String
+     */
+    public static final String CRITERIA = "Criteria";
 
     /**
      * condition String
