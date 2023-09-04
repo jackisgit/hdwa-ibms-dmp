@@ -4,7 +4,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -69,6 +68,11 @@ public class PointDefinerService {
                 JsonResult jsonResult = donstructionClient.getDevicePointByClassCode(param.getProjectId(), code);
                 if (jsonResult.isSuccess()) {
                     JSONArray pointArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
+                    //添加属性
+                    for (Object o : pointArray) {
+                        JSONObject jsonObject = (JSONObject) o;
+                        jsonObject.put(BaseDecConstant.FIRST_TAG, jsonObject.get(BaseDecConstant.TYPE_NAME));
+                    }
                     if (pointArray.size() > 0) {
                         classToPointMap.put(code, pointArray);
                     }
@@ -110,17 +114,17 @@ public class PointDefinerService {
                 JSONObject temp = (JSONObject) object;
                 String code = temp.getString("code");
                 JSONObject paramTemp = new JSONObject();
-                paramTemp.put(TestRwdApi.CLASS_CODE, code);
+                paramTemp.put(BaseDecConstant.CLASS_CODE, code);
                 requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                requestBody.put(BaseDecConstant.CRITERIA, paramTemp);
                 //url的拼接参数
                 String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_POINT_URL + urlParam)
+                        .url(BaseDecConstant.LOAD_POINT_URL + urlParam)
                         .post(res)
-                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                        .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                         .build();
                 // 执行 POST 请求并接收响应
                 Response response = httpClient.newCall(request).execute();

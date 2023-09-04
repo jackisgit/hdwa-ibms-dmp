@@ -1,9 +1,8 @@
 package com.redxun.dmp.service;
 
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.common.base.entity.JsonResult;
+import com.alibaba.nacos.common.http.param.MediaType;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -14,6 +13,10 @@ import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.FastJsonCompareUtil;
 import com.redxun.dmp.utils.QueryJSONConvert;
 import lombok.extern.slf4j.Slf4j;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -47,7 +50,7 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-    public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+   /* public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
         try {
@@ -63,6 +66,10 @@ public class ClassDefinerService {
                     if (code.length() == 8 && code.equals(code.toUpperCase())) {
                         iterator.remove();
                     }
+
+                    //添加属性
+                    jsonObject.put(BaseDecConstant.CODE,code);
+                    jsonObject.put(BaseDecConstant.OBJ_TYPE,jsonObject.get(BaseDecConstant.TYPE));
                 }
                 //写入缓存
                 redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
@@ -74,7 +81,7 @@ public class ClassDefinerService {
             log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
-    }
+    }*/
 
     /**
      * 加载类型定义数据（老接口）
@@ -82,21 +89,21 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-    /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+    public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
         try {
             JSONObject requestBody = new JSONObject();
-            requestBody.put(TestRwdApi.CRITERIA, new JSONObject());
+            requestBody.put(BaseDecConstant.CRITERIA, new JSONObject());
             OkHttpClient httpClient = new OkHttpClient();
             RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
             //url的拼接参数
             String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
             // 创建 POST 请求
             Request request = new Request.Builder()
-                    .url(TestRwdApi.LOAD_CLASS_URL + urlParam)
+                    .url(BaseDecConstant.LOAD_CLASS_URL + urlParam)
                     .post(res)
-                    .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                    .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                     .build();
             // 执行 POST 请求并接收响应
             Response response = httpClient.newCall(request).execute();
@@ -105,13 +112,13 @@ public class ClassDefinerService {
             if (response.body() != null) {
                 responseBody = response.body().string();
             }
-            JSONArray jsonArray = JSONObject.parseObject(responseBody).getJSONArray(TestRwdApi.DATA);
+            JSONArray jsonArray = JSONObject.parseObject(responseBody).getJSONArray(BaseDecConstant.DATA);
 
             //过滤某些无需的类型
             Iterator<Object> iterator = jsonArray.iterator();
             while (iterator.hasNext()) {
                 JSONObject jsonObject = (JSONObject) iterator.next();
-                String code = jsonObject.getString(TestRwdApi.CODE);
+                String code = jsonObject.getString(BaseDecConstant.CODE);
                 if (code.length() == 8 && code.equals(code.toUpperCase())) {
                     iterator.remove();
                 }
@@ -128,7 +135,7 @@ public class ClassDefinerService {
             log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
-    }*/
+    }
 
     /**
      * 查询类型定义数据

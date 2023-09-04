@@ -3,7 +3,6 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -70,6 +69,7 @@ public class ObjectDataService {
             if (jsonResult.isSuccess()) {
                 objectArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (objectArray.size() < 1) {
+                    log.error(param.getProjectId() + "：构建平台未查询到数据");
                     return null;
                 }
             }
@@ -77,20 +77,26 @@ public class ObjectDataService {
             //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                temp.put(TestRwdApi.CODE, temp.getString(TestRwdApi.CLASS_CODE));
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
                 if (code.equals(objType)) {
                     objTypeMap.put(objType, false);
                 } else {
                     objTypeMap.put(objType, true);
                 }
 
+                //添加属性
+                for (Object o : objectArray) {
+                    JSONObject jsonObject = (JSONObject) o;
+                    jsonObject.put(BaseDecConstant.WD_CODE, jsonObject.getString(BaseDecConstant.CLASS_CODE));
+                    jsonObject.put(BaseDecConstant.VALID, BigInteger.ONE);
+                    jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
+                    jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
+                    jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
+                }
+
                 JSONArray newJSONArray = objectArray.stream()
-                        .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(TestRwdApi.CLASS_CODE)))
-//                        .filter(item -> "1".equals(
-//                        JSONObject.parseObject(item.toString()).getString(TestRwdApi.VALID)
-//                ))
+                        .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE)))
                         .collect(Collectors.toCollection(JSONArray::new));
                 if (newJSONArray.size() < 1) {
                     continue;
@@ -136,8 +142,8 @@ public class ObjectDataService {
             //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
                 if (code.equals(objType)) {
                     objTypeMap.put(objType, false);
                 } else {
@@ -147,8 +153,8 @@ public class ObjectDataService {
 
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
 
                 //筛选类型
                 if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
@@ -156,19 +162,19 @@ public class ObjectDataService {
                 }
 
                 JSONObject paramTemp = new JSONObject();
-                paramTemp.put(TestRwdApi.CLASS_CODE, code);
-                paramTemp.put(TestRwdApi.OBJ_TYPE, objType);
-                paramTemp.put(TestRwdApi.VALID, BigInteger.ONE);
+                paramTemp.put(BaseDecConstant.CLASS_CODE, code);
+                paramTemp.put(BaseDecConstant.OBJ_TYPE, objType);
+                paramTemp.put(BaseDecConstant.VALID, BigInteger.ONE);
                 requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                requestBody.put(BaseDecConstant.CRITERIA, paramTemp);
                 //url的拼接参数
                 String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(com.alibaba.nacos.common.http.param.MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_OBJECT_URL + urlParam)
+                        .url(BaseDecConstant.LOAD_OBJECT_URL + urlParam)
                         .post(res)
-                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                        .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                         .build();
                 // 执行 POST 请求并接收响应
                 Response response = httpClient.newCall(request).execute();

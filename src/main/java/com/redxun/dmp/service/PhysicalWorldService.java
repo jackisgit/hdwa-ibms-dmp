@@ -3,7 +3,6 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
@@ -98,9 +97,9 @@ public class PhysicalWorldService {
             Map<String, JSONObject> tempClassMap = new HashMap<>(16);
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
-                String name = temp.getString(TestRwdApi.NAME);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
+                String name = temp.getString(BaseDecConstant.NAME);
                 //区分类型定义
                 if (code.equals(objType)) {
                     repository.objTypeMap.put(objType, false);
