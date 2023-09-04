@@ -27,6 +27,12 @@ public class ObjectParam {
      */
     private String id;
 
+
+    /**
+     * id集合
+     */
+    private String[] ids;
+
     /**
      * 条件
      */

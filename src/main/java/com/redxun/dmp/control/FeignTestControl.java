@@ -92,6 +92,19 @@ public class FeignTestControl {
     }
 
     /**
+     * 根据id数组批量查询对象数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listObjectDataByIdsFeign")
+    public Object listObjectDataByIdsFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.listObjectDataByIdsFeign(dmpInParam);
+    }
+
+    /**
      * 查询关系数据 feignTest
      *
      * @param param

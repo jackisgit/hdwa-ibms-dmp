@@ -1,5 +1,6 @@
 package com.redxun.dmp.control;
 
+import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.service.RelationService;
@@ -56,13 +57,13 @@ public class RelationControl {
     public Object listRelationDataFeign(@RequestBody RelationParam param) {
 
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return new RuntimeException(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
         }
         if (!param.getCondition().containsKey(BaseDecConstant.CRITERIA_2)) {
-            return new RuntimeException(BaseDecConstant.CRITERIA_2 + "：属性不存在");
+            return R.failed(BaseDecConstant.CRITERIA_2 + "：属性不存在");
         }
         if (((Map) (param.getCondition().get(BaseDecConstant.CRITERIA_2))).size() == 0) {
-            return new RuntimeException(BaseDecConstant.CRITERIA_2 + "：参数不能为空jsonObject");
+            return R.failed(BaseDecConstant.CRITERIA_2 + "：参数不能为空jsonObject");
         }
         return relationService.listRelationData(param);
     }
