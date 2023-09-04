@@ -5,7 +5,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.clinet.TestRwdApi;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
@@ -50,7 +49,7 @@ public class RelationService {
      *
      * @return
      */
-   /* public Map<String, JSONArray> loadRelationData(RelationParam param) {
+    /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-关系数据");
         try {
@@ -63,8 +62,16 @@ public class RelationService {
             if (jsonResult.isSuccess()) {
                 relationArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (relationArray.size() < 1) {
+                    log.error(param.getProjectId() + "：构建平台未查询到数据");
                     return null;
                 }
+            }
+
+            //添加属性
+            for (Object o : relationArray) {
+                JSONObject jsonObject = (JSONObject) o;
+                RelationModel relationModel = RelationModel.getRelation((String) jsonObject.get(BaseDecConstant.REL_CODE));
+                jsonObject.put(BaseDecConstant.GRAPH_CODE, relationModel == null ? null : relationModel.getGraphCode());
             }
 
             //关系模版
@@ -72,12 +79,9 @@ public class RelationService {
             for (RelationModel.Rel rel : relList) {
                 JSONArray newJSONArray = relationArray.stream().filter(
                                 item -> rel.getRelCode().equals(
-                                        JSONObject.parseObject(item.toString()).getString(TestRwdApi.REL_CODE)
+                                        JSONObject.parseObject(item.toString()).getString(BaseDecConstant.REL_CODE)
                                 )
                         )
-//                        .filter(item -> "1".equals(
-//                        JSONObject.parseObject(item.toString()).getString(TestRwdApi.STATUS)
-//                ))
                         .collect(Collectors.toCollection(JSONArray::new));
                 if (newJSONArray.size() < 1) {
                     continue;
@@ -116,19 +120,19 @@ public class RelationService {
                 String relCode = rel.getRelCode();
                 //查询数据
                 JSONObject paramTemp = new JSONObject();
-                paramTemp.put(TestRwdApi.GRAPH_CODE, type);
-                paramTemp.put(TestRwdApi.REL_CODE, relCode);
+                paramTemp.put(BaseDecConstant.GRAPH_CODE, type);
+                paramTemp.put(BaseDecConstant.REL_CODE, relCode);
 
                 JSONObject requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                requestBody.put(BaseDecConstant.CRITERIA, paramTemp);
                 //url的拼接参数
                 String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_RELATION_URL + urlParam)
+                        .url(BaseDecConstant.LOAD_RELATION_URL + urlParam)
                         .post(res)
-                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                        .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                         .build();
                 // 执行 POST 请求并接收响应
                 Response response = httpClient.newCall(request).execute();

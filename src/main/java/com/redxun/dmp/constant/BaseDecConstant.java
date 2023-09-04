@@ -8,6 +8,125 @@ package com.redxun.dmp.constant;
 public class BaseDecConstant {
 
     /**
+     * 验证头属性值
+     */
+    public static final String AUTHORIZATION = "Authorization";
+
+    /**
+     * 测试token
+     */
+    public static final String TOKEN = "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5";
+
+
+    /**
+     * 测试请求参数
+     */
+    public static final String CRITERIA = "criteria";
+
+
+    /**
+     * 类型编码string
+     */
+    public static final String CLASS_CODE = "classCode";
+
+
+    /**
+     * localId string
+     */
+    public static final String LOCAL_ID = "localId";
+
+    /**
+     * localName string
+     */
+    public static final String LOCAL_NAME = "localName";
+
+    /**
+     * wdCode string
+     */
+    public static final String WD_CODE = "wdCode";
+
+    /**
+     * grouping string
+     */
+    public static final String GROUPING = "grouping";
+
+    /**
+     * wD_huiyunbendibianma string
+     */
+    public static final String WD_HUIYUNBENDIBIANMA = "wD_huiyunbendibianma";
+
+
+    /**
+     * wD_huiyunbendimingcheng string
+     */
+    public static final String WD_HUIYUNBENDIMINGCHENG = "wD_huiyunbendimingcheng";
+
+
+    /**
+     * 图类型编码string
+     */
+    public static final String GRAPH_CODE = "graphCode";
+
+    /**
+     * 关系编码string
+     */
+    public static final String REL_CODE = "relCode";
+
+    /**
+     * 类型编码string
+     */
+    public static final String CODE = "code";
+
+
+    /**
+     * 对象类型string
+     */
+    public static final String OBJ_TYPE = "objType";
+
+
+    /**
+     * 名称string
+     */
+    public static final String NAME = "name";
+
+
+    /**
+     * 有效状态 string
+     */
+    public static final String VALID = "valid";
+
+    public static final String STATUS = "status";
+
+
+    /**
+     * 返回值数据string
+     */
+    public static final String DATA = "data";
+
+
+    /**
+     * 测试 查询类型定义接口
+     */
+    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?";
+
+
+    /**
+     * 测试 查询点位定义接口
+     */
+    public static final String LOAD_POINT_URL = "http://10.199.87.73:9930/rwd/def/funcid?";
+
+    /**
+     * 测试 查询对象数据接口
+     */
+    public static final String LOAD_OBJECT_URL = "http://10.199.87.73:9930/rwd/instance/object/query?";
+
+
+    /**
+     * 测试 查询关系数据接口
+     */
+    public static final String LOAD_RELATION_URL = "http://10.199.87.73:9930/rwd/instance/relation/query?";
+
+    /**
      * 基础String
      */
     public static final String BASE = "基础";
@@ -87,11 +206,6 @@ public class BaseDecConstant {
     public static final String IDS = "ids";
 
     /**
-     * name String
-     */
-    public static final String NAME = "name";
-
-    /**
      * aliasName String
      */
     public static final String ALIAS_NAME = "aliasName";
@@ -112,10 +226,6 @@ public class BaseDecConstant {
      */
     public static final String ID2 = "-id";
 
-    /**
-     * code String
-     */
-    public static final String CODE = "code";
 
     /**
      * firstTag String
@@ -123,25 +233,15 @@ public class BaseDecConstant {
     public static final String FIRST_TAG = "firstTag";
 
     /**
-     * 类型编码string
-     */
-    public static final String CLASS_CODE = "classCode";
-
-
-    /**
-     * 图类型编码string
-     */
-    public static final String GRAPH_CODE = "graphCode";
-
-    /**
-     * 关系编码string
-     */
-    public static final String REL_CODE = "relCode";
-
-    /**
      * 类型string
      */
     public static final String TYPE = "type";
+
+
+    /**
+     * typeName string
+     */
+    public static final String TYPE_NAME = "typeName";
 
     /**
      * from string
@@ -153,12 +253,6 @@ public class BaseDecConstant {
      * to string
      */
     public static final String TO = "to";
-
-
-    /**
-     * 对象类型string
-     */
-    public static final String OBJ_TYPE = "objType";
 
 
     /**
@@ -220,11 +314,6 @@ public class BaseDecConstant {
      * and String
      */
     public static final String AND = "and";
-
-    /**
-     * 标准 String
-     */
-    public static final String CRITERIA = "Criteria";
 
     /**
      * condition String
@@ -387,12 +476,6 @@ public class BaseDecConstant {
      * result String
      */
     public static final String RESULT = "result";
-
-
-    /**
-     * data String
-     */
-    public static final String DATA = "data";
 
 
     /**
