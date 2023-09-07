@@ -4,7 +4,7 @@ import cn.hutool.core.io.resource.ClassPathResource;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
@@ -13,10 +13,6 @@ import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryJSONConvert;
 import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -24,6 +20,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author abao
@@ -49,7 +46,7 @@ public class RelationService {
      *
      * @return
      */
-    /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
+    public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-关系数据");
         try {
@@ -97,14 +94,14 @@ public class RelationService {
             log.error(param.getProjectId() + "加载关系数据异常", e);
         }
         return null;
-    }*/
+    }
 
     /**
      * 加载关系数据（老接口）
      *
      * @return
      */
-    public Map<String, JSONArray> loadRelationData(RelationParam param) {
+    /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-关系数据");
         try {
@@ -158,7 +155,7 @@ public class RelationService {
             log.error(param.getProjectId() + "加载关系数据异常", e);
         }
         return null;
-    }
+    }*/
 
     /**
      * 查询关系数据
