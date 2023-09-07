@@ -3,7 +3,7 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -11,10 +11,6 @@ import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -50,7 +46,7 @@ public class PointDefinerService {
      * @param param
      * @return
      */
-    /*public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
+    public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
             log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
@@ -86,7 +82,7 @@ public class PointDefinerService {
             log.error(param.getProjectId() + "加载点位定义数据异常", e);
         }
         return null;
-    }*/
+    }
 
     /**
      * 加载点位定义数据（老接口）
@@ -94,7 +90,7 @@ public class PointDefinerService {
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
+    /*public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
             log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
@@ -152,7 +148,7 @@ public class PointDefinerService {
             log.error(param.getProjectId() + "加载点位定义数据异常", e);
         }
         return null;
-    }
+    }*/
 
 
     /**

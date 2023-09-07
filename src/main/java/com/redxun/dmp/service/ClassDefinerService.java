@@ -1,8 +1,9 @@
 package com.redxun.dmp.service;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.common.http.param.MediaType;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -13,10 +14,6 @@ import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.FastJsonCompareUtil;
 import com.redxun.dmp.utils.QueryJSONConvert;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -50,7 +47,7 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-   /* public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+    public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
         try {
@@ -81,7 +78,7 @@ public class ClassDefinerService {
             log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
-    }*/
+    }
 
     /**
      * 加载类型定义数据（老接口）
@@ -89,7 +86,7 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-    public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+    /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
         try {
@@ -135,7 +132,7 @@ public class ClassDefinerService {
             log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
-    }
+    }*/
 
     /**
      * 查询类型定义数据

@@ -3,6 +3,7 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
@@ -10,10 +11,6 @@ import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryJSONConvert;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -21,6 +18,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigInteger;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author abao
@@ -49,7 +47,7 @@ public class ObjectDataService {
      * @param param
      * @return
      */
-    /*public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+    public Map<String, JSONArray> loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-对象数据");
         try {
@@ -110,7 +108,7 @@ public class ObjectDataService {
             log.error(param.getProjectId() + "加载对象数据异常", e);
         }
         return null;
-    }*/
+    }
 
 
     /**
@@ -119,7 +117,7 @@ public class ObjectDataService {
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+    /*public Map<String, JSONArray> loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
         log.warn(param.getProjectId() + "*****开始加载-对象数据");
         try {
@@ -202,7 +200,7 @@ public class ObjectDataService {
             log.error(param.getProjectId() + "加载对象数据异常", e);
         }
         return null;
-    }
+    }*/
 
     /**
      * 查询对象数据
