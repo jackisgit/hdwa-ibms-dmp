@@ -1,5 +1,8 @@
 package com.redxun.dmp.constant;
 
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+
 /**
  * @author abao
  * @since 2023/7/24
@@ -511,4 +514,41 @@ public class BaseDecConstant {
     public static final String ONLY_COUNT = "onlyCount";
 
 
+    /**
+     * 大类型定义
+     */
+    public static final JSONArray TYPE_DEF = new JSONArray();
+
+
+    static {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("classCode", "building");
+        jsonObject.put("name", "建筑");
+        jsonObject.put("type", "building");
+        TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "project");
+        jsonObject.put("name", "项目");
+        jsonObject.put("type", "project");
+        TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "floor");
+        jsonObject.put("name", "楼层");
+        jsonObject.put("type", "floor");
+        TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "system");
+        jsonObject.put("name", "系统");
+        jsonObject.put("type", "system");
+        TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "space");
+        jsonObject.put("name", "空间");
+        jsonObject.put("type", "space");
+        TYPE_DEF.add(jsonObject);
+    }
 }
