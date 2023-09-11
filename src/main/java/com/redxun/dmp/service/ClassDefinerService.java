@@ -54,6 +54,8 @@ public class ClassDefinerService {
             JsonResult jsonResult = donstructionClient.getAllclassDefiner();
             if (jsonResult.isSuccess()) {
                 JSONArray jsonArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
+                //添加大类型定义，建筑，项目，楼层，空间
+                jsonArray.addAll(BaseDecConstant.TYPE_DEF);
 
                 //过滤某些无需的类型
                 Iterator<Object> iterator = jsonArray.iterator();
