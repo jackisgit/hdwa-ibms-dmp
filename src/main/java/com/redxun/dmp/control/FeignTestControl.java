@@ -1,7 +1,7 @@
 package com.redxun.dmp.control;
 
-import com.hdwa.core.entity.DmpInParam;
-import com.hdwa.core.feign.DmpFeignClient;
+import com.redxun.core.entity.DmpInParam;
+import com.redxun.core.feign.DmpFeignClient;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.entity.param.PointDefinerParam;
