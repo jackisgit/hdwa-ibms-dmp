@@ -26,6 +26,17 @@ public class BaseDecConstant {
      */
     public static final String CLASS_CODE = "classCode";
 
+    /**
+     * MechCtrl string
+     */
+    public static final String MECH_CTRL = "MechCtrl";
+
+
+    /**
+     * MechPower string
+     */
+    public static final String MECH_POWER = "MechPower";
+
 
     /**
      * localId string
