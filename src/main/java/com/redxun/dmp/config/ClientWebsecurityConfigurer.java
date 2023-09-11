@@ -42,7 +42,7 @@ public class ClientWebsecurityConfigurer extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 .antMatchers("/", "/login", "/demo/**", "/restApi/**", "/executor/**",
                         "/actuator/**", "/wxent/**", "/msg/**", "/classDefiner/**", "/pointDefiner/**", "/objectData/**", "/relation/**",
-                        "/global/**", "/druid/**", "/v2/api-docs/**", "/interfaceAndMerge/**", "/physicalWorld/**", "/pathApi/**", "/flow/**", "/feignTest/**").permitAll()
+                        "/global/**", "/druid/**", "/v2/api-docs/**", "/interfaceAndMerge/**", "/physicalWorld/**", "/pathApi/**", "/flow/**", "/feignTest/**", "/openApi/**").permitAll()
                 .anyRequest().authenticated()
                 .withObjectPostProcessor(urlObjectPostProcessor());
 
