@@ -468,6 +468,10 @@ public class PhysicalWorldService {
                 .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
                 .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
                 .forEach(rel -> {
+                    //此关系数据巨大，前端不使用，不计算这里的关系
+                    if (rel.getGraphCode().equals(BaseDecConstant.MECH_CTRL) || rel.getGraphCode().equals(BaseDecConstant.MECH_POWER)) {
+                        return;
+                    }
                     //图例--relCode--object
                     List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
                     //主对象数据集合
