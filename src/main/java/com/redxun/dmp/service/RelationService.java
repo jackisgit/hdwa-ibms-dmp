@@ -48,7 +48,7 @@ public class RelationService {
      */
     public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-关系数据");
+        log.warn(param.getProjectId() + "*****开始查询-关系数据");
         try {
             //存放关系数据集合，key为关系编码---value为此关系的数据
             Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
@@ -103,7 +103,7 @@ public class RelationService {
      */
     /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-关系数据");
+        log.warn(param.getProjectId() + "*****开始查询-关系数据");
         try {
             OkHttpClient httpClient = new OkHttpClient();
             //存放关系数据集合，key为关系编码---value为此关系的数据

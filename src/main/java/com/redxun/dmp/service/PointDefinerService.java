@@ -49,7 +49,7 @@ public class PointDefinerService {
     public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
-            log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
+            log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
                 classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
@@ -93,7 +93,7 @@ public class PointDefinerService {
     /*public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
-            log.warn(param.getProjectId() + "*****开始加载-点位定义数据");
+            log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
                 classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
