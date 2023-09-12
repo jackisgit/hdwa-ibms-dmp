@@ -3,6 +3,7 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.api.feign.SpaceClient;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
@@ -41,15 +42,18 @@ public class ObjectDataService {
     @Autowired
     private DonstructionClient donstructionClient;
 
+    @Autowired
+    private SpaceClient spaceClient;
+
     /**
      * 加载对象数据
      *
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+    public Object loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-对象数据");
+        log.warn(param.getProjectId() + "*****开始查询-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
@@ -63,6 +67,12 @@ public class ObjectDataService {
 
             //查询项目构建机电对象列表
             JsonResult jsonResult = donstructionClient.getObjectListByProjectId(param.getProjectId());
+            //中台
+            //Map<String, String> pa = new HashMap<>();
+            //pa.put("tenantId", "1");
+            //pa.put("jdProjectId", param.getProjectId());
+            //JsonPageResult jsonResult = spaceClient.getSpaceList(pa);
+
             JSONArray objectArray = null;
             if (jsonResult.isSuccess()) {
                 objectArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
@@ -70,6 +80,21 @@ public class ObjectDataService {
                     log.error(param.getProjectId() + "：构建平台未查询到数据");
                     return null;
                 }
+            }
+
+            //添加属性
+            for (Object o : objectArray) {
+                JSONObject jsonObject = (JSONObject) o;
+                //classCode为空就是大类型
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null) {
+                    jsonObject.put(BaseDecConstant.CLASS_CODE, jsonObject.getString(BaseDecConstant.OBJ_TYPE));
+                } else {
+                    jsonObject.put(BaseDecConstant.WD_CODE, jsonObject.getString(BaseDecConstant.CLASS_CODE));
+                }
+                jsonObject.put(BaseDecConstant.VALID, BigInteger.ONE);
+                jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
+                jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
+                jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
             }
 
             //筛选对象类型集合
@@ -83,19 +108,10 @@ public class ObjectDataService {
                     objTypeMap.put(objType, true);
                 }
 
-                //添加属性
-                for (Object o : objectArray) {
-                    JSONObject jsonObject = (JSONObject) o;
-                    jsonObject.put(BaseDecConstant.WD_CODE, jsonObject.getString(BaseDecConstant.CLASS_CODE));
-                    jsonObject.put(BaseDecConstant.VALID, BigInteger.ONE);
-                    jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
-                    jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
-                    jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
-                }
-
                 JSONArray newJSONArray = objectArray.stream()
                         .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE)))
                         .collect(Collectors.toCollection(JSONArray::new));
+
                 if (newJSONArray.size() < 1) {
                     continue;
                 }
@@ -119,7 +135,7 @@ public class ObjectDataService {
      */
     /*public Map<String, JSONArray> loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-对象数据");
+        log.warn(param.getProjectId() + "*****开始查询-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {

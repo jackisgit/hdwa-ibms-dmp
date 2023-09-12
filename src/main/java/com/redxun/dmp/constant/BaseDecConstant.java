@@ -561,5 +561,11 @@ public class BaseDecConstant {
         jsonObject.put("name", "空间");
         jsonObject.put("type", "space");
         TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "equipment");
+        jsonObject.put("name", "设备");
+        jsonObject.put("type", "equipment");
+        TYPE_DEF.add(jsonObject);
     }
 }

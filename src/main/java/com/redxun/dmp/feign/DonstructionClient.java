@@ -27,7 +27,7 @@ public interface DonstructionClient {
      * @param classCode
      * @return
      */
-    @PostMapping(value = "constructionJidian/core/infopoint/listByParamHuiyun")
+    @PostMapping(value = "constructionJidian/core/infoPoint/listByParamHuiyun")
     JsonResult getDevicePointByClassCode(@RequestParam String projectId, @RequestParam String classCode);
 
 

@@ -125,7 +125,7 @@ public class ObjectDataControl {
         for (String id : param.getIds()) {
             criteria.put(BaseDecConstant.ID, id);
             param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
-            jsonArray.add(((JSONArray) objectDataService.listObjectDataFeign(param).get(BaseDecConstant.DATA)).get(0));
+            jsonArray.add(((JSONArray) objectDataService.listObjectData(param).get(BaseDecConstant.DATA)).get(0));
         }
         Map<String, Object> map = new HashMap<>(16);
         map.put(BaseDecConstant.DATA, jsonArray);

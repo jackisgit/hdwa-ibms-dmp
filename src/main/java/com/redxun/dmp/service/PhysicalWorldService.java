@@ -152,7 +152,6 @@ public class PhysicalWorldService {
     private void loadObjectArray(PhysicalParam param) {
         long startTime = System.currentTimeMillis();
         RepositoryImpl repository = param.getRepository();
-
         log.warn(param.getProjectId() + "*****开始加载-物理世界-对象数据");
         try {
             JSONObject objectMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT));
@@ -173,6 +172,11 @@ public class PhysicalWorldService {
 
                 //点位数据
                 SceneDataSet infoArray = repository.infoArrayDic.get(code);
+                if (infoArray == null) {
+                    log.warn("***" + code + "：未查询到点位数据");
+                    continue;
+                }
+
                 SceneDataSet sceneDataSet = new SceneDataSet(false);
                 infoArray.set.forEach(tempInfo -> {
                     //查看类型

@@ -49,7 +49,7 @@ public class ClassDefinerService {
      */
     public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
+        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
         try {
             JsonResult jsonResult = donstructionClient.getAllclassDefiner();
             if (jsonResult.isSuccess()) {
@@ -90,7 +90,7 @@ public class ClassDefinerService {
      */
     /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始加载-类型定义数据");
+        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
         try {
             JSONObject requestBody = new JSONObject();
             requestBody.put(BaseDecConstant.CRITERIA, new JSONObject());
