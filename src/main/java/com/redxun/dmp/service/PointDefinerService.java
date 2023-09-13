@@ -74,12 +74,14 @@ public class PointDefinerService {
                     }
                 }
             }
+            //加入缺少的大类型定义
+            classToPointMap.putAll(BaseDecConstant.POINT_DEF);
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));
-            log.warn(param.getProjectId() + "*****结束加载-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            log.warn(param.getProjectId() + "*****结束查询-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return classToPointMap;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "加载点位定义数据异常", e);
+            log.error(param.getProjectId() + "查询点位定义数据异常", e);
         }
         return null;
     }

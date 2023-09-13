@@ -35,11 +35,7 @@ public class QueryJSONConvert {
                     JSONObject order = orders.getJSONObject(i);
                     JSONObject OrderByItem = new JSONObject();
                     OrderByItem.put("Column", order.get("column"));
-                    if (!order.containsKey("asc")) {
-                        OrderByItem.put("Asc", true);
-                    } else {
-                        OrderByItem.put("Asc", order.get("asc"));
-                    }
+                    OrderByItem.put("Asc", order.getOrDefault("asc", true));
                     OrderBy.add(OrderByItem);
                 }
                 queryJson.put("OrderBy", OrderBy);

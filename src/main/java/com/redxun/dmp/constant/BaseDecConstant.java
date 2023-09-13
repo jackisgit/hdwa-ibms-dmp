@@ -3,6 +3,11 @@ package com.redxun.dmp.constant;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * @author abao
  * @since 2023/7/24
@@ -524,12 +529,25 @@ public class BaseDecConstant {
      */
     public static final String ONLY_COUNT = "onlyCount";
 
+    /**
+     * 添加的对象的关系属性数据
+     */
+    public static final List<String> ADD_ATTRIBUTE = new ArrayList<>();
 
     /**
      * 大类型定义
      */
     public static final JSONArray TYPE_DEF = new JSONArray();
 
+    /**
+     * 缺少的大类点位
+     */
+    public static final Map<String, JSONArray> POINT_DEF = new HashMap<>(16);
+
+    static {
+        ADD_ATTRIBUTE.add("Eq2Sp");
+        ADD_ATTRIBUTE.add("Sy2Eq");
+    }
 
     static {
         JSONObject jsonObject = new JSONObject();
@@ -563,9 +581,82 @@ public class BaseDecConstant {
         TYPE_DEF.add(jsonObject);
 
         jsonObject = new JSONObject();
+        jsonObject.put("classCode", "SecurityZone");
+        jsonObject.put("name", "安防分区");
+        jsonObject.put("type", "space");
+        TYPE_DEF.add(jsonObject);
+
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "PowerSupplyZone");
+        jsonObject.put("name", "供电分区");
+        jsonObject.put("type", "space");
+        TYPE_DEF.add(jsonObject);
+
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "GeneralZone");
+        jsonObject.put("name", "功能空间");
+        jsonObject.put("type", "space");
+        TYPE_DEF.add(jsonObject);
+
+        jsonObject = new JSONObject();
         jsonObject.put("classCode", "equipment");
         jsonObject.put("name", "设备");
         jsonObject.put("type", "equipment");
         TYPE_DEF.add(jsonObject);
+
+    }
+
+    static {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("classCode", "project");
+        jsonObject.put("code", "localId");
+        jsonObject.put("name", "本地编码");
+        jsonObject.put("dataType", "STRING");
+        jsonObject.put("typeName", "静态参数");
+        JSONArray jsonArray = new JSONArray();
+        jsonArray.add(jsonObject);
+        POINT_DEF.put("project", jsonArray);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "space");
+        jsonObject.put("code", "localId");
+        jsonObject.put("name", "本地编码");
+        jsonObject.put("dataType", "STRING");
+        jsonObject.put("typeName", "静态参数");
+        jsonArray = new JSONArray();
+        jsonArray.add(jsonObject);
+        POINT_DEF.put("space", jsonArray);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "floor");
+        jsonObject.put("code", "localId");
+        jsonObject.put("name", "本地编码");
+        jsonObject.put("dataType", "STRING");
+        jsonObject.put("typeName", "静态参数");
+        jsonArray = new JSONArray();
+        jsonArray.add(jsonObject);
+        POINT_DEF.put("floor", jsonArray);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "building");
+        jsonObject.put("code", "localId");
+        jsonObject.put("name", "本地编码");
+        jsonObject.put("dataType", "STRING");
+        jsonObject.put("typeName", "静态参数");
+        jsonArray = new JSONArray();
+        jsonArray.add(jsonObject);
+        POINT_DEF.put("building", jsonArray);
+
+        jsonObject = new JSONObject();
+        jsonObject.put("classCode", "system");
+        jsonObject.put("code", "localId");
+        jsonObject.put("name", "本地编码");
+        jsonObject.put("dataType", "STRING");
+        jsonObject.put("typeName", "静态参数");
+        jsonArray = new JSONArray();
+        jsonArray.add(jsonObject);
+        POINT_DEF.put("system", jsonArray);
     }
 }

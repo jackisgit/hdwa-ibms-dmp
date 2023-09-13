@@ -226,8 +226,10 @@ public class PhysicalWorldService {
             SceneDataSet sdvList = repository.objectArrayDic.get(objType);
             //对象id-->对象值
             Map<String, SceneDataObject> id2Value = new ConcurrentHashMap<>(16);
-            for (SceneDataObject sdv : sdvList.set) {
-                id2Value.put(sdv.value_object.get(BaseDecConstant.ID).value_prim.value.toString(), sdv);
+            if (sdvList != null && sdvList.set != null) {
+                for (SceneDataObject sdv : sdvList.set) {
+                    id2Value.put(sdv.value_object.get(BaseDecConstant.ID).value_prim.value.toString(), sdv);
+                }
             }
             objType2id2Value.put(objType, id2Value);
         });
@@ -255,7 +257,6 @@ public class PhysicalWorldService {
                 SceneDataSet graphCodeSet = new SceneDataSet(false);
                 //内存关系编码
                 relationArray.forEach((relCode, data) -> {
-
                     if (!(Objects.requireNonNull(RelationModel.getRelation(relCode))).getGraphCode().equals(s)) {
                         return;
                     }
@@ -327,7 +328,7 @@ public class PhysicalWorldService {
 
 
     /**
-     * 加载关系引用数据
+     * 加载关系引用数据，追加关系属性数据
      *
      * @param param
      */
@@ -339,6 +340,10 @@ public class PhysicalWorldService {
             addProperName(repository);
             addProperValue(repository);
             RelationModel.listRelation().forEach(rel -> {
+                //需要追加的属性
+                if (!BaseDecConstant.ADD_ATTRIBUTE.contains(rel.getRelCode())) {
+                    return;
+                }
                 //主对象
                 if (StringUtils.isNotBlank(rel.getFromName()) && StringUtils.isNotBlank(rel.getFromMultiple())) {
                     //主对象数据
@@ -428,6 +433,10 @@ public class PhysicalWorldService {
     private void addProperName(RepositoryImpl repository) {
         //添加关系属性名称
         RelationModel.listRelation().forEach(rel -> {
+            //需要追加的属性
+            if (!BaseDecConstant.ADD_ATTRIBUTE.contains(rel.getRelCode())) {
+                return;
+            }
             //主对象数据
             Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
             //从对象数据
@@ -472,8 +481,8 @@ public class PhysicalWorldService {
                 .filter(rel -> repository.relationArrayDic.containsKey(rel.getGraphCode()))
                 .filter(rel -> repository.relationArrayDic.get(rel.getGraphCode()).containsKey(rel.getRelCode()))
                 .forEach(rel -> {
-                    //此关系数据巨大，前端不使用，不计算这里的关系
-                    if (rel.getGraphCode().equals(BaseDecConstant.MECH_CTRL) || rel.getGraphCode().equals(BaseDecConstant.MECH_POWER)) {
+                    //需要追加的属性
+                    if (!BaseDecConstant.ADD_ATTRIBUTE.contains(rel.getRelCode())) {
                         return;
                     }
                     //图例--relCode--object
