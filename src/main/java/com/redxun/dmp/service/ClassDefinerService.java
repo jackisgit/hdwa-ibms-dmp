@@ -67,17 +67,17 @@ public class ClassDefinerService {
                     }
 
                     //添加属性
-                    jsonObject.put(BaseDecConstant.CODE,code);
-                    jsonObject.put(BaseDecConstant.OBJ_TYPE,jsonObject.get(BaseDecConstant.TYPE));
+                    jsonObject.put(BaseDecConstant.CODE, code);
+                    jsonObject.put(BaseDecConstant.OBJ_TYPE, jsonObject.get(BaseDecConstant.TYPE));
                 }
                 //写入缓存
                 redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
 
-                log.warn(param.getProjectId() + "*****结束加载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+                log.warn(param.getProjectId() + "*****结束查询-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
                 return jsonArray;
             }
         } catch (Exception e) {
-            log.error(param.getProjectId() + "加载类型定义数据异常", e);
+            log.error(param.getProjectId() + "加载查询定义数据异常", e);
         }
         return null;
     }

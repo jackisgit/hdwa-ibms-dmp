@@ -88,10 +88,10 @@ public class RelationService {
 
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION, JSON.toJSONString(relCodeToRelDataMap));
-            log.warn(param.getProjectId() + "*****结束加载-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            log.warn(param.getProjectId() + "*****结束查询-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return relCodeToRelDataMap;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "加载关系数据异常", e);
+            log.error(param.getProjectId() + "查询关系数据异常", e);
         }
         return null;
     }

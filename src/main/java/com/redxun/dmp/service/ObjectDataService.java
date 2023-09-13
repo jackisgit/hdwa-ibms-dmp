@@ -68,10 +68,10 @@ public class ObjectDataService {
             //查询项目构建机电对象列表
             JsonResult jsonResult = donstructionClient.getObjectListByProjectId(param.getProjectId());
             //中台
-            //Map<String, String> pa = new HashMap<>();
-            //pa.put("tenantId", "1");
-            //pa.put("jdProjectId", param.getProjectId());
-            //JsonPageResult jsonResult = spaceClient.getSpaceList(pa);
+            /*Map<String, String> pa = new HashMap<>();
+            pa.put("tenantId", "1");
+            pa.put("jdProjectId", param.getProjectId());
+            JsonPageResult jsonResult = spaceClient.getSpaceList(pa);*/
 
             JSONArray objectArray = null;
             if (jsonResult.isSuccess()) {
@@ -85,6 +85,7 @@ public class ObjectDataService {
             //添加属性
             for (Object o : objectArray) {
                 JSONObject jsonObject = (JSONObject) o;
+
                 //classCode为空就是大类型
                 if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null) {
                     jsonObject.put(BaseDecConstant.CLASS_CODE, jsonObject.getString(BaseDecConstant.OBJ_TYPE));
@@ -95,22 +96,37 @@ public class ObjectDataService {
                 jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
                 jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
                 jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
+
+                String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
+                if (jsonObject.get(BaseDecConstant.CLASS_CODE).equals(objType)) {
+                    objTypeMap.put(objType, false);
+                } else {
+                    objTypeMap.put(objType, true);
+                }
             }
 
             //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
                 String code = temp.getString(BaseDecConstant.CODE);
-                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
-                if (code.equals(objType)) {
-                    objTypeMap.put(objType, false);
-                } else {
-                    objTypeMap.put(objType, true);
-                }
+
+                //筛选类型
+                //if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
+                //    continue;
+                //}
 
                 JSONArray newJSONArray = objectArray.stream()
                         .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE)))
                         .collect(Collectors.toCollection(JSONArray::new));
+
+                //增加类型
+                if (code.equals(BaseDecConstant.SYSTEM)) {
+                    newJSONArray.addAll(
+                            objectArray.stream()
+                                    .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.OBJ_TYPE)))
+                                    .collect(Collectors.toCollection(JSONArray::new))
+                    );
+                }
 
                 if (newJSONArray.size() < 1) {
                     continue;
@@ -118,10 +134,10 @@ public class ObjectDataService {
                 classToObjectMap.put(code, newJSONArray);
             }
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
-            log.warn(param.getProjectId() + "*****结束加载-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            log.warn(param.getProjectId() + "*****结束查询-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return classToObjectMap;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "加载对象数据异常", e);
+            log.error(param.getProjectId() + "查询对象数据异常", e);
         }
         return null;
     }
