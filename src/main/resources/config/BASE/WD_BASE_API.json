@@ -2380,14 +2380,14 @@
 														"allow_pass":"1",
 														"query_sql":"",
 														"offset_level":"0",
-														"query_attached":[
+														"query_attached": [
 														],
-														"read_level":"1",
-														"static_array":[
+														"read_level": "1",
+														"static_array": [
 														],
-														"PropertyValueSchema":"string",
-														"PropertyVisible":false,
-														"PropertyValueType":"static"
+														"PropertyValueSchema": "string",
+														"PropertyVisible": false,
+														"PropertyValueType": "static"
 													}
 												]
 											}
@@ -5041,14 +5041,14 @@
 														"allow_pass":"1",
 														"query_sql":"",
 														"offset_level":"0",
-														"query_attached":[
+														"query_attached": [
 														],
-														"read_level":"1",
-														"static_array":[
+														"read_level": "1",
+														"static_array": [
 														],
-														"PropertyValueSchema":"string",
-														"PropertyVisible":false,
-														"PropertyValueType":"static"
+														"PropertyValueSchema": "string",
+														"PropertyVisible": false,
+														"PropertyValueType": "static"
 													}
 												]
 											}
@@ -17039,14 +17039,14 @@
 														"allow_pass":"1",
 														"query_sql":"",
 														"offset_level":"0",
-														"query_attached":[
+														"query_attached": [
 														],
-														"read_level":"1",
-														"static_array":[
+														"read_level": "1",
+														"static_array": [
 														],
-														"PropertyValueSchema":"string",
-														"PropertyVisible":false,
-														"PropertyValueType":"static"
+														"PropertyValueSchema": "string",
+														"PropertyVisible": false,
+														"PropertyValueType": "static"
 													}
 												]
 											}
@@ -20352,14 +20352,14 @@
 														"allow_pass":"1",
 														"query_sql":"",
 														"offset_level":"0",
-														"query_attached":[
+														"query_attached": [
 														],
-														"read_level":"1",
-														"static_array":[
+														"read_level": "1",
+														"static_array": [
 														],
-														"PropertyValueSchema":"string",
-														"PropertyVisible":false,
-														"PropertyValueType":"static"
+														"PropertyValueSchema": "string",
+														"PropertyVisible": false,
+														"PropertyValueType": "static"
 													}
 												]
 											}
@@ -21582,14 +21582,14 @@
 										"PropertyValueType":"static"
 									},
 									{
-										"PropertyName":"别名",
-										"static_value":"给水",
-										"allow_pass":"1",
-										"offset_level":"0",
-										"read_level":"1",
-										"PropertyValueSchema":"string",
-										"PropertyVisible":false,
-										"PropertyValueType":"static"
+										"PropertyName": "别名",
+										"static_value": "给水",
+										"allow_pass": "1",
+										"offset_level": "0",
+										"read_level": "1",
+										"PropertyValueSchema": "string",
+										"PropertyVisible": false,
+										"PropertyValueType": "static"
 									}
 								]
 							}
