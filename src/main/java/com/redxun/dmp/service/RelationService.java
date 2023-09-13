@@ -72,18 +72,15 @@ public class RelationService {
             }
 
             //关系模版
-            List<RelationModel.Rel> relList = RelationModel.listRelation();
-            for (RelationModel.Rel rel : relList) {
-                JSONArray newJSONArray = relationArray.stream().filter(
-                                item -> rel.getRelCode().equals(
-                                        JSONObject.parseObject(item.toString()).getString(BaseDecConstant.REL_CODE)
-                                )
-                        )
+            for (RelationModel.Rel rel : RelationModel.listRelation()) {
+                JSONArray newJSONArray = relationArray.stream()
+                        .filter(item -> ((JSONObject) item).get(BaseDecConstant.GRAPH_CODE) != null)
+                        .filter(item -> rel.getRelCode().equals(((JSONObject) item).getString(BaseDecConstant.REL_CODE)))
                         .collect(Collectors.toCollection(JSONArray::new));
                 if (newJSONArray.size() < 1) {
                     continue;
                 }
-                relCodeToRelDataMap.put(rel.getRelCode(), relationArray);
+                relCodeToRelDataMap.put(rel.getRelCode(), newJSONArray);
             }
 
             //写入缓存
