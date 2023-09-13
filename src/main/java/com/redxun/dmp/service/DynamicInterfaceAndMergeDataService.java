@@ -97,7 +97,7 @@ public class DynamicInterfaceAndMergeDataService {
             CalculateApiJsonUtil.calculateAll(repository, propertyList);
             repository.property2SDV_enable = false;
             repository.property2SDV.clear();
-            analysisInfo(repository);
+            //analysisInfo(repository);
         } catch (Exception e) {
             log.error(repository.projectId + "解析-解析计算对象和属性-出现错误", e);
         }
@@ -161,35 +161,32 @@ public class DynamicInterfaceAndMergeDataService {
         Map<String, List<String[]>> infoReplaceMap = new ConcurrentHashMap<>(16);
         Arrays.stream(repository.sceneObject.propertyList)
                 .filter(property -> property.propertyName.equals(BaseDecConstant.BASE))
-                .forEach(property -> {
-                    Arrays.stream(property.custom_object.propertyList)
-                            .filter(property1 -> property1.propertyName.equals(BaseDecConstant.INFO_REPLACE))
-                            .forEach(property1 -> Arrays.stream(property1.custom_object.propertyList).forEach(property2 -> {
-                                String objType = property2.propertyName;
-                                List<String[]> list = new CopyOnWriteArrayList<>();
-                                Arrays.stream(property2.static_array).forEach(object -> {
-                                    AtomicReference<SceneProperty> from = new AtomicReference<>();
-                                    AtomicReference<SceneProperty> to = new AtomicReference<>();
-                                    Arrays.stream(object.propertyList).forEach(property3 -> {
-                                        if (property3.propertyName.equals(BaseDecConstant.FROM)) {
-                                            from.set(property3);
-                                        }
-                                        if (property3.propertyName.equals(BaseDecConstant.TO)) {
-                                            to.set(property3);
-                                        }
-                                    });
-
-                                    if (from.get() != null && to.get() != null) {
-                                        String[] fromTo = new String[2];
-                                        fromTo[0] = from.get().static_value;
-                                        fromTo[1] = to.get().static_value;
-                                        list.add(fromTo);
+                .forEach(property -> Arrays.stream(property.custom_object.propertyList)
+                        .filter(property1 -> property1.propertyName.equals(BaseDecConstant.INFO_REPLACE))
+                        .forEach(property1 -> Arrays.stream(property1.custom_object.propertyList).forEach(property2 -> {
+                            String objType = property2.propertyName;
+                            List<String[]> list = new CopyOnWriteArrayList<>();
+                            Arrays.stream(property2.static_array).forEach(object -> {
+                                AtomicReference<SceneProperty> from = new AtomicReference<>();
+                                AtomicReference<SceneProperty> to = new AtomicReference<>();
+                                Arrays.stream(object.propertyList).forEach(property3 -> {
+                                    if (property3.propertyName.equals(BaseDecConstant.FROM)) {
+                                        from.set(property3);
+                                    }
+                                    if (property3.propertyName.equals(BaseDecConstant.TO)) {
+                                        to.set(property3);
                                     }
                                 });
-                                infoReplaceMap.put(objType, list);
-                            }));
 
-                });
+                                if (from.get() != null && to.get() != null) {
+                                    String[] fromTo = new String[2];
+                                    fromTo[0] = from.get().static_value;
+                                    fromTo[1] = to.get().static_value;
+                                    list.add(fromTo);
+                                }
+                            });
+                            infoReplaceMap.put(objType, list);
+                        })));
 
         repository.objectArrayDic.keySet().forEach(s -> {
             SceneDataSet sdv = repository.objectArrayDic.get(s);
