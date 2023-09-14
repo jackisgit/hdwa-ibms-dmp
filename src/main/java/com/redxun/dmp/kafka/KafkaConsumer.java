@@ -9,8 +9,11 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.task.TaskExecutor;
+import org.springframework.integration.redis.util.RedisLockRegistry;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
+
+import java.util.concurrent.locks.Lock;
 
 /**
  * @author cgd
@@ -29,6 +32,9 @@ public class KafkaConsumer {
 
     @Autowired
     private KafkaProducer kafkaProducer;
+
+    @Autowired
+    RedisLockRegistry redisLockRegistry;
 
     @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
     private String dmpTodmpTopic;
@@ -73,13 +79,28 @@ public class KafkaConsumer {
             //融合物理世界数据和动态接口数据
             boolean flag = fuseDataAndInterfaceService.fuseDataAndApi(new InterfaceParam(msg.getGroupCode(), msg.getProjectId()));
             if (flag) {
-                log.warn(msg.getProjectId() + "=======通知业务接口服务拉取数据");
-                MessageDto messageDto = new MessageDto();
-                messageDto.setTopic(dmpToSdkTopic);
-                messageDto.setProjectId(msg.getProjectId());
-                messageDto.setGroupCode(msg.getGroupCode());
-                messageDto.setMessage("下载最新数据");
-                kafkaProducer.sendMessageAndKey(messageDto, msg.getProjectId());
+                //使用分布式锁实现只有一个节点给边端发消息
+                String key = "WD_" + msg.getProjectId() + "_dmp_lock";
+                Lock lock = redisLockRegistry.obtain(key);
+                boolean rtn = false;
+                try {
+                    rtn = lock.tryLock();
+                    if (rtn) {
+                        log.warn(msg.getProjectId() + "=======通知业务接口服务拉取数据");
+                        MessageDto messageDto = new MessageDto();
+                        messageDto.setTopic(dmpToSdkTopic);
+                        messageDto.setProjectId(msg.getProjectId());
+                        messageDto.setGroupCode(msg.getGroupCode());
+                        messageDto.setMessage("下载最新数据");
+                        kafkaProducer.sendMessage(messageDto);
+                    }
+                } catch (Exception e) {
+                    log.error("****通知业务接口服务拉取数据失败");
+                } finally {
+                    if (rtn) {
+                        lock.unlock();
+                    }
+                }
             }
         };
         //执行异步任务

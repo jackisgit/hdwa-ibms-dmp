@@ -80,8 +80,9 @@ public class ObjectDataService {
                     log.error(param.getProjectId() + "：构建平台未查询到数据");
                     return null;
                 }
+            } else {
+                throw new RuntimeException("查询构建平台数据异常");
             }
-
             //添加属性
             for (Object o : objectArray) {
                 JSONObject jsonObject = (JSONObject) o;
@@ -94,8 +95,8 @@ public class ObjectDataService {
                 }
                 jsonObject.put(BaseDecConstant.VALID, BigInteger.ONE);
                 jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
-                jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
-                jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
+                //jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
+                //jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
 
                 String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
                 if (jsonObject.get(BaseDecConstant.CLASS_CODE).equals(objType)) {
@@ -109,12 +110,10 @@ public class ObjectDataService {
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
                 String code = temp.getString(BaseDecConstant.CODE);
-
                 //筛选类型
                 //if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
                 //    continue;
                 //}
-
                 JSONArray newJSONArray = objectArray.stream()
                         .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE)))
                         .collect(Collectors.toCollection(JSONArray::new));

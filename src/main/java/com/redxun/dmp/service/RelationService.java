@@ -55,13 +55,14 @@ public class RelationService {
 
             //查询项目构建机电关系数据
             JsonResult jsonResult = donstructionClient.getRelationListByProjectId(param.getProjectId());
-            JSONArray relationArray = null;
+            JSONArray relationArray;
             if (jsonResult.isSuccess()) {
                 relationArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (relationArray.size() < 1) {
-                    log.error(param.getProjectId() + "：构建平台未查询到数据");
-                    return null;
+                    throw new RuntimeException(param.getProjectId() + "：构建平台未查询到数据");
                 }
+            } else {
+                throw new RuntimeException("查询构建平台数据异常");
             }
 
             //添加属性
