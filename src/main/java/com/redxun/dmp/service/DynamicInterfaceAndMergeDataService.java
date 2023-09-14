@@ -153,7 +153,7 @@ public class DynamicInterfaceAndMergeDataService {
 
 
     /**
-     * 解析基础下面的info
+     * 解析基础下面的info，替换某些字段数据，ibmsxianshibianma这些
      *
      * @param repository
      */
