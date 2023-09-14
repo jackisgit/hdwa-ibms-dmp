@@ -82,8 +82,8 @@ public class PointDefinerService {
             return classToPointMap;
         } catch (Exception e) {
             log.error(param.getProjectId() + "查询点位定义数据异常", e);
+            throw e;
         }
-        return null;
     }
 
     /**

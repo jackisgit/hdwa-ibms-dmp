@@ -22,18 +22,39 @@ public class FuseDataAndInterfaceService {
     @Autowired
     private DynamicInterfaceAndMergeDataService dynamicInterfaceAndMergeDataService;
 
+
+    /**
+     * 下载数据
+     */
+    public boolean downLoadData(InterfaceParam param) {
+        try {
+            log.warn(param.getProjectId() + "*********开始下载数据到redis****");
+            physicalWorldService.downLoadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId()));
+            log.warn(param.getProjectId() + "*********结束下载数据到redis****");
+            return true;
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "***下载数据到redis异常");
+            return false;
+        }
+    }
+
     /**
      * 融合物理世界数据和动态接口数据
      */
-    public Object fuseDataAndApi(InterfaceParam param) {
-        log.warn(param.getProjectId() + "*********开始融合物理世界数据和动态接口****");
-        //加载物理世界数据
-        param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
-        physicalWorldService.loadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId(), param.getRepository()));
-        //加载接口融合数据
-        dynamicInterfaceAndMergeDataService.loadInterfaceAndMergeData(param);
-        log.warn(param.getProjectId() + "*********结束融合物理世界数据和动态接口****");
-        return "ok";
+    public boolean fuseDataAndApi(InterfaceParam param) {
+        try {
+            log.warn(param.getProjectId() + "*********开始融合物理世界数据和动态接口****");
+            //加载物理世界数据
+            param.setRepository(new RepositoryImpl(param.getGroupCode(), param.getProjectId()));
+            physicalWorldService.loadPhysicalWorld(new PhysicalParam(param.getGroupCode(), param.getProjectId(), param.getRepository()));
+            //加载接口融合数据
+            dynamicInterfaceAndMergeDataService.loadInterfaceAndMergeData(param);
+            log.warn(param.getProjectId() + "*********结束融合物理世界数据和动态接口****");
+            return true;
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "***融合物理世界数据和动态接口异常");
+            return false;
+        }
     }
 
 

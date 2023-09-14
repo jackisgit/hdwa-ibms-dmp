@@ -59,28 +59,38 @@ public class PhysicalWorldService {
      * @return
      */
     public Object downLoadPhysicalWorld(PhysicalParam param) {
-        log.warn(param.getProjectId() + "*******开始加载数据库数据****");
-        classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
-        objectDataService.loadObjectData(new ObjectParam(param.getGroupCode(), param.getProjectId()));
-        pointDefinerService.loadPointDefiner(new PointDefinerParam(param.getGroupCode(), param.getProjectId()));
-        relationService.loadRelationData(new RelationParam(param.getGroupCode(), param.getProjectId()));
-        log.warn(param.getProjectId() + "*******结束加载数据库数据****" + param.getProjectId());
-        return "ok";
+        try {
+            log.warn(param.getProjectId() + "*******开始加载数据库数据****");
+            classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
+            objectDataService.loadObjectData(new ObjectParam(param.getGroupCode(), param.getProjectId()));
+            pointDefinerService.loadPointDefiner(new PointDefinerParam(param.getGroupCode(), param.getProjectId()));
+            relationService.loadRelationData(new RelationParam(param.getGroupCode(), param.getProjectId()));
+            log.warn(param.getProjectId() + "*******结束加载数据库数据****" + param.getProjectId());
+            return "ok";
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "*******加载数据库数据异常", e);
+            throw e;
+        }
     }
 
     /**
      * 加载物理世界数据
      */
     public Object loadPhysicalWorld(PhysicalParam param) {
-        log.warn(param.getProjectId() + "*******开始加载物理世界数据****");
-        loadClassArray(param);
-        loadPintArray(param);
-        loadObjectArray(param);
-        loadRelationConfig(param);
-        loadRelationArray(param);
-        loadRelationRef(param);
-        log.warn(param.getProjectId() + "*******结束加载物理世界数据****");
-        return "ok";
+        try {
+            log.warn(param.getProjectId() + "*******开始加载物理世界数据****");
+            loadClassArray(param);
+            loadPintArray(param);
+            loadObjectArray(param);
+            loadRelationConfig(param);
+            loadRelationArray(param);
+            loadRelationRef(param);
+            log.warn(param.getProjectId() + "*******结束加载物理世界数据****");
+            return "ok";
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "*******加载物理世界数据异常", e);
+            throw e;
+        }
     }
 
     /**
