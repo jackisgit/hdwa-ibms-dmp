@@ -10,20 +10,19 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * @author abao
  * @since 2023/8/4
- * 标准类逻辑集合
+ * 查询条件集合类
  */
-public class Criteria {
+public class Condition {
 
+    public static class ConditionAnd extends ConditionBase {
+        public List<ConditionBase> criteriaList;
 
-    public static class CriteriaAnd extends CriteriaBase {
-        public List<CriteriaBase> criteriaList;
-
-        public CriteriaAnd() {
+        public ConditionAnd() {
             this.type = "and";
         }
 
         public boolean match(SceneDataObject item) {
-            for (CriteriaBase criteria : this.criteriaList) {
+            for (ConditionBase criteria : this.criteriaList) {
                 if (!criteria.match(item)) {
                     return false;
                 }
@@ -32,10 +31,10 @@ public class Criteria {
         }
     }
 
-    public static class CriteriaNot extends CriteriaBase {
-        public CriteriaBase criteria;
+    public static class ConditionNot extends ConditionBase {
+        public ConditionBase criteria;
 
-        public CriteriaNot() {
+        public ConditionNot() {
             this.type = "not";
         }
 
@@ -44,15 +43,15 @@ public class Criteria {
         }
     }
 
-    public static class CriteriaOr extends CriteriaBase {
-        public List<CriteriaBase> criteriaList;
+    public static class ConditionOr extends ConditionBase {
+        public List<ConditionBase> criteriaList;
 
-        public CriteriaOr() {
+        public ConditionOr() {
             this.type = "or";
         }
 
         public boolean match(SceneDataObject item) {
-            for (CriteriaBase criteria : this.criteriaList) {
+            for (ConditionBase criteria : this.criteriaList) {
                 if (criteria.match(item)) {
                     return true;
                 }
@@ -61,10 +60,10 @@ public class Criteria {
         }
     }
 
-    public static class CriteriaDefault extends CriteriaBase {
+    public static class ConditionDefault extends ConditionBase {
         public Map<String, List<MatchBase>> column2MatchList = new ConcurrentHashMap<>(16);
 
-        public CriteriaDefault() {
+        public ConditionDefault() {
             this.type = "default";
         }
 

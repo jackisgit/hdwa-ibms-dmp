@@ -4,8 +4,8 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
-import com.redxun.dmp.entity.criteria.Criteria;
-import com.redxun.dmp.entity.criteria.CriteriaBase;
+import com.redxun.dmp.entity.criteria.Condition;
+import com.redxun.dmp.entity.criteria.ConditionBase;
 import com.redxun.dmp.entity.criteria.Match;
 import com.redxun.dmp.entity.criteria.MatchBase;
 import com.redxun.dmp.entity.expression.AdvancedExpressionLexer;
@@ -111,8 +111,8 @@ public class QueryUtil {
                     walker.reset();
                     SceneDataPrimitive SceneValuePrimitive = new SceneDataPrimitive();
                     result = SceneValuePrimitive;
-                    CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
-                    Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
+                    ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
+                    Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                     for (String var : varDict.keySet()) {
                         Match.MatchE me = (Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
                         if (me.change()) {
@@ -164,8 +164,8 @@ public class QueryUtil {
                     lock.unlock();
                 }
             } else if (QueryType.equals("quote")) {
-                CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
-                Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
+                ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
+                Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                 MatchBase MatchBase = CriteriaDefault.column2MatchList.get("quote").get(0);
                 if (sv != null && sv.rel_property != null && sv.rel_property.propertyValueSchema.equals("JSONArray")) {
                     SceneDataSet resultTmp = new SceneDataSet(true);
@@ -341,7 +341,7 @@ public class QueryUtil {
                 QueryAssist QueryAssist2Criteria = new QueryAssist();
                 QueryAssist2Criteria.rowChangeNeed = QueryAssist_before.rowChangeNeed;
                 Map<String, Boolean> CriteriaColumns = new ConcurrentHashMap<String, Boolean>();
-                CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
+                ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
 
                 // 构造备选集合
                 QueryAssist QueryAssist2Target = new QueryAssist();
@@ -515,7 +515,7 @@ public class QueryUtil {
     public static Object select_node(RepositoryBase Repository, SceneDataValue sv, JSONObject sql_json, SceneDataSet targetSet) throws Exception {
         // 构造查询条件
         JSONObject CriteriaObject = (JSONObject) sql_json.get("Criteria");
-        CriteriaBase criteria = parseCriteria(Repository, sv, CriteriaObject, new QueryAssist(), new ConcurrentHashMap<String, Boolean>());
+        ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, new QueryAssist(), new ConcurrentHashMap<String, Boolean>());
 
         // 构造返回列
         List<String> ReturnColumns = null;
@@ -553,7 +553,7 @@ public class QueryUtil {
                 new QueryAssist());
     }
 
-    private static Object select_execute(SceneDataSet targetSet, CriteriaBase criteria, Object Aggregation, JSONArray GroupBy, JSONArray OrderBy,
+    private static Object select_execute(SceneDataSet targetSet, ConditionBase criteria, Object Aggregation, JSONArray GroupBy, JSONArray OrderBy,
                                          JSONObject Limit, List<String> ReturnColumns, String UniqueReturnColumn, QueryAssist QueryAssist) throws Exception {
         Object result;
         result = query_select(targetSet, criteria);
@@ -570,40 +570,40 @@ public class QueryUtil {
         return result;
     }
 
-    private static CriteriaBase parseCriteria(RepositoryBase Repository, SceneDataValue sv, JSONObject CriteriaObject, QueryAssist queryAssist,
-                                              Map<String, Boolean> CriteriaColumns) throws Exception {
-        CriteriaBase criteria;
+    private static ConditionBase parseCriteria(RepositoryBase Repository, SceneDataValue sv, JSONObject CriteriaObject, QueryAssist queryAssist,
+                                               Map<String, Boolean> CriteriaColumns) throws Exception {
+        ConditionBase criteria;
         Object LogicOperator = CriteriaObject.get("LogicOperator");
         if (LogicOperator != null) {
             String LogicOperatorString = (LogicOperator).toString();
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
-                List<CriteriaBase> criteriaList = new CopyOnWriteArrayList<CriteriaBase>();
+                List<ConditionBase> criteriaList = new CopyOnWriteArrayList<ConditionBase>();
                 for (Object o : Criterias) {
                     JSONObject CriteriaObjectInner = (JSONObject) o;
-                    CriteriaBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
+                    ConditionBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
                     criteriaList.add(criteriaInner);
                 }
                 if (LogicOperatorString.equals("and")) {
-                    Criteria.CriteriaAnd Criteria_and = new Criteria.CriteriaAnd();
+                    Condition.ConditionAnd Criteria_and = new Condition.ConditionAnd();
                     Criteria_and.criteriaList = criteriaList;
                     criteria = Criteria_and;
                 } else {
-                    Criteria.CriteriaOr Criteria_or = new Criteria.CriteriaOr();
+                    Condition.ConditionOr Criteria_or = new Condition.ConditionOr();
                     Criteria_or.criteriaList = criteriaList;
                     criteria = Criteria_or;
                 }
             } else if (LogicOperatorString.equals("not")) {
                 JSONObject CriteriaObjectInner = (JSONObject) CriteriaObject.get("Criteria");
-                CriteriaBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
-                Criteria.CriteriaNot Criteria_not = new Criteria.CriteriaNot();
+                ConditionBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
+                Condition.ConditionNot Criteria_not = new Condition.ConditionNot();
                 Criteria_not.criteria = criteriaInner;
                 criteria = Criteria_not;
             } else {
                 criteria = null;
             }
         } else {
-            Criteria.CriteriaDefault CriteriaDefault = new Criteria.CriteriaDefault();
+            Condition.ConditionDefault CriteriaDefault = new Condition.ConditionDefault();
             for (String itemKey : CriteriaObject.keySet()) {
                 CriteriaColumns.put(itemKey, true);
                 Object itemValue = CriteriaObject.get(itemKey);
@@ -826,7 +826,7 @@ public class QueryUtil {
                                 case "array_elemMatch_all": {
                                     boolean change = false;
                                     JSONObject itemValueInnerJSON = (JSONObject) itemValueInner;
-                                    CriteriaBase criteria_elemMatch = parseCriteria(Repository, sv, itemValueInnerJSON, new QueryAssist(),
+                                    ConditionBase criteria_elemMatch = parseCriteria(Repository, sv, itemValueInnerJSON, new QueryAssist(),
                                             new ConcurrentHashMap<String, Boolean>());
                                     if ("array_elemMatch_exist".equals(itemKeyInner)) {
                                         Match.MatchArrayElemMatchExist MatchInner = new Match.MatchArrayElemMatchExist(criteria_elemMatch, change);
@@ -1341,7 +1341,7 @@ public class QueryUtil {
     /**
      * @return SceneDataObject List<SceneDataValue> Object
      */
-    private static SceneDataSet query_select(SceneDataSet set, CriteriaBase criteria) {
+    private static SceneDataSet query_select(SceneDataSet set, ConditionBase criteria) {
         SceneDataSet result = new SceneDataSet(false);
         result.set = new CopyOnWriteArrayList<SceneDataObject>();
         for (int i = 0; i < set.set.size(); i++) {
@@ -1360,30 +1360,30 @@ public class QueryUtil {
         return result;
     }
 
-    private static boolean criteriaColumnChange(Map<String, Boolean> colChangeMap, CriteriaBase criteria) {
-        if (criteria instanceof Criteria.CriteriaAnd || criteria instanceof Criteria.CriteriaOr) {
-            List<CriteriaBase> criteriaList;
-            if (criteria instanceof Criteria.CriteriaAnd) {
-                Criteria.CriteriaAnd Criteria_and = (Criteria.CriteriaAnd) criteria;
+    private static boolean criteriaColumnChange(Map<String, Boolean> colChangeMap, ConditionBase criteria) {
+        if (criteria instanceof Condition.ConditionAnd || criteria instanceof Condition.ConditionOr) {
+            List<ConditionBase> criteriaList;
+            if (criteria instanceof Condition.ConditionAnd) {
+                Condition.ConditionAnd Criteria_and = (Condition.ConditionAnd) criteria;
                 criteriaList = Criteria_and.criteriaList;
             } else {
-                Criteria.CriteriaOr Criteria_or = (Criteria.CriteriaOr) criteria;
+                Condition.ConditionOr Criteria_or = (Condition.ConditionOr) criteria;
                 criteriaList = Criteria_or.criteriaList;
             }
-            for (CriteriaBase criteriaInner : criteriaList) {
+            for (ConditionBase criteriaInner : criteriaList) {
                 boolean tmp = criteriaColumnChange(colChangeMap, criteriaInner);
                 if (tmp) {
                     return true;
                 }
             }
             return false;
-        } else if (criteria instanceof Criteria.CriteriaNot) {
-            Criteria.CriteriaNot Criteria_not = (Criteria.CriteriaNot) criteria;
-            CriteriaBase criteriaInner = Criteria_not.criteria;
+        } else if (criteria instanceof Condition.ConditionNot) {
+            Condition.ConditionNot Criteria_not = (Condition.ConditionNot) criteria;
+            ConditionBase criteriaInner = Criteria_not.criteria;
             boolean tmp = criteriaColumnChange(colChangeMap, criteriaInner);
             return tmp;
-        } else if (criteria instanceof Criteria.CriteriaDefault) {
-            Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
+        } else if (criteria instanceof Condition.ConditionDefault) {
+            Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
                 if (colChangeMap.containsKey(col)) {
                     return true;
@@ -1394,30 +1394,30 @@ public class QueryUtil {
         return false;
     }
 
-    private static boolean criteriaValueChange(CriteriaBase criteria) {
-        if (criteria instanceof Criteria.CriteriaAnd || criteria instanceof Criteria.CriteriaOr) {
-            List<CriteriaBase> criteriaList;
-            if (criteria instanceof Criteria.CriteriaAnd) {
-                Criteria.CriteriaAnd Criteria_and = (Criteria.CriteriaAnd) criteria;
+    private static boolean criteriaValueChange(ConditionBase criteria) {
+        if (criteria instanceof Condition.ConditionAnd || criteria instanceof Condition.ConditionOr) {
+            List<ConditionBase> criteriaList;
+            if (criteria instanceof Condition.ConditionAnd) {
+                Condition.ConditionAnd Criteria_and = (Condition.ConditionAnd) criteria;
                 criteriaList = Criteria_and.criteriaList;
             } else {
-                Criteria.CriteriaOr Criteria_or = (Criteria.CriteriaOr) criteria;
+                Condition.ConditionOr Criteria_or = (Condition.ConditionOr) criteria;
                 criteriaList = Criteria_or.criteriaList;
             }
-            for (CriteriaBase criteriaInner : criteriaList) {
+            for (ConditionBase criteriaInner : criteriaList) {
                 boolean tmp = criteriaValueChange(criteriaInner);
                 if (tmp) {
                     return true;
                 }
             }
             return false;
-        } else if (criteria instanceof Criteria.CriteriaNot) {
-            Criteria.CriteriaNot Criteria_not = (Criteria.CriteriaNot) criteria;
-            CriteriaBase criteriaInner = Criteria_not.criteria;
+        } else if (criteria instanceof Condition.ConditionNot) {
+            Condition.ConditionNot Criteria_not = (Condition.ConditionNot) criteria;
+            ConditionBase criteriaInner = Criteria_not.criteria;
             boolean tmp = criteriaValueChange(criteriaInner);
             return tmp;
-        } else if (criteria instanceof Criteria.CriteriaDefault) {
-            Criteria.CriteriaDefault CriteriaDefault = (Criteria.CriteriaDefault) criteria;
+        } else if (criteria instanceof Condition.ConditionDefault) {
+            Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
                 List<MatchBase> matchList = CriteriaDefault.column2MatchList.get(col);
                 for (MatchBase matchBase : matchList) {
