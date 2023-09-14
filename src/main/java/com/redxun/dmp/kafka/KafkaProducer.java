@@ -40,24 +40,4 @@ public class KafkaProducer {
         };
         listenableFuture.addCallback(successCallback, failureCallback);
     }
-
-    /**
-     * 发送kafka消息，带key
-     *
-     * @param message
-     * @param <K>
-     * @param <T>
-     */
-    public <K, T> void sendMessageAndKey(T message, String key) {
-        String topic = ((MessageDto) message).getTopic();
-        ListenableFuture<SendResult<K, T>> listenableFuture = kafkaTemplate.send(topic, key, message);
-        //成功回调
-        SuccessCallback<SendResult<K, T>> successCallback = result -> log.warn("发送成功,topic:{},key:{},message:{}", topic, key, message);
-        //失败回调
-        FailureCallback failureCallback = e -> {
-            log.error("发送失败,topic:{},key{},message:{}", topic, key, message);
-            throw new RuntimeException(e);
-        };
-        listenableFuture.addCallback(successCallback, failureCallback);
-    }
 }

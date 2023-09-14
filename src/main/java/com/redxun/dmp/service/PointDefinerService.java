@@ -6,7 +6,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
-import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.param.PointDefinerParam;
 import com.redxun.dmp.feign.DonstructionClient;
@@ -51,9 +50,6 @@ public class PointDefinerService {
             long startTime = System.currentTimeMillis();
             log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
             //先读取类型定义数据
-            if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
-                classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
-            }
             JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
             //存放点位集合，key为class类型---value为该类型可用的point点位数组
             Map<String, JSONArray> classToPointMap = new HashMap<>(16);
@@ -72,6 +68,8 @@ public class PointDefinerService {
                     if (pointArray.size() > 0) {
                         classToPointMap.put(code, pointArray);
                     }
+                } else {
+                    throw new RuntimeException("查询构建平台数据异常");
                 }
             }
             //加入缺少的大类型定义
