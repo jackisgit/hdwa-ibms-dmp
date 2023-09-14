@@ -70,10 +70,10 @@ public class Match {
 
     public static class MatchArrayElemMatchAll extends MatchBase {
         public boolean pass;
-        public CriteriaBase value;
+        public ConditionBase value;
         private boolean change = false;
 
-        public MatchArrayElemMatchAll(CriteriaBase value, boolean change) {
+        public MatchArrayElemMatchAll(ConditionBase value, boolean change) {
             this.value = value;
             this.change = change;
         }
@@ -110,10 +110,10 @@ public class Match {
 
     public static class MatchArrayElemMatchExist extends MatchBase {
         public boolean pass;
-        public CriteriaBase value;
+        public ConditionBase value;
         private boolean change = false;
 
-        public MatchArrayElemMatchExist(CriteriaBase value, boolean change) {
+        public MatchArrayElemMatchExist(ConditionBase value, boolean change) {
             this.value = value;
             this.change = change;
         }
