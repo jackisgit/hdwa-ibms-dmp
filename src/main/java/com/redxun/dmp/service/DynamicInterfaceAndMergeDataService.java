@@ -43,15 +43,20 @@ public class DynamicInterfaceAndMergeDataService {
      * 加载动态接口融合数据
      */
     public Object loadInterfaceAndMergeData(InterfaceParam param) {
-        //加载配置数据
-        JSONObject jsonObject = loadConfig(param);
-        //加载接口数据
-        analysisConfig(param.getRepository(), jsonObject);
-        //融合接口和数据
-        analysisData(param.getRepository());
-        //保存到数据容器
-        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
-        return "ok";
+        try {
+            //加载配置数据
+            JSONObject jsonObject = loadConfig(param);
+            //加载接口数据
+            analysisConfig(param.getRepository(), jsonObject);
+            //融合接口和数据
+            analysisData(param.getRepository());
+            //保存到数据容器
+            PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
+            return "ok";
+        } catch (Exception e) {
+            log.error("***加载动态接口融合数据异常", e);
+            throw e;
+        }
     }
 
 

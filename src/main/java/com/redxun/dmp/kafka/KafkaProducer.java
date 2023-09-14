@@ -1,6 +1,5 @@
 package com.redxun.dmp.kafka;
 
-import com.alibaba.nacos.api.config.annotation.NacosValue;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -18,25 +17,45 @@ import org.springframework.util.concurrent.SuccessCallback;
 @Component
 public class KafkaProducer {
 
-    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
-    private String topic;
-
     @Autowired
     private KafkaTemplate kafkaTemplate;
 
 
+    /**
+     * 发送kafka消息
+     *
+     * @param message
+     * @param <K>
+     * @param <T>
+     */
     public <K, T> void sendMessage(T message) {
-        // TODO: 2023/8/8 测试先从请求中去topic 
         String topic = ((MessageDto) message).getTopic();
-        log.info("send kafka message,topic:{},message:{}", topic, message);
         ListenableFuture<SendResult<K, T>> listenableFuture = kafkaTemplate.send(topic, message);
-
         //成功回调
-        SuccessCallback<SendResult<K, T>> successCallback = result -> log.info("发送成功,topic:{},message:{}", topic, message);
-
+        SuccessCallback<SendResult<K, T>> successCallback = result -> log.warn("发送成功,topic:{},message:{}", topic, message);
         //失败回调
         FailureCallback failureCallback = e -> {
             log.error("发送失败,topic:{},message:{}", topic, message);
+            throw new RuntimeException(e);
+        };
+        listenableFuture.addCallback(successCallback, failureCallback);
+    }
+
+    /**
+     * 发送kafka消息，带key
+     *
+     * @param message
+     * @param <K>
+     * @param <T>
+     */
+    public <K, T> void sendMessageAndKey(T message, String key) {
+        String topic = ((MessageDto) message).getTopic();
+        ListenableFuture<SendResult<K, T>> listenableFuture = kafkaTemplate.send(topic, key, message);
+        //成功回调
+        SuccessCallback<SendResult<K, T>> successCallback = result -> log.warn("发送成功,topic:{},key:{},message:{}", topic, key, message);
+        //失败回调
+        FailureCallback failureCallback = e -> {
+            log.error("发送失败,topic:{},key{},message:{}", topic, key, message);
             throw new RuntimeException(e);
         };
         listenableFuture.addCallback(successCallback, failureCallback);

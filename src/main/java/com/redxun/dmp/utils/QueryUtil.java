@@ -284,8 +284,8 @@ public class QueryUtil {
                     if (GroupBy != null) {
                         QueryAssist_3.rowChangeNeed = QueryAssist_before.rowChangeNeed;
                         if (QueryAssist_3.rowChangeNeed) {
-                            for (int i = 0; i < GroupBy.size(); i++) {
-                                String Column = (String) GroupBy.get(i);
+                            for (Object o : GroupBy) {
+                                String Column = (String) o;
                                 QueryAssist_3.colChangeNeed.put(Column, true);
                             }
 
@@ -383,8 +383,8 @@ public class QueryUtil {
                     if (GroupBy != null) {
                         if (QueryAssist_3.rowChangeNeed) {
                             QueryAssist_3.rowFactor.merge(QueryAssist_after.rowFactor);
-                            for (int i = 0; i < GroupBy.size(); i++) {
-                                String Column = (String) GroupBy.get(i);
+                            for (Object o : GroupBy) {
+                                String Column = (String) o;
                                 if (QueryAssist_after.colFactorMap.containsKey(Column)) {
                                     InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
                                     QueryAssist_3.rowFactor.merge(InfluenceFactor);
@@ -479,7 +479,7 @@ public class QueryUtil {
                                 }
                             }
                         }
-                    } else if (UniqueReturnColumn != null) {
+                    } else {
                         if (QueryAssist_1.rowChangeNeed) {
                             QueryAssist_1.rowFactor.merge(QueryAssist_after.rowFactor);
                             {
@@ -502,55 +502,10 @@ public class QueryUtil {
             }
             return result;
         } else if (sql_json.get("SetOperator") != null) {
-            Object result = parseSet(Repository, sv, sql_json, queryAssist, false);
-            return result;
+            return parseSet(Repository, sv, sql_json, queryAssist, false);
         } else {
             return null;
         }
-    }
-
-    /**
-     * @return SceneDataObject List<SceneDataValue> Object
-     */
-    public static Object select_node(RepositoryBase Repository, SceneDataValue sv, JSONObject sql_json, SceneDataSet targetSet) throws Exception {
-        // 构造查询条件
-        JSONObject CriteriaObject = (JSONObject) sql_json.get("Criteria");
-        ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, new QueryAssist(), new ConcurrentHashMap<String, Boolean>());
-
-        // 构造返回列
-        List<String> ReturnColumns = null;
-        if (sql_json.get("ReturnColumns") != null) {
-            SceneDataSet ReturnColumns_ori = parseSet(Repository, sv, sql_json.get("ReturnColumns"), new QueryAssist(), true);
-            ReturnColumns = new CopyOnWriteArrayList<String>();
-            for (SceneDataValue sdv : ReturnColumns_ori.singleValueSet) {
-                ReturnColumns.add((String) sdv.value_prim.value);
-            }
-        }
-        String UniqueReturnColumn = null;
-        if (sql_json.get("UniqueReturnColumn") != null) {
-            UniqueReturnColumn = (sql_json.get("UniqueReturnColumn")).toString();
-        }
-
-        // 处理聚合函数和GroupBy
-        Object Aggregation = null;
-        if (sql_json.get("Aggregation") != null) {
-            Aggregation = sql_json.get("Aggregation");
-        }
-        JSONArray GroupBy = null;
-        if (sql_json.get("GroupBy") != null) {
-            GroupBy = (JSONArray) sql_json.get("GroupBy");
-        }
-        JSONArray OrderBy = null;
-        if (sql_json.get("OrderBy") != null) {
-            OrderBy = (JSONArray) sql_json.get("OrderBy");
-        }
-        JSONObject Limit = null;
-        if (sql_json.get("Limit") != null) {
-            Limit = (JSONObject) sql_json.get("Limit");
-        }
-
-        return select_execute(targetSet, criteria, Aggregation, GroupBy, OrderBy, Limit, ReturnColumns, UniqueReturnColumn,
-                new QueryAssist());
     }
 
     private static Object select_execute(SceneDataSet targetSet, ConditionBase criteria, Object Aggregation, JSONArray GroupBy, JSONArray OrderBy,
@@ -1734,8 +1689,8 @@ public class QueryUtil {
             if (set.getRowChange()) {
                 resultArray.setRowChange(true);
             } else {
-                for (int i = 0; i < OrderBy.size(); i++) {
-                    JSONObject item = (JSONObject) OrderBy.get(i);
+                for (Object o : OrderBy) {
+                    JSONObject item = (JSONObject) o;
                     String Column = (String) item.get("Column");
                     if (set.hasColChange(Column)) {
                         resultArray.setRowChange(true);
@@ -1791,17 +1746,6 @@ public class QueryUtil {
             for (SceneDataObject setValue : resultArray.set) {
                 SceneDataObject resultItem = new SceneDataObject(null, null, null, null, null, null, setValue);
                 resultItem.fatherReturnColumnMap = ReturnColumnMap;
-                // for (Object jtoken : ReturnColumns) {
-                // String column = (jtoken).toString();
-                // // resultItem.put(column, setValue.get(column));
-                // if (setValue.containsKey(column)) {
-                // resultItem.put(column, setValue.get(column));
-                // } else {
-                // SceneDataValue sdvInner = new SceneDataValue(null, null, null, null);
-                // sdvInner.value_prim = new SceneDataPrimitive();
-                // resultItem.put(column, sdvInner);
-                // }
-                // }
                 resultArray_new.add(resultItem);
             }
             resultArray.set = resultArray_new;

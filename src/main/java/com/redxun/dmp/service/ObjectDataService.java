@@ -138,8 +138,8 @@ public class ObjectDataService {
             return classToObjectMap;
         } catch (Exception e) {
             log.error(param.getProjectId() + "查询对象数据异常", e);
+            throw e;
         }
-        return null;
     }
 
 

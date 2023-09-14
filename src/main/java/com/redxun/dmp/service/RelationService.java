@@ -89,8 +89,8 @@ public class RelationService {
             return relCodeToRelDataMap;
         } catch (Exception e) {
             log.error(param.getProjectId() + "查询关系数据异常", e);
+            throw e;
         }
-        return null;
     }
 
     /**
