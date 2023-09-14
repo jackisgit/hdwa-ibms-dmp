@@ -208,7 +208,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCCC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CHUCC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -260,7 +260,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCCC",
+														"static_value": "CHUCC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -310,7 +310,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCSC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CHUSC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -366,7 +366,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCSC",
+														"static_value": "CHUSC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -416,7 +416,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCOT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CTW\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -472,7 +472,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCOT",
+														"static_value": "CTW",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -522,7 +522,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCCP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CHWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -578,7 +578,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCCP",
+														"static_value": "CHWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -628,7 +628,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCOP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -684,7 +684,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCOP",
+														"static_value": "CWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -734,7 +734,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCFP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CFWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -790,7 +790,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCFP",
+														"static_value": "CFWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -840,7 +840,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCDB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLFSQ\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -896,7 +896,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCDB",
+														"static_value": "GLFSQ",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -946,7 +946,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCCL\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLJSQ\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1002,7 +1002,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCCL",
+														"static_value": "GLJSQ",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -1158,7 +1158,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCWT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SWT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1214,7 +1214,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCWT",
+														"static_value": "SWT",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -1264,7 +1264,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCHE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"FCHE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1320,7 +1320,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCHE",
+														"static_value": "FCHE",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -1370,7 +1370,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCST\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CSP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1426,7 +1426,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCST",
+														"static_value": "CSP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -1476,7 +1476,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCCCF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"EPT\",\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"EPT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"EPT\",\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1532,7 +1532,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCCCF",
+														"static_value": "EPT",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -1794,7 +1794,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWHPSPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gonglengxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -1850,7 +1850,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEPS",
+														"static_value": "DWHPSPS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2111,7 +2111,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"OTAEOV\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
+														"query_sql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLJPSTDFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2166,7 +2166,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "OTAEOV",
+														"static_value": "GLJPSTDFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2216,7 +2216,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"OTAEAV\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
+														"query_sql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLJPSTJFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2271,7 +2271,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "OTAEAV",
+														"static_value": "GLJPSTJFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2321,7 +2321,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechInArch\",\r\n          \"relCode\": \"Eq2Sp\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhilengjifang'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechInArch\",\r\n          \"relCode\": \"Eq2Sp\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhilengjifang'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2376,7 +2376,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2518,7 +2518,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHGB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GSB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2570,7 +2570,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHGB",
+														"static_value": "GSB",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2620,7 +2620,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHHP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"HWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2672,7 +2672,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHHP",
+														"static_value": "HWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2722,7 +2722,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHFP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CFWPWD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2774,7 +2774,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHFP",
+														"static_value": "CFWPWD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -2926,7 +2926,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHHE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"FCHEWD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -2978,7 +2978,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHHE",
+														"static_value": "FCHEWD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3448,7 +3448,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACATAH\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"AHU\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"AHU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"AHU\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3489,7 +3489,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACATAH",
+														"static_value": "AHU",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3539,7 +3539,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACATAH\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"LFAHU\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"LFAHU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"LFAHU\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3580,7 +3580,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACATAH",
+														"static_value": "LFAHU",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3630,7 +3630,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACATFU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"FAU\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"FAU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"FAU\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3672,7 +3672,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACATFU",
+														"static_value": "FAU",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3722,7 +3722,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACATFU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"HRFAU\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"HRFAU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"HRFAU\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3764,7 +3764,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACATFU",
+														"static_value": "HRFAU",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3814,7 +3814,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACATFC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"FCU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3855,7 +3855,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACATFC",
+														"static_value": "FCU",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3905,7 +3905,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACVTSF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"SAF\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SAF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"wdCode\": null\r\n          },\r\n          {\r\n            \"wdCode\": \"SAF\"\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -3946,7 +3946,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACVTSF",
+														"static_value": "SAF",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -3996,7 +3996,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACVTSF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"EAF\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"EAF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"EAF\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4037,7 +4037,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACVTSF",
+														"static_value": "EAF",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4087,7 +4087,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACVTSF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"DEAF\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DEAF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"DEAF\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4128,7 +4128,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACVTSF",
+														"static_value": "DEAF",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4178,7 +4178,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACVTAC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"EWAC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4219,7 +4219,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "ACVTAC",
+														"static_value": "EWAC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4466,7 +4466,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTAEOV\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"ValveRelationship\",\r\n          \"relCode\": \"Vv2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLJPSTDFM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"ValveRelationship\",\r\n          \"relCode\": \"Vv2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4507,7 +4507,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "OTAEOV",
+														"static_value": "GLJPSTDFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4557,7 +4557,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTAEAV\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"ValveRelationship\",\r\n          \"relCode\": \"Vv2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLJPSTJFM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"ValveRelationship\",\r\n          \"relCode\": \"Vv2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4598,7 +4598,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "OTAEAV",
+														"static_value": "GLJPSTJFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4648,7 +4648,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SETDLS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLZMPDX\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4689,7 +4689,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "SETDLS",
+														"static_value": "GLZMPDX",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4739,7 +4739,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WEBACU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLDDCKZX\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"SetOperator\": \"add\",\r\n                \"SetArray\": [\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=zuhekongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=diaozhuangkongtiao'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=xinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=rehuishouxinfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=fengjipanguan'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=songfengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=paifengji'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=qiongdingpaifeng'清单\"\r\n                  },\r\n                  {\r\n                    \"Source\": \"ref\",\r\n                    \"ref\": \"基础'产品模块'id=ktmd'管理对象'id=refengmu'清单\"\r\n                  }\r\n                ]\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4780,7 +4780,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "WEBACU",
+														"static_value": "GLDDCKZX",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -4830,7 +4830,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -4871,7 +4871,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -5340,7 +5340,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -5381,7 +5381,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -5630,7 +5630,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSERH\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"RHS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -5672,7 +5672,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSERH",
+														"static_value": "RHS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -5722,7 +5722,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWHPSPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -5764,7 +5764,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEPS",
+														"static_value": "DWHPSPS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -5906,7 +5906,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEIL\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"LXS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -5948,7 +5948,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEIL",
+														"static_value": "LXS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -6179,7 +6179,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WSDWPP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -6221,7 +6221,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WSDWPP",
+														"static_value": "DWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -6271,7 +6271,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WSDWWT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -6313,7 +6313,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WSDWWT",
+														"static_value": "DWT",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -6363,7 +6363,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWHPSPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -6405,7 +6405,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEPS",
+														"static_value": "DWHPSPS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -6821,7 +6821,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhongshuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWHPSPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhongshuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -6863,7 +6863,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEPS",
+														"static_value": "DWHPSPS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -7004,7 +7004,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTAEOV\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLJPSTDFM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=jishuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -7045,7 +7045,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "OTAEOV",
+														"static_value": "GLJPSTDFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -7286,7 +7286,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WSSTCP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SWS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -7327,7 +7327,7 @@
 													},
 													{
 														"PropertyName": "字典编码",
-														"static_value": "WSSTCP",
+														"static_value": "SWS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -7377,7 +7377,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WSSTOS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SWGYC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -7419,7 +7419,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WSSTOS",
+														"static_value": "SWGYC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -7469,7 +7469,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WSSTSP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -7511,7 +7511,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WSSTSP",
+														"static_value": "SWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -7603,7 +7603,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WSSTSP",
+														"static_value": "SWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -8488,7 +8488,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OTSEPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=xiaofangshuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DWHPSPS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=xiaofangshuixitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -8530,7 +8530,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "OTSEPS",
+														"static_value": "DWHPSPS",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -8862,7 +8862,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SETDTF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"TFM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -8904,7 +8904,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SETDTF",
+														"static_value": "TFM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -8954,7 +8954,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SETDHS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gaoyapeidianxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"HVSC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gaoyapeidianxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -8996,7 +8996,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SETDHS",
+														"static_value": "HVSC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -9056,7 +9056,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SETDDS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"DCP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -9098,7 +9098,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SETDDS",
+														"static_value": "DCP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -9886,7 +9886,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"SETDLS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechPower\",\r\n          \"relCode\": \"EqNormal\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=kongzhimokuai'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"GLZMPDX\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechPower\",\r\n          \"relCode\": \"EqNormal\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=kongzhimokuai'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -9928,7 +9928,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SETDLS",
+														"static_value": "GLZMPDX",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -10376,7 +10376,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"SETDLS\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechPower\",\r\n          \"relCode\": \"EqNormal\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=kongzhimokuai'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"GLZMPDX\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechPower\",\r\n          \"relCode\": \"EqNormal\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=kongzhimokuai'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -10418,7 +10418,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SETDLS",
+														"static_value": "GLZMPDX",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -10879,7 +10879,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SEELEL\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"LIFT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -10921,7 +10921,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SEELEL",
+														"static_value": "LIFT",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -10971,7 +10971,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SEELES\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ESCLT\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -11013,7 +11013,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SEELES",
+														"static_value": "ESCLT",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -11255,7 +11255,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPIAMA\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"MAB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -11297,7 +11297,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPIAMA",
+														"static_value": "MAB",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -11347,7 +11347,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPIASE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"GBD\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GBD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"GBD\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -11389,7 +11389,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPIASE",
+														"static_value": "GBD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -11439,7 +11439,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPIASE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"IAD\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"IAD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"wdCode\": \"IAD\",\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -11481,7 +11481,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPIASE",
+														"static_value": "IAD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -11815,7 +11815,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSFE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ENDEC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -11857,7 +11857,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSFE",
+														"static_value": "ENDEC",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -11999,7 +11999,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSSD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"VSD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -12041,7 +12041,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSSD",
+														"static_value": "VSD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -12091,7 +12091,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"1\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"1\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -12133,7 +12133,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -12183,7 +12183,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"2\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"2\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -12225,7 +12225,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -12275,7 +12275,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPVSCM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"3\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"OCAM\"\r\n  },\r\n  \"Criteria\": {\r\n    \"LogicOperator\": \"and\",\r\n    \"Criterias\": [\r\n      {\r\n        \"LogicOperator\": \"or\",\r\n        \"Criterias\": [\r\n          {\r\n            \"isPassengerFlowFunc\": null\r\n          },\r\n          {\r\n            \"isPassengerFlowFunc\": 0\r\n          }\r\n        ]\r\n      },\r\n      {\r\n        \"cameraType\": \"3\",\r\n        \"valid\": 1,\r\n        \"grouping\": {\r\n          \"ne\": 2\r\n        }\r\n      }\r\n    ]\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -12317,7 +12317,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -12651,7 +12651,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\n  \"QueryType\": \"select\",\n  \"Target\": {\n    \"Source\": \"rwd\",\n    \"rwd\": \"object\",\n    \"objType\": \"equipment\",\n    \"classCode\": \"SPVSCM\"\n  },\n  \"Criteria\": {\n    \"isPassengerFlowFunc\": 1,\n    \"valid\": 1,\n    \"grouping\": {\n      \"ne\": 2\n    }\n  }\n}",
+														"query_sql": "{\n  \"QueryType\": \"select\",\n  \"Target\": {\n    \"Source\": \"rwd\",\n    \"rwd\": \"object\",\n    \"objType\": \"equipment\",\n    \"classCode\": \"OCAM\"\n  },\n  \"Criteria\": {\n    \"isPassengerFlowFunc\": 1,\n    \"valid\": 1,\n    \"grouping\": {\n      \"ne\": 2\n    }\n  }\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -12693,7 +12693,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPVSCM",
+														"static_value": "OCAM",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -13119,7 +13119,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WEGMPD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"PKD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -13161,7 +13161,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WEGMPD",
+														"static_value": "PKD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -13495,7 +13495,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SPEGCR\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=menjinxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLMJDKQ\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=menjinxitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -13537,7 +13537,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "SPEGCR",
+														"static_value": "GLMJDKQ",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -13953,7 +13953,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"WEBACU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GLDDCKZX\"\r\n  },\r\n  \"Criteria\": {\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -13995,7 +13995,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "WEBACU",
+														"static_value": "GLDDCKZX",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -16973,7 +16973,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHGB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"GSB\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17025,7 +17025,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHGB",
+														"static_value": "GSB",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -17075,7 +17075,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHHP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"HWP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17127,7 +17127,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHHP",
+														"static_value": "HWP",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -17177,7 +17177,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHFP\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"CFWPWD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17229,7 +17229,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHFP",
+														"static_value": "CFWPWD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -17381,7 +17381,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHHE\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"FCHEWD\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17433,7 +17433,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHHE",
+														"static_value": "FCHEWD",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -17792,7 +17792,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHOV\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"RYTDF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17844,7 +17844,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHOV",
+														"static_value": "RYTDF",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -17894,7 +17894,7 @@
 													{
 														"PropertyName": "清单",
 														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"ACCHAV\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"RYTJF\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"UniqueReturnColumn\": \"objTo\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechSubset\",\r\n          \"relCode\": \"Sy2Eq\"\r\n        },\r\n        \"Criteria\": {\r\n          \"objFrom\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=gongrexitong'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
 														"offset_level": "0",
 														"query_attached": [
 															{
@@ -17946,7 +17946,7 @@
 													{
 														"filter_rule": "",
 														"PropertyName": "字典编码",
-														"static_value": "ACCHAV",
+														"static_value": "RYTJF",
 														"allow_pass": "1",
 														"query_sql": "",
 														"offset_level": "0",
@@ -18900,470 +18900,6 @@
 						"PropertyValueSchema": "JSONArray",
 						"PropertyVisible": false,
 						"PropertyValueType": "static"
-					},
-					{
-						"PropertyName": "info_replace",
-						"custom_object": {
-							"PropertyList": [
-								{
-									"PropertyName": "building",
-									"allow_pass": "1",
-									"offset_level": "0",
-									"query_attached": [
-									],
-									"read_level": "1",
-									"static_array": [
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localId",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localName",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										}
-									],
-									"PropertyValueSchema": "JSONArray",
-									"PropertyVisible": false,
-									"PropertyValueType": "static"
-								},
-								{
-									"PropertyName": "floor",
-									"allow_pass": "1",
-									"offset_level": "0",
-									"query_attached": [
-									],
-									"read_level": "1",
-									"static_array": [
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localId",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localName",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										}
-									],
-									"PropertyValueSchema": "JSONArray",
-									"PropertyVisible": false,
-									"PropertyValueType": "static"
-								},
-								{
-									"PropertyName": "system",
-									"allow_pass": "1",
-									"offset_level": "0",
-									"read_level": "1",
-									"static_array": [
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localId",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "localName",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										}
-									],
-									"PropertyValueSchema": "JSONArray",
-									"PropertyVisible": false,
-									"PropertyValueType": "static"
-								},
-								{
-									"PropertyName": "space",
-									"allow_pass": "1",
-									"offset_level": "0",
-									"query_attached": [
-									],
-									"read_level": "1",
-									"static_array": [
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "wD_huiyunbendibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "wD_huiyunbendimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "name",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										}
-									],
-									"PropertyValueSchema": "JSONArray",
-									"PropertyVisible": false,
-									"PropertyValueType": "static"
-								},
-								{
-									"PropertyName": "equipment",
-									"allow_pass": "1",
-									"offset_level": "0",
-									"query_attached": [
-									],
-									"read_level": "1",
-									"static_array": [
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "wD_huiyunbendibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshibianma",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "wD_huiyunbendimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										},
-										{
-											"PropertyList": [
-												{
-													"PropertyName": "from",
-													"static_value": "ibmsxianshimingcheng",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												},
-												{
-													"PropertyName": "to",
-													"static_value": "name",
-													"allow_pass": "1",
-													"offset_level": "0",
-													"query_attached": [
-													],
-													"read_level": "1",
-													"static_array": [
-													],
-													"PropertyValueSchema": "string",
-													"PropertyVisible": false,
-													"PropertyValueType": "static"
-												}
-											]
-										}
-									],
-									"PropertyValueSchema": "JSONArray",
-									"PropertyVisible": false,
-									"PropertyValueType": "static"
-								}
-							]
-						},
-						"allow_pass": "1",
-						"offset_level": "0",
-						"query_attached": [
-						],
-						"read_level": "1",
-						"static_array": [
-						],
-						"PropertyValueSchema": "JSONObject",
-						"PropertyVisible": false,
-						"PropertyValueType": "custom"
 					}
 				]
 			},
