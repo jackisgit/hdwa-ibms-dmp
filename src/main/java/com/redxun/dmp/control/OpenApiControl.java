@@ -3,6 +3,8 @@ package com.redxun.dmp.control;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.*;
+import com.redxun.dmp.kafka.KafkaProducer;
+import com.redxun.dmp.kafka.MessageDto;
 import com.redxun.dmp.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,6 +35,9 @@ public class OpenApiControl {
 
     @Autowired
     private RelationService relationService;
+
+    @Autowired
+    private KafkaProducer kafkaProducer;
 
 
     /**
@@ -92,6 +97,19 @@ public class OpenApiControl {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put(BaseDecConstant.DATA, pathApiService.post(param));
         return jsonObject;
+    }
+
+
+    /**
+     * 模拟实施端发送消息
+     *
+     * @param msg
+     * @return
+     */
+    @PostMapping("/send")
+    public Object sendMsg(@RequestBody MessageDto msg) {
+        kafkaProducer.sendMessage(msg);
+        return "ok";
     }
 
 
