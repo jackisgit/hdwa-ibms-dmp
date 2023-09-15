@@ -13,6 +13,7 @@ import com.redxun.dmp.utils.QueryAssist;
 import com.redxun.dmp.utils.QueryUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -100,7 +101,7 @@ public class PathApiService {
             }
             return content;
         } catch (Exception e) {
-            log.error("sql查询出现异常", e);
+            log.error("sql查询出现异常:{}", ExceptionUtils.getStackTrace(e));
         }
         return null;
     }
