@@ -439,6 +439,11 @@ public class BaseDecConstant {
      */
     public static final String CLASS = "class";
 
+    /**
+     * dmp_lock String
+     */
+    public static final String DMP_LOCK = "dmp_lock";
+
 
     /**
      * object String

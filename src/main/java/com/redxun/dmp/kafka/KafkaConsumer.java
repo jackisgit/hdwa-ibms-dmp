@@ -3,6 +3,7 @@ package com.redxun.dmp.kafka;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.redxun.core.util.redis.RedisLock;
+import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
 import lombok.extern.slf4j.Slf4j;
@@ -10,14 +11,8 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.task.TaskExecutor;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.integration.redis.util.RedisLockRegistry;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Repository;
-
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.Lock;
 
 /**
  * @author cgd
@@ -81,11 +76,9 @@ public class KafkaConsumer {
             boolean flag = fuseDataAndInterfaceService.fuseDataAndApi(new InterfaceParam(msg.getGroupCode(), msg.getProjectId()));
             if (flag) {
                 //使用分布式锁实现只有一个节点给边端发消息
-                String key = "WD_" + msg.getProjectId() + "_dmp_lock";
-                boolean rtn = false;
+                String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
                 try {
-                    rtn = RedisLock.lock(key);
-                    if (rtn) {
+                    if (RedisLock.lock(key)) {
                         log.warn(msg.getProjectId() + "=======通知业务接口服务拉取数据");
                         MessageDto messageDto = new MessageDto();
                         messageDto.setTopic(dmpToSdkTopic);
@@ -96,10 +89,6 @@ public class KafkaConsumer {
                     }
                 } catch (Exception e) {
                     log.error("****通知业务接口服务拉取数据失败");
-                } finally {
-                    if (rtn) {
-                        // lock.unlock();
-                    }
                 }
             }
         };
