@@ -11,6 +11,7 @@ import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryJSONConvert;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -242,9 +243,9 @@ public class ObjectDataService {
             QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
-            log.error("查询对象数据出现异常", e);
-            throw new RuntimeException(e);
+            log.error("查询对象数据出现异常:{}", ExceptionUtils.getStackTrace(e));
         }
+        return null;
     }
 
     /**
@@ -274,8 +275,8 @@ public class ObjectDataService {
             }
             return map;
         } catch (Exception e) {
-            log.error("查询对象数据出现异常", e);
-            throw new RuntimeException(e);
+            log.error("listObjectDataFeign查询对象数据出现参数:{},异常:{},", JSON.toJSONString(param), ExceptionUtils.getStackTrace(e));
         }
+        return null;
     }
 }
