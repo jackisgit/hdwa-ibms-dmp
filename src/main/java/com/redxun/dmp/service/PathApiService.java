@@ -58,7 +58,7 @@ public class PathApiService {
      * @param queryJson
      * @return
      */
-    public Map<String, Object> queryRwd(JSONObject queryJson) {
+    public Map<String, Object> queryRwd(JSONObject queryJson) throws Exception {
         Object queryResult = query(queryJson);
         Map<String, Object> result = new HashMap<>(16);
         //只查询数量
@@ -79,7 +79,7 @@ public class PathApiService {
      * @param sqlJson
      * @return
      */
-    private Object query(JSONObject sqlJson) {
+    private Object query(JSONObject sqlJson) throws Exception {
         try {
             Object content;
             String projectId = (String) sqlJson.get(BaseDecConstant.PROJECT_ID);
@@ -100,9 +100,9 @@ public class PathApiService {
             }
             return content;
         } catch (Exception e) {
-            log.error("sql查询出现异常", e);
+            log.error("sql查询出现异常sqlJson：" + sqlJson.toString());
+            throw e;
         }
-        return null;
     }
 
 }
