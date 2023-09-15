@@ -3,7 +3,6 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.api.feign.SpaceClient;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
@@ -41,9 +40,6 @@ public class ObjectDataService {
 
     @Autowired
     private DonstructionClient donstructionClient;
-
-    @Autowired
-    private SpaceClient spaceClient;
 
     /**
      * 加载对象数据
