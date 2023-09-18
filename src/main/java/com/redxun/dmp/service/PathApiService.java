@@ -84,6 +84,9 @@ public class PathApiService {
             Object content;
             String projectId = (String) sqlJson.get(BaseDecConstant.PROJECT_ID);
             RepositoryImpl repository = PathDataContainer.projectMap.get(projectId);
+            if (repository == null) {
+                return new JSONArray();
+            }
             Integer level = (Integer) sqlJson.get(BaseDecConstant.READ_LEVEL);
             level = level == null ? 4 : level;
             Object queryResult = QueryUtil.query(repository, null, sqlJson, new QueryAssist());
