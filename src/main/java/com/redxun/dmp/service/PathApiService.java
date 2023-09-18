@@ -13,7 +13,6 @@ import com.redxun.dmp.utils.QueryAssist;
 import com.redxun.dmp.utils.QueryUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -85,6 +84,9 @@ public class PathApiService {
             Object content;
             String projectId = (String) sqlJson.get(BaseDecConstant.PROJECT_ID);
             RepositoryImpl repository = PathDataContainer.projectMap.get(projectId);
+            if (repository == null) {
+                return new JSONArray();
+            }
             Integer level = (Integer) sqlJson.get(BaseDecConstant.READ_LEVEL);
             level = level == null ? 4 : level;
             Object queryResult = QueryUtil.query(repository, null, sqlJson, new QueryAssist());
