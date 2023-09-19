@@ -130,5 +130,18 @@ public class FeignTestControl {
         return dmpFeignClient.listRelationDataFeign(dmpInParam);
     }
 
+    /**
+     * 消息通知 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/sendSdkPullDataMgsFeign")
+    public Object sendSdkPullDataMgsFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.sendSdkPullDataMgsFeign(dmpInParam);
+    }
+
 
 }
