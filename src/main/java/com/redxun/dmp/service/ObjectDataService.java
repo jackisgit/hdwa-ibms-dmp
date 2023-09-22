@@ -249,7 +249,7 @@ public class ObjectDataService {
     }
 
     /**
-     * 查询对象数据 Feign，去掉不需要的属性
+     * 查询对象数据 Feign
      *
      * @param param
      * @return
@@ -259,21 +259,7 @@ public class ObjectDataService {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
             QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
-            Map<String, Object> map = pathApiService.queryRwd(sqlJson);
-            //去掉不需要的属性
-            for (Object o : ((JSONArray) map.get(BaseDecConstant.DATA))) {
-                JSONObject jsonObject = (JSONObject) o;
-                jsonObject.remove("所在建筑");
-                jsonObject.remove("所在楼层");
-                jsonObject.remove("所在空间");
-                jsonObject.remove("被设备控制");
-                jsonObject.remove("控制设备");
-                jsonObject.remove("被设备供电");
-                jsonObject.remove("所属系统");
-                jsonObject.remove("给设备供电");
-                jsonObject.remove("关联系统");
-            }
-            return map;
+            return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("listObjectDataFeign查询对象数据出现参数:{},异常:{},", JSON.toJSONString(param), ExceptionUtils.getStackTrace(e));
         }
