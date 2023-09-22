@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+/**
+ * 属性过滤
+ */
 public class KeywordUtil {
     public static Map<String, Boolean> keyWordMap = new HashMap<>(16);
     public static Map<String, Boolean> prefixMap = new HashMap<>(16);
@@ -14,6 +17,16 @@ public class KeywordUtil {
     static {
         keyProperty.add("id");
         keyProperty.add("名称");
+
+        keyWordMap.put("所在建筑", true);
+        keyWordMap.put("所在楼层", true);
+        keyWordMap.put("所在空间", true);
+        keyWordMap.put("被设备控制", true);
+        keyWordMap.put("控制设备", true);
+        keyWordMap.put("被设备供电", true);
+        keyWordMap.put("所属系统", true);
+        keyWordMap.put("给设备供电", true);
+        keyWordMap.put("关联系统", true);
     }
 
     public static boolean containsKey(String key) {
