@@ -144,4 +144,18 @@ public class FeignTestControl {
     }
 
 
+    /**
+     * 查询照明回路数据，附加配电箱和照明模块关系数据 feignTest
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listLightingCircuitByIdsFeign")
+    public Object listLightingCircuitByIdsFeign(@RequestBody ObjectParam param) {
+        DmpInParam dmpInParam = new DmpInParam();
+        BeanUtils.copyProperties(param, dmpInParam);
+        return dmpFeignClient.listLightingCircuitByIdsFeign(dmpInParam);
+    }
+
+
 }

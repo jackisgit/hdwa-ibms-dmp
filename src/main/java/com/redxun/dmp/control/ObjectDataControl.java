@@ -65,15 +65,15 @@ public class ObjectDataControl {
     public Object listObjectDataFeign(@RequestBody ObjectParam param) {
 
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         if (!param.getCondition().containsKey(BaseDecConstant.CRITERIA_2)) {
-            return R.failed(BaseDecConstant.CRITERIA_2 + "：属性不存在");
+            return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         if (((Map) (param.getCondition().get(BaseDecConstant.CRITERIA_2))).size() == 0) {
-            return R.failed(BaseDecConstant.CRITERIA_2 + "：参数不能为空jsonObject");
+            return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT);
         }
-        return objectDataService.listObjectDataFeign(param);
+        return objectDataService.listObjectData(param);
 
     }
 
@@ -88,22 +88,18 @@ public class ObjectDataControl {
     public Object getObjectDataByIdFeign(@RequestBody ObjectParam param) {
 
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
 
         if (StringUtils.isEmpty(param.getId())) {
-            return R.failed(BaseDecConstant.ID + "：属性不存在");
+            return R.failed(BaseDecConstant.ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         //参数
         JSONObject criteria = new JSONObject();
         criteria.put(BaseDecConstant.ID, param.getId());
         param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
 
-        Map<String, Object> map = objectDataService.listObjectData(param);
-        if (((JSONArray) map.get(BaseDecConstant.DATA)).size() > 0) {
-            map.put(BaseDecConstant.DATA, ((JSONArray) map.get(BaseDecConstant.DATA)).get(0));
-        }
-        return map;
+        return objectDataService.getObjectData(param);
     }
 
     /**
@@ -115,19 +111,19 @@ public class ObjectDataControl {
     @PostMapping("/listObjectDataByIdsFeign")
     public Object listObjectDataByIdsFeign(@RequestBody ObjectParam param) {
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         if (param.getIds() == null || param.getIds().length == 0) {
-            return R.failed(BaseDecConstant.IDS + "：参数不能为空");
+            return R.failed(BaseDecConstant.IDS + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
         }
         JSONObject criteria = new JSONObject();
         JSONArray jsonArray = new JSONArray();
         for (String id : param.getIds()) {
             criteria.put(BaseDecConstant.ID, id);
             param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
-            JSONArray data = (JSONArray) objectDataService.listObjectData(param).get(BaseDecConstant.DATA);
-            if (data.size() > 0) {
-                jsonArray.add(data.get(0));
+            JSONObject data = objectDataService.getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
             }
         }
         Map<String, Object> map = new HashMap<>(16);
@@ -147,14 +143,14 @@ public class ObjectDataControl {
     public Object listObjectDataByRelationFeign(@RequestBody ObjectParam param) {
         //先查询对象
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         if (!param.getCondition().containsKey(BaseDecConstant.CRITERIA_2)) {
-            return R.failed(BaseDecConstant.CRITERIA_2 + "：属性不存在");
+            return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         Map criteriaMap = ((Map) (param.getCondition().get(BaseDecConstant.CRITERIA_2)));
         if (criteriaMap.size() == 0) {
-            return R.failed(BaseDecConstant.CRITERIA_2 + "：参数不能为空jsonObject");
+            return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT);
         }
         RelationParam relationParam = new RelationParam();
         BeanUtils.copyProperties(param, relationParam);
@@ -170,12 +166,71 @@ public class ObjectDataControl {
                 criteria.put(BaseDecConstant.ID, ((JSONObject) o).get(BaseDecConstant.OBJ_FROM));
             }
             param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
-
-            JSONArray data = (JSONArray) objectDataService.listObjectDataFeign(param).get(BaseDecConstant.DATA);
-            if (data.size() > 0) {
-                jsonArray.add(data.get(0));
+            JSONObject data = objectDataService.getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
             }
         }
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+
+    /**
+     * 查询照明回路数据，附加配电箱和照明模块关系数据
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listLightingCircuitByIdsFeign")
+    public Object listLightingCircuitByIdsFeign(@RequestBody ObjectParam param) {
+        if (StringUtils.isEmpty(param.getProjectId())) {
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
+        }
+        if (param.getIds() == null || param.getIds().length == 0) {
+            return R.failed(BaseDecConstant.IDS + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
+        }
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (String id : param.getIds()) {
+            criteria.put(BaseDecConstant.ID, id);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            //查询对象数据
+            JSONObject lightingCircuit = objectDataService.getObjectData(param);
+            if (lightingCircuit == null) {
+                continue;
+            }
+            //查询控制模块关系、对象
+            RelationParam relationParam = new RelationParam();
+            BeanUtils.copyProperties(param, relationParam);
+            JSONObject temp = new JSONObject();
+            temp.put(BaseDecConstant.OBJ_TO, id);
+            temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_CTRL);
+            relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+            JSONObject moduleRelation = relationService.getRelationData(relationParam);
+            //objFrom为控制模块id
+            param.setId(moduleRelation.getString(BaseDecConstant.OBJ_FROM));
+            JSONObject module = (JSONObject) getObjectDataByIdFeign(param);
+            if (module == null) {
+                continue;
+            }
+            lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, module);
+            //根据控制模块查询配电箱关系对象
+            temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
+            temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
+            relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+            JSONObject distributionBox = relationService.getRelationData(relationParam);
+            if (distributionBox == null) {
+                continue;
+            }
+            lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, distributionBox);
+
+            jsonArray.add(lightingCircuit);
+        }
+
         Map<String, Object> map = new HashMap<>(16);
         map.put(BaseDecConstant.DATA, jsonArray);
         map.put(BaseDecConstant.COUNT, jsonArray.size());

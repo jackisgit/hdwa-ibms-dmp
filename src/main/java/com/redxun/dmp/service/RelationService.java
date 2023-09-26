@@ -175,6 +175,25 @@ public class RelationService {
 
 
     /**
+     * 查询关系数据，只查询一条
+     *
+     * @param param
+     * @return
+     */
+    public JSONObject getRelationData(RelationParam param) {
+        try {
+            JSONObject sqlJson = new JSONObject();
+            sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
+            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
+            return pathApiService.getQueryRwdOne(sqlJson);
+        } catch (Exception e) {
+            log.error("查询关系数据，只查询一条", e);
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    /**
      * 加载关系模版（暂不使用）
      */
     public List<Map<String, String>> loadRelModel() {
