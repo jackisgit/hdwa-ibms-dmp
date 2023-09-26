@@ -222,10 +222,12 @@ public class ObjectDataControl {
             temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
             temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
             relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
-            JSONObject distributionBox = relationService.getRelationData(relationParam);
-            if (distributionBox == null) {
+            JSONObject distributionBoxRelation = relationService.getRelationData(relationParam);
+            if (distributionBoxRelation == null) {
                 continue;
             }
+            param.setId(distributionBoxRelation.getString(BaseDecConstant.OBJ_FROM));
+            JSONObject distributionBox = (JSONObject) getObjectDataByIdFeign(param);
             lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, distributionBox);
 
             jsonArray.add(lightingCircuit);
