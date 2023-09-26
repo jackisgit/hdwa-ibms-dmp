@@ -44,12 +44,12 @@ public class BaseDecConstant {
     /**
      * 所属控制模块对象 string
      */
-    public static final String OWNING_CONTROL_MODULE_OBJECT = "所属控制模块对象";
+    public static final String OWNING_CONTROL_MODULE_OBJECT = "owningControlModuleObject";
 
     /**
      * 所属配电箱对象 string
      */
-    public static final String OWNING_POWER_DISTRIBUTION_BOX_OBJECTS = "所属配电箱对象";
+    public static final String OWNING_POWER_DISTRIBUTION_BOX_OBJECTS = "owningPowerDistributionBoxObjects";
 
 
     /**
