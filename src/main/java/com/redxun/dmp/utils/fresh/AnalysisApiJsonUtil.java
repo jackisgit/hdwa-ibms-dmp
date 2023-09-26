@@ -23,7 +23,6 @@ public class AnalysisApiJsonUtil {
         repository.attachproperty2host = new ConcurrentHashMap<>(16);
         repository.property2customobject = new ConcurrentHashMap<>(16);
         repository.p2walker1 = new ConcurrentHashMap<>(16);
-        repository.p2walker2 = new ConcurrentHashMap<>(16);
         analysisObject(repository, null, repository.sceneObject, false, -1);
     }
 

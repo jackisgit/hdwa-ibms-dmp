@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class Change {
     public boolean row_change = false;
-    public Map<String, Boolean> colChangeMap = new ConcurrentHashMap<String, Boolean>();
+    public Map<String, Boolean> colChangeMap = new ConcurrentHashMap<>(16);
 
     @Override
     public String toString() {

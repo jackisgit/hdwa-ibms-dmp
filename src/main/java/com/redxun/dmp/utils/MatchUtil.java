@@ -3,7 +3,12 @@ package com.redxun.dmp.utils;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class MatchUtil {
+
     public static boolean match(String fuhao, Object objValue1, Object objValue2) {
         if (fuhao.equals("ne") || fuhao.equals("e")) {
             if (objValue1 == null || objValue2 == null) {
@@ -15,16 +20,15 @@ public class MatchUtil {
             }
         }
 
-        int compareRsult;
+        int compareResult;
         if (objValue1 instanceof String && objValue2 instanceof String) {
             String value1 = (String) objValue1;
             String value2 = (String) objValue2;
-            compareRsult = value1.compareTo(value2);
+            compareResult = value1.compareTo(value2);
         } else if ((objValue1 instanceof Boolean || objValue1 instanceof String) && (objValue2 instanceof Boolean || objValue2 instanceof String)) {
             Boolean value1 = objValue1 instanceof Boolean ? (Boolean) objValue1 : Boolean.parseBoolean((String) objValue1);
             Boolean value2 = objValue2 instanceof Boolean ? (Boolean) objValue2 : Boolean.parseBoolean((String) objValue2);
-            compareRsult = value1.compareTo(value2);
-            compareRsult = value1.compareTo(value2);
+            compareResult = value1.compareTo(value2);
         } else if ((objValue1 instanceof Integer || objValue1 instanceof Long || objValue1 instanceof BigInteger || objValue1 instanceof Float
                 || objValue1 instanceof Double || objValue1 instanceof BigDecimal || objValue1 instanceof String)
                 && (objValue2 instanceof Integer || objValue2 instanceof Long || objValue2 instanceof BigInteger || objValue2 instanceof Float
@@ -37,7 +41,6 @@ public class MatchUtil {
                     try {
                         noString1 = Double.parseDouble((String) objValue1);
                     } catch (NumberFormatException e1) {
-                        // throw e1;
                         return false;
                     }
                 }
@@ -50,7 +53,6 @@ public class MatchUtil {
                     try {
                         noString2 = Double.parseDouble((String) objValue2);
                     } catch (NumberFormatException e2) {
-                        // throw e2;
                         return false;
                     }
                 }
@@ -63,46 +65,47 @@ public class MatchUtil {
                                 : (noString1 instanceof Double ? (Double) noString1 : ((BigDecimal) noString1).doubleValue());
                         Double value2 = noString2 instanceof Float ? (Float) noString2
                                 : (noString2 instanceof Double ? (Double) noString2 : ((BigDecimal) noString2).doubleValue());
-                        compareRsult = value1.compareTo(value2);
+                        compareResult = value1.compareTo(value2);
                     } else {
                         Double value1 = noString1 instanceof Float ? (Float) noString1
                                 : (noString1 instanceof Double ? (Double) noString1 : ((BigDecimal) noString1).doubleValue());
-                        Long value2 = noString2 instanceof Integer ? (Integer) noString2
+                        long value2 = noString2 instanceof Integer ? (Integer) noString2
                                 : (noString2 instanceof Long ? (Long) noString2 : ((BigInteger) noString2).longValue());
-                        compareRsult = value1.compareTo(value2.doubleValue());
+                        compareResult = value1.compareTo((double) value2);
                     }
                 } else {
-                    Long value1 = noString1 instanceof Integer ? (Integer) noString1
+                    long value1 = noString1 instanceof Integer ? (Integer) noString1
                             : (noString1 instanceof Long ? (Long) noString1 : ((BigInteger) noString1).longValue());
                     Double value2 = noString2 instanceof Float ? (Float) noString2
                             : (noString2 instanceof Double ? (Double) noString2 : ((BigDecimal) noString2).doubleValue());
-                    compareRsult = -value2.compareTo(value1.doubleValue());
+                    compareResult = -value2.compareTo((double) value1);
                 }
             } else {
                 Long value1 = noString1 instanceof Integer ? (Integer) noString1
                         : (noString1 instanceof Long ? (Long) noString1 : ((BigInteger) noString1).longValue());
                 Long value2 = noString2 instanceof Integer ? (Integer) noString2
                         : (noString2 instanceof Long ? (Long) noString2 : ((BigInteger) noString2).longValue());
-                compareRsult = value1.compareTo(value2);
+                compareResult = value1.compareTo(value2);
             }
         } else {
             return false;
         }
 
-        if (fuhao.equals("gt")) {
-            return compareRsult >= 1;
-        } else if (fuhao.equals("gte")) {
-            return compareRsult >= 0;
-        } else if (fuhao.equals("lt")) {
-            return compareRsult < 0;
-        } else if (fuhao.equals("lte")) {
-            return compareRsult <= 0;
-        } else if (fuhao.equals("e")) {
-            return compareRsult == 0;
-        } else if (fuhao.equals("ne")) {
-            return compareRsult != 0;
-        } else {
-            return false;
+        switch (fuhao) {
+            case "gt":
+                return compareResult >= 1;
+            case "gte":
+                return compareResult >= 0;
+            case "lt":
+                return compareResult < 0;
+            case "lte":
+                return compareResult <= 0;
+            case "e":
+                return compareResult == 0;
+            case "ne":
+                return compareResult != 0;
+            default:
+                return false;
         }
     }
 }

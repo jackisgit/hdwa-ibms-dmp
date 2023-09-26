@@ -2,6 +2,11 @@ package com.redxun.dmp.utils;
 
 import java.lang.reflect.Method;
 
+
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class FunctionUtil {
 
     public static ValueObject constant(String constant) {
@@ -20,7 +25,7 @@ public class FunctionUtil {
         result.type = 1;
         Class<?> mathClass = Math.class;
         try {
-            Method method = mathClass.getMethod(function, new Class[]{});
+            Method method = mathClass.getMethod(function);
             result.doubleValue = (Double) method.invoke(mathClass, new Object[]{});
         } catch (Exception e) {
             e.printStackTrace();
@@ -43,7 +48,7 @@ public class FunctionUtil {
         }
         Class<?> mathClass = Math.class;
         try {
-            Method method = mathClass.getMethod(function, new Class[]{double.class});
+            Method method = mathClass.getMethod(function, double.class);
             result.doubleValue = (Double) method.invoke(mathClass, new Object[]{valuea});
         } catch (Exception e) {
             e.printStackTrace();
@@ -72,7 +77,7 @@ public class FunctionUtil {
         }
         Class<?> mathClass = Math.class;
         try {
-            Method method = mathClass.getMethod(function, new Class[]{double.class, double.class});
+            Method method = mathClass.getMethod(function, double.class, double.class);
             result.doubleValue = (Double) method.invoke(mathClass, new Object[]{valuea, valueb});
         } catch (Exception e) {
             e.printStackTrace();

@@ -4,9 +4,12 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.redxun.dmp.entity.repository.RepositoryBase;
-import com.redxun.dmp.utils.KeywordUtil;
+import com.redxun.dmp.utils.AttributeFilteringUtil;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -60,20 +63,8 @@ public class SceneDataObject {
         }
     }
 
-    public static JSONObject createInfo() {
-        JSONObject result = new JSONObject();
-        String[] keys = createMap.keySet().toArray(new String[0]);
-        Arrays.sort(keys);
-        for (String key : keys) {
-            AtomicLong AtomicLong = createMap.get(key);
-            result.put(key, AtomicLong.get());
-        }
-        return result;
-    }
-
     public Object toJSON(int depth) {
-        Object result = this.toJSON(depth, false);
-        return result;
+        return this.toJSON(depth, false);
     }
 
     public Object toJSON(int depth, boolean with_change) {
@@ -88,7 +79,7 @@ public class SceneDataObject {
             result.put("sailfish_inner_RowChange", this.getRowChange());
         }
         for (String key : this.keySet()) {
-            if (KeywordUtil.containsKey(key)) {
+            if (AttributeFilteringUtil.containsKey(key)) {
                 continue;
             }
             SceneDataValue sdvInner = this.get(key);
@@ -104,15 +95,8 @@ public class SceneDataObject {
         return JSON.toJSONString(this.toJSON(1), SerializerFeature.WriteMapNullValue);
     }
 
-    public Set<String> keySetSelf() {
-        Set<String> result = new HashSet<String>();
-        result.addAll(this.value_object.keySet());
-        return result;
-    }
-
     public Set<String> keySet() {
-        Set<String> result = new HashSet<String>();
-        result.addAll(this.value_object.keySet());
+        Set<String> result = new HashSet<>(this.value_object.keySet());
         if (this.father != null) {
             for (String key : this.father.keySet()) {
                 if (this.fatherReturnColumnMap == null || this.fatherReturnColumnMap.containsKey(key)) {
@@ -174,14 +158,14 @@ public class SceneDataObject {
         }
     }
 
-    public void setRowChange(boolean value) throws Exception {
+    public void setRowChange(boolean value) {
         this.change.row_change = value;
     }
 
     public Map<String, Boolean> getColChange() {
         Map<String, Boolean> result;
         if (this.father != null) {
-            result = new ConcurrentHashMap<String, Boolean>();
+            result = new ConcurrentHashMap<>();
             Map<String, Boolean> result_father = this.father.getColChange();
             {
                 for (String col : result_father.keySet()) {

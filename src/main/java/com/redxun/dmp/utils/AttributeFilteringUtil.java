@@ -6,9 +6,11 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
+ * @author abao
+ * @since 2023/7/24
  * 属性过滤
  */
-public class KeywordUtil {
+public class AttributeFilteringUtil {
     public static Map<String, Boolean> keyWordMap = new HashMap<>(16);
     public static Map<String, Boolean> prefixMap = new HashMap<>(16);
     public static Map<String, Boolean> suffixMap = new HashMap<>(16);

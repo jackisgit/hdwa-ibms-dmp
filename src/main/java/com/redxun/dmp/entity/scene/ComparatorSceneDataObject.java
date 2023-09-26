@@ -19,8 +19,8 @@ public class ComparatorSceneDataObject implements Comparator<SceneDataObject> {
     }
 
     public int compare(SceneDataObject o1, SceneDataObject o2) {
-        for (int i = 0; i < OrderBy.size(); i++) {
-            JSONObject item = (JSONObject) OrderBy.get(i);
+        for (Object o : OrderBy) {
+            JSONObject item = (JSONObject) o;
             String Column = (String) item.get("Column");
             Boolean Asc = (Boolean) item.get("Asc");
             Object v1 = null;
@@ -43,7 +43,7 @@ public class ComparatorSceneDataObject implements Comparator<SceneDataObject> {
                 } else {
                     return -1;
                 }
-            } else if (v1 == null && v2 == null) {
+            } else if (v1 == null) {
                 continue;
             } else {
                 int cmp;
@@ -72,7 +72,7 @@ public class ComparatorSceneDataObject implements Comparator<SceneDataObject> {
                     if (Asc) {
                         return cmp;
                     } else {
-                        return 0 - cmp;
+                        return -cmp;
                     }
                 }
             }

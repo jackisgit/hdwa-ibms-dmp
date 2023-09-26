@@ -3,10 +3,10 @@ package com.redxun.dmp.utils.fresh;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneObject;
-import com.redxun.dmp.entity.scene.SceneProperty;
+import com.redxun.dmp.entity.scene.*;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -350,6 +350,69 @@ public class BaseApiUtil {
                 result = getPropertySecAll(propertySec.getCustom_object());
                 break;
             default:
+        }
+        return result;
+    }
+
+    public static Object primitiveNormalize(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Integer) {
+            return ((Integer) value).doubleValue();
+        } else if (value instanceof Long) {
+            return ((Long) value).doubleValue();
+        } else if (value instanceof BigInteger) {
+            return ((BigInteger) value).doubleValue();
+        } else if (value instanceof Float) {
+            return ((Float) value).doubleValue();
+        } else if (value instanceof Double) {
+            return value;
+        } else if (value instanceof BigDecimal) {
+            return ((BigDecimal) value).doubleValue();
+        } else {
+            return value;
+        }
+    }
+
+    /**
+     * json数组转list
+     *
+     * @param array
+     * @return
+     */
+    public static List<SceneDataObject> arrayToSdoList(JSONArray array) {
+        List<SceneDataObject> result = new CopyOnWriteArrayList<>();
+        for (Object item : array) {
+            JSONObject arrayItem = (JSONObject) item;
+            SceneDataObject sceneDataObject = new SceneDataObject();
+            for (String kpKey : arrayItem.keySet()) {
+                Object kpValue = arrayItem.get(kpKey);
+                SceneDataValue svInner = new SceneDataValue(null, sceneDataObject, kpKey, null);
+                svInner.finish = true;
+                svInner.value_prim = new SceneDataPrimitive();
+                svInner.value_prim.value = kpValue;
+                sceneDataObject.put(kpKey, svInner);
+            }
+            result.add(sceneDataObject);
+        }
+        return result;
+    }
+
+    /**
+     * json数组转list
+     *
+     * @param array
+     * @return
+     */
+    public static List<SceneDataValue> arrayToSdvList(JSONArray array) {
+        List<SceneDataValue> result = new CopyOnWriteArrayList<>();
+        for (Object item : array) {
+            SceneDataValue svInner = new SceneDataValue();
+            svInner.finish = true;
+            svInner.value_prim = new SceneDataPrimitive();
+            svInner.value_prim.value = item;
+            result.add(svInner);
         }
         return result;
     }

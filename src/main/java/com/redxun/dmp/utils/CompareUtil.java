@@ -4,9 +4,12 @@ package com.redxun.dmp.utils;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataValue;
 
-import java.util.Iterator;
 import java.util.List;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class CompareUtil {
     private static CompareUtil instance = new CompareUtil();
 
@@ -18,13 +21,12 @@ public class CompareUtil {
         return instance;
     }
 
-    @SuppressWarnings("unchecked")
     public boolean CompareObject(SceneDataValue sdv1, SceneDataValue sdv2) {
         if (sdv1 == null && sdv2 == null) {
             return true;
-        } else if (sdv1 == null && sdv2 != null) {
+        } else if (sdv1 == null) {
             return false;
-        } else if (sdv1 != null && sdv2 == null) {
+        } else if (sdv2 == null) {
             return false;
         }
 
@@ -32,9 +34,9 @@ public class CompareUtil {
         Object value2 = sdv2.value_prim.value != null ? sdv2.value_prim.value : (sdv2.value_object != null ? sdv2.value_object : sdv2.value_array);
         if (value1 == null && value2 == null) {
             return true;
-        } else if (value1 == null && value2 != null) {
+        } else if (value1 == null) {
             return false;
-        } else if (value1 != null && value2 == null) {
+        } else if (value2 == null) {
             return false;
         }
 
@@ -43,11 +45,11 @@ public class CompareUtil {
             if (value1 instanceof Long && value2 instanceof Long) {
                 result = ((Long) value1).longValue() == ((Long) value2).longValue();
             } else if (value1 instanceof Double && value2 instanceof Double) {
-                result = Math.abs(((Double) value1).doubleValue() - ((Double) value2).doubleValue()) < 0.00000001;
+                result = Math.abs((Double) value1 - (Double) value2) < 0.00000001;
             } else if (value1 instanceof Boolean && value2 instanceof Boolean) {
                 result = ((Boolean) value1).booleanValue() == ((Boolean) value2).booleanValue();
             } else if (value1 instanceof String && value2 instanceof String) {
-                result = ((String) value1).equals((String) value2);
+                result = value1.equals(value2);
             } else if (value1 instanceof SceneDataObject && value2 instanceof SceneDataObject) {
                 result = this.Compare((SceneDataObject) value1, (SceneDataObject) value2);
             } else if (value1 instanceof List && value2 instanceof List) {
@@ -60,9 +62,9 @@ public class CompareUtil {
     public boolean Compare(SceneDataObject arg1, SceneDataObject arg2) {
         if (arg1 == null && arg2 == null) {
             return true;
-        } else if (arg1 == null && arg2 != null) {
+        } else if (arg1 == null) {
             return false;
-        } else if (arg1 != null && arg2 == null) {
+        } else if (arg2 == null) {
             return false;
         }
 
@@ -70,9 +72,7 @@ public class CompareUtil {
             return false;
         }
 
-        Iterator<String> keys = arg1.keySet().iterator();
-        while (keys.hasNext()) {
-            String key = (String) keys.next();
+        for (String key : arg1.keySet()) {
             if (arg2.containsKey(key)) {
                 SceneDataValue value1 = arg1.get(key);
                 SceneDataValue value2 = arg2.get(key);
@@ -91,9 +91,9 @@ public class CompareUtil {
     public boolean Compare(List<SceneDataObject> arg1, List<SceneDataObject> arg2) {
         if (arg1 == null && arg2 == null) {
             return true;
-        } else if (arg1 == null && arg2 != null) {
+        } else if (arg1 == null) {
             return false;
-        } else if (arg1 != null && arg2 == null) {
+        } else if (arg2 == null) {
             return false;
         }
 

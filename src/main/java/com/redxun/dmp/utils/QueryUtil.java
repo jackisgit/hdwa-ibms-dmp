@@ -15,6 +15,7 @@ import com.redxun.dmp.entity.expression.AdvancedExpressionWalker;
 import com.redxun.dmp.entity.repository.RepositoryBase;
 import com.redxun.dmp.entity.repository.WalkerWrapper;
 import com.redxun.dmp.entity.scene.*;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import org.antlr.runtime.ANTLRInputStream;
 import org.antlr.runtime.CommonTokenStream;
 import org.antlr.runtime.tree.CommonTree;
@@ -31,6 +32,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.locks.ReentrantLock;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class QueryUtil {
 
     public static Object parse_static(String PropertyValueSchema, String static_value) {
@@ -727,7 +732,7 @@ public class QueryUtil {
                                                     || resultItemValue.value_prim.value == null) {
                                                 valueSet.add(null);
                                             } else {
-                                                Object normalize_value = DataUtil.primitive_normalize(resultItemValue.value_prim.value);
+                                                Object normalize_value = BaseApiUtil.primitiveNormalize(resultItemValue.value_prim.value);
                                                 if (!valueSet.contains(normalize_value)) {
                                                     valueSet.add(normalize_value);
                                                 }
@@ -906,13 +911,13 @@ public class QueryUtil {
             result = new SceneDataSet(isSingleValueSet);
             result.setRowChange(false);
             if (isSingleValueSet) {
-                List<SceneDataValue> sdvList = RWDUtil.array2SDVList((JSONArray) setDesc);
+                List<SceneDataValue> sdvList = BaseApiUtil.arrayToSdvList((JSONArray) setDesc);
                 result.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
                 for (SceneDataValue sdv : sdvList) {
                     result.singleValueSet.add(sdv);
                 }
             } else {
-                List<SceneDataObject> sdvList = RWDUtil.array2SDOList((JSONArray) setDesc);
+                List<SceneDataObject> sdvList = BaseApiUtil.arrayToSdoList((JSONArray) setDesc);
                 result.set = new CopyOnWriteArrayList<SceneDataObject>();
                 for (SceneDataObject sdv : sdvList) {
                     result.set.add(sdv);
