@@ -1,16 +1,18 @@
 package com.redxun.dmp.utils;
 
-import com.alibaba.fastjson.JSONObject;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class QueryAssist {
     public boolean rowChangeNeed = false;
-    public Map<String, Boolean> colChangeNeed = new ConcurrentHashMap<String, Boolean>();
+    public Map<String, Boolean> colChangeNeed = new ConcurrentHashMap<>(16);
 
     public InfluenceFactor rowFactor = new InfluenceFactor();
-    public Map<String, InfluenceFactor> colFactorMap = new ConcurrentHashMap<String, InfluenceFactor>();
+    public Map<String, InfluenceFactor> colFactorMap = new ConcurrentHashMap<>(16);
 
     public QueryAssist() {
 
@@ -27,20 +29,5 @@ public class QueryAssist {
             this.colFactorMap.putIfAbsent(key, new InfluenceFactor());
             this.colFactorMap.get(key).merge(InfluenceFactor);
         }
-    }
-
-    public JSONObject toJSON() throws Exception {
-        JSONObject result = new JSONObject();
-        if (rowChangeNeed) {
-            result.put("base", this.rowFactor.toJSON());
-            JSONObject col = new JSONObject();
-            for (String key : this.colFactorMap.keySet()) {
-                InfluenceFactor colFactor = this.colFactorMap.get(key);
-                col.put(key, colFactor.toJSON());
-            }
-            result.put("col", col);
-        } else {
-        }
-        return result;
     }
 }

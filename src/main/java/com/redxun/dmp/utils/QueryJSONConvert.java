@@ -8,6 +8,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
+ * @author abao
+ * @since 2023/7/24
  * 查询语句转换类
  */
 public class QueryJSONConvert {
@@ -174,11 +176,10 @@ public class QueryJSONConvert {
                         }
                     }
                     if (classCodeOne != null) {
-                        String classCode = classCodeOne;
-                        if (classCode.indexOf('&') == -1) {
-                            Target.put("classCode", classCode);
+                        if (classCodeOne.indexOf('&') == -1) {
+                            Target.put("classCode", classCodeOne);
                         } else {
-                            String[] splits = classCode.split("&");
+                            String[] splits = classCodeOne.split("&");
                             Target.put("classCode", splits[0]);
                             JSONObject CriteriaInner = new JSONObject();
                             for (int i = 1; i < splits.length; i++) {
@@ -304,23 +305,6 @@ public class QueryJSONConvert {
         return result;
     }
 
-    public static JSONObject Parse_objectCriteria(JSONObject relationFrom, boolean isFrom) {
-        JSONObject queryInner = new JSONObject();
-        JSONObject param = new JSONObject();
-        param.put("criteria", relationFrom);
-        parseQuery(param, queryInner, "object");
-        queryInner.put("UniqueReturnColumn", "id");
-        JSONObject in = new JSONObject();
-        in.put("in", queryInner);
-        JSONObject result = new JSONObject();
-        if (isFrom) {
-            result.put("objFrom", in);
-        } else {
-            result.put("objTo", in);
-        }
-        return result;
-    }
-
     public static JSONObject Parse_crieria_inner(JSONObject criteriaLeft) {
         JSONObject Criteria = new JSONObject();
         if (criteriaLeft.containsKey("$andornot")) {
@@ -353,19 +337,30 @@ public class QueryJSONConvert {
                     JSONObject matchItem = new JSONObject();
                     for (String itemKeyInner : valueInner.keySet()) {
                         Object itemValueInner = valueInner.get(itemKeyInner);
-                        if (itemKeyInner.equals("$e") || itemKeyInner.equals("$ne") || itemKeyInner.equals("$gt") || itemKeyInner.equals("$gte")
-                                || itemKeyInner.equals("$lt") || itemKeyInner.equals("$lte")) {
-                            matchItem.put(itemKeyInner.substring(1), itemValueInner);
-                        } else if (itemKeyInner.equals("$in") || itemKeyInner.equals("$notin")) {
-                            matchItem.put(itemKeyInner.substring(1), itemValueInner);
-                        } else if (itemKeyInner.equals("$like") || itemKeyInner.equals("$notlike")) {
+                        switch (itemKeyInner) {
+                            case "$e":
+                            case "$ne":
+                            case "$gt":
+                            case "$gte":
+                            case "$lt":
+                            case "$lte":
+                                matchItem.put(itemKeyInner.substring(1), itemValueInner);
+                                break;
+                            case "$in":
+                            case "$notin":
+                                matchItem.put(itemKeyInner.substring(1), itemValueInner);
+                                break;
+                            case "$like":
+                            case "$notlike":
 
-                        } else if (itemKeyInner.equals("$null")) {
-                            if (itemValueInner.equals(true)) {
-                                matchItem.put("e", null);
-                            } else {
-                                matchItem.put("ne", null);
-                            }
+                                break;
+                            case "$null":
+                                if (itemValueInner.equals(true)) {
+                                    matchItem.put("e", null);
+                                } else {
+                                    matchItem.put("ne", null);
+                                }
+                                break;
                         }
                     }
                     Criteria.put(itemKey, matchItem);

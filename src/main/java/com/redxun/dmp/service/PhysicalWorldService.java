@@ -12,7 +12,6 @@ import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataPrimitive;
 import com.redxun.dmp.entity.scene.SceneDataSet;
 import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.utils.RWDUtil;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -121,7 +120,7 @@ public class PhysicalWorldService {
                 repository.classCode2NameMap.put(code, name);
                 tempClassMap.put(code, temp);
             }
-            repository.classArray.set = RWDUtil.array2SDOList(classArray);
+            repository.classArray.set = BaseApiUtil.arrayToSdoList(classArray);
             repository.classMap = tempClassMap;
         } catch (Exception e) {
             log.error(param.getProjectId() + "加载-物理世界-类型定义数据-出现错误", e);
@@ -144,7 +143,7 @@ public class PhysicalWorldService {
             Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
             pointMap.forEach((o, o2) -> {
                 SceneDataSet sds = new SceneDataSet(false);
-                sds.set = RWDUtil.array2SDOList((JSONArray) o2);
+                sds.set = BaseApiUtil.arrayToSdoList((JSONArray) o2);
                 infoArrayDic.put(o, sds);
             });
             repository.infoArrayDic = infoArrayDic;
@@ -195,7 +194,7 @@ public class PhysicalWorldService {
                     }
                 });
 
-                sceneDataSet.set = RWDUtil.array2SDOList(objArray);
+                sceneDataSet.set = BaseApiUtil.arrayToSdoList(objArray);
                 repository.objectArrayAll.set.addAll(sceneDataSet.set);
 
                 for (SceneDataObject sdo : sceneDataSet.set) {
@@ -272,7 +271,7 @@ public class PhysicalWorldService {
                     }
 
                     SceneDataSet sds = new SceneDataSet(false);
-                    sds.set = RWDUtil.array2SDOList((JSONArray) data);
+                    sds.set = BaseApiUtil.arrayToSdoList((JSONArray) data);
 
                     tempMap.put(relCode, sds);
                     graphCodeSet.set.addAll(sds.set);

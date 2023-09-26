@@ -6,6 +6,10 @@ import com.alibaba.fastjson.JSONObject;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class FastJsonCompareUtil {
     private static FastJsonCompareUtil instance = new FastJsonCompareUtil();
 
@@ -15,73 +19,6 @@ public class FastJsonCompareUtil {
 
     public static FastJsonCompareUtil Instance() {
         return instance;
-    }
-
-    /***
-     * objectSet中是否包含属性名为content的JSONArray属性值，该JSONArray包含object
-     *
-     * @param objectSet
-     * @param content
-     * @param object
-     * @return
-     */
-    public boolean Contain(JSONObject objectSet, String content, JSONObject object) {
-        if (objectSet == null) {
-            return false;
-        }
-        if (!objectSet.containsKey(content)) {
-            return false;
-        }
-        Object contentObject = objectSet.get(content);
-        if (!(contentObject instanceof JSONArray)) {
-            return false;
-        }
-        JSONArray contentArray = (JSONArray) contentObject;
-        for (int i = 0; i < contentArray.size(); i++) {
-            Object itemObject = contentArray.get(i);
-            if (!(itemObject instanceof JSONObject)) {
-                continue;
-            }
-            JSONObject jsonItem = (JSONObject) itemObject;
-            if (this.Compare(jsonItem, object, false)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean Contain(JSONArray objectSet, Object object, String[] keys) {
-        if (object == null) {
-            return true;
-        } else {
-            if (objectSet == null) {
-                return false;
-            }
-        }
-
-        for (int i = 0; i < objectSet.size(); i++) {
-            if (this.CompareObject(objectSet.get(i), object, keys)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public boolean Contain(JSONArray objectSet, Object object) {
-        if (object == null) {
-            return true;
-        } else {
-            if (objectSet == null) {
-                return false;
-            }
-        }
-
-        for (int i = 0; i < objectSet.size(); i++) {
-            if (this.CompareObject(objectSet.get(i), object, false)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public boolean Contain(JSONObject objectSet, JSONObject object) {
@@ -116,16 +53,12 @@ public class FastJsonCompareUtil {
      * @param value2
      * @return
      */
-    public boolean CompareObject(Object value1, Object value2) {
-        return this.CompareObject(value1, value2, false);
-    }
-
     public boolean CompareObject(Object value1, Object value2, boolean sequence) {
         if (value1 == null && value2 == null) {
             return true;
-        } else if (value1 == null && value2 != null) {
+        } else if (value1 == null) {
             return false;
-        } else if (value1 != null && value2 == null) {
+        } else if (value2 == null) {
             return false;
         }
 
@@ -138,9 +71,9 @@ public class FastJsonCompareUtil {
             } else if (value1 instanceof BigInteger && value2 instanceof BigInteger) {
                 result = ((BigInteger) value1).longValue() == ((BigInteger) value2).longValue();
             } else if (value1 instanceof Float && value2 instanceof Float) {
-                result = Math.abs(((Float) value1).floatValue() - ((Float) value2).floatValue()) < 0.00000001;
+                result = Math.abs((Float) value1 - (Float) value2) < 0.00000001;
             } else if (value1 instanceof Double && value2 instanceof Double) {
-                result = Math.abs(((Double) value1).doubleValue() - ((Double) value2).doubleValue()) < 0.00000001;
+                result = Math.abs((Double) value1 - (Double) value2) < 0.00000001;
             } else if (value1 instanceof BigDecimal && value2 instanceof BigDecimal) {
                 result = Math.abs(((BigDecimal) value1).doubleValue() - ((BigDecimal) value2).doubleValue()) < 0.00000001;
             } else if (value1 instanceof Boolean && value2 instanceof Boolean) {
@@ -156,37 +89,12 @@ public class FastJsonCompareUtil {
         return result;
     }
 
-    public boolean CompareObject(Object value1, Object value2, String[] keys) {
-        if (value1 == null && value2 == null) {
-            return true;
-        } else if (value1 == null && value2 != null) {
-            return false;
-        } else if (value1 != null && value2 == null) {
-            return false;
-        }
-
-        boolean result = false;
-        result = this.Compare((JSONObject) value1, (JSONObject) value2, keys);
-        return result;
-    }
-
-    /***
-     * 比较两个JSONObject是否相等，顺序无所谓
-     *
-     * @param arg1
-     * @param arg2
-     * @return
-     */
-    public boolean Compare(JSONObject arg1, JSONObject arg2) {
-        return this.Compare(arg1, arg2, false);
-    }
-
     public boolean Compare(JSONObject arg1, JSONObject arg2, boolean sequence) {
         if (arg1 == null && arg2 == null) {
             return true;
-        } else if (arg1 == null && arg2 != null) {
+        } else if (arg1 == null) {
             return false;
-        } else if (arg1 != null && arg2 == null) {
+        } else if (arg2 == null) {
             return false;
         }
 
@@ -210,48 +118,13 @@ public class FastJsonCompareUtil {
         return true;
     }
 
-    public boolean Compare(JSONObject arg1, JSONObject arg2, String[] keys) {
-        if (arg1 == null && arg2 == null) {
-            return true;
-        } else if (arg1 == null && arg2 != null) {
-            return false;
-        } else if (arg1 != null && arg2 == null) {
-            return false;
-        }
-
-        for (String key : keys) {
-            if (arg1.containsKey(key) && arg2.containsKey(key)) {
-                Object value1 = arg1.get(key);
-                Object value2 = arg2.get(key);
-                if (!this.CompareObject(value1, value2, false)) {
-                    return false;
-                }
-            } else if (!arg1.containsKey(key) && arg2.containsKey(key)) {
-                return false;
-            } else if (arg1.containsKey(key) && !arg2.containsKey(key)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /***
-     * 比较两个JSONArray是否相等，顺序无所谓
-     *
-     * @param arg1
-     * @param arg2
-     * @return
-     */
-    public boolean Compare(JSONArray arg1, JSONArray arg2) {
-        return this.Compare(arg1, arg2, false);
-    }
 
     public boolean Compare(JSONArray arg1, JSONArray arg2, boolean sequence) {
         if (arg1 == null && arg2 == null) {
             return true;
-        } else if (arg1 == null && arg2 != null) {
+        } else if (arg1 == null) {
             return false;
-        } else if (arg1 != null && arg2 == null) {
+        } else if (arg2 == null) {
             return false;
         }
 
@@ -268,7 +141,6 @@ public class FastJsonCompareUtil {
                     return false;
                 }
             }
-            return true;
         } else {
             boolean[] useArray = new boolean[arg1.size()];
             for (int i = 0; i < arg1.size(); i++) {
@@ -296,7 +168,7 @@ public class FastJsonCompareUtil {
                     return false;
                 }
             }
-            return true;
         }
+        return true;
     }
 }

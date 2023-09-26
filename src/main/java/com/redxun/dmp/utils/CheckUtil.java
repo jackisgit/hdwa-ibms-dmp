@@ -6,58 +6,17 @@ import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.entity.repository.RepositoryBase;
 import com.redxun.dmp.entity.scene.SceneObject;
 import com.redxun.dmp.entity.scene.SceneProperty;
-import com.redxun.dmp.exception.ExceptionItem;
-import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
-import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class CheckUtil {
-
-    // 检查整个配置文件
-    @SuppressWarnings("unused")
-    public static JSONObject check(JSONObject sceneJSON_ori) {
-        JSONObject result = new JSONObject();
-        try {
-            RepositoryBase Repository = new RepositoryBase();
-            SceneObject sceneObject = new SceneObject();
-            {
-                JSONArray PropertyList_ori = sceneJSON_ori.getJSONArray("PropertyList");
-                JSONObject sceneJSON = new JSONObject();
-                JSONArray PropertyList = new JSONArray();
-                for (int i = 0; i < PropertyList_ori.size(); i++) {
-                    JSONObject Property = PropertyList_ori.getJSONObject(i);
-                    String PropertyName = Property.getString("PropertyName");
-                    if (PropertyName.equals("general_query")) {
-                    } else {
-                        PropertyList.add(Property);
-                    }
-                }
-                sceneJSON.put("PropertyList", PropertyList);
-                FastJsonUtil.Set_JavaObject(sceneJSON, sceneObject);
-                Repository.sceneJSON = sceneJSON;
-            }
-            Repository.sceneObject = sceneObject;
-            AnalysisApiJsonUtil.analysisMain(Repository);
-            List<List<SceneProperty>> spListList = CalculateApiJsonUtil.calculateProperty(Repository);
-            result.put("Result", "success");
-            return result;
-        } catch (ExceptionWrapper e) {
-            result.put("Result", "failure");
-            result.put("ErrorCode", "1");
-            result.put("Message", e.getMessageArray());
-            return result;
-        } catch (Exception e) {
-            String message = LogUtil.GetExceptionStackTrace(e);
-            result.put("Result", "failure");
-            result.put("ErrorCode", "2");
-            result.put("Message", message);
-            return result;
-        }
-    }
 
     // 确保将item加入result中
     private static void add(List<SceneProperty> result, SceneProperty item) {
@@ -81,7 +40,7 @@ public class CheckUtil {
     }
 
     public static List<SceneProperty> getPropertyBefore(RepositoryBase Repository, SceneProperty sceneProperty) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
         // 往上追溯到根节点，其中query类型的都加入result中
         SceneProperty parentTmp = sceneProperty;
         while (true) {
@@ -124,18 +83,6 @@ public class CheckUtil {
     // propertyValueType是query、deamon
     private static void getPropertyBefore_query(RepositoryBase Repository, SceneProperty sceneProperty, List<SceneProperty> result) throws Exception {
         JSONObject sql_json = JSON.parseObject(sceneProperty.query_sql);
-        // Map存储引用项涉及哪些列
-        String requireSchema = null;
-        boolean requireSingleValueSet = false;
-        if (sceneProperty.propertyValueType.equals("query")) {
-            requireSchema = sceneProperty.propertyValueSchema;
-        }
-        List<ExceptionItem> errorList = new CopyOnWriteArrayList<ExceptionItem>();
-        ExamineUtil.check_sql(Repository, sceneProperty, sceneProperty.propertyValueType, requireSchema, requireSingleValueSet, false, false,
-                sql_json, errorList);
-        if (errorList.size() > 0) {
-            throw new ExceptionWrapper(errorList);
-        }
 
         Map<String, Map<String, Boolean>> refList = new ConcurrentHashMap<String, Map<String, Boolean>>();
         query(sql_json, refList);
@@ -551,8 +498,8 @@ public class CheckUtil {
                         Object ReturnColumns = sql_json.get("ReturnColumns");
                         {
                             JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                            for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                                String column = (String) ReturnColumnsArray.get(i);
+                            for (Object o : ReturnColumnsArray) {
+                                String column = (String) o;
                                 columnMap.put(column, true);
                             }
                         }
@@ -562,8 +509,8 @@ public class CheckUtil {
                     Object ReturnColumns = sql_json.get("GroupBy");
                     {
                         JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                        for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                            String column = (String) ReturnColumnsArray.get(i);
+                        for (Object o : ReturnColumnsArray) {
+                            String column = (String) o;
                             columnMap.put(column, true);
                         }
                     }
@@ -572,8 +519,8 @@ public class CheckUtil {
                     Object ReturnColumns = sql_json.get("OrderBy");
                     {
                         JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                        for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                            JSONObject columnWrapper = (JSONObject) ReturnColumnsArray.get(i);
+                        for (Object o : ReturnColumnsArray) {
+                            JSONObject columnWrapper = (JSONObject) o;
                             Object ColumnObject = columnWrapper.get("Column");
                             String column = (String) ColumnObject;
                             columnMap.put(column, true);
@@ -617,8 +564,8 @@ public class CheckUtil {
             String LogicOperatorString = (LogicOperator).toString();
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
-                for (int i = 0; i < Criterias.size(); i++) {
-                    JSONObject CriteriaObjectInner = (JSONObject) Criterias.get(i);
+                for (Object criteria : Criterias) {
+                    JSONObject CriteriaObjectInner = (JSONObject) criteria;
                     parseCriteriaColumn(CriteriaObjectInner, columnMap);
                 }
             } else if (LogicOperatorString.equals("not")) {
@@ -638,8 +585,8 @@ public class CheckUtil {
             String LogicOperatorString = (LogicOperator).toString();
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
-                for (int i = 0; i < Criterias.size(); i++) {
-                    JSONObject CriteriaObjectInner = (JSONObject) Criterias.get(i);
+                for (Object criteria : Criterias) {
+                    JSONObject CriteriaObjectInner = (JSONObject) criteria;
                     parseCriteria(CriteriaObjectInner, result);
                 }
             } else if (LogicOperatorString.equals("not")) {
@@ -699,9 +646,7 @@ public class CheckUtil {
             String Source = SetDesc.getString("Source");
             if (Source.equals("ref")) {
                 String refString = (SetDesc.get("ref")).toString();
-                if (!result.containsKey(refString)) {
-                    result.put(refString, new ConcurrentHashMap<String, Boolean>());
-                }
+                result.put(refString, new ConcurrentHashMap<String, Boolean>());
                 Map<String, Boolean> columnMapTmp = result.get(refString);
                 for (String tmp : columnMap.keySet()) {
                     columnMapTmp.put(tmp, true);
@@ -727,8 +672,7 @@ public class CheckUtil {
                 children.add(Set1);
                 children.add(Set2);
             }
-            for (int i = 0; i < children.size(); i++) {
-                Object child = children.get(i);
+            for (Object child : children) {
                 if (child instanceof JSONObject) {
                     JSONObject TargetInner = (JSONObject) child;
                     Map<String, Map<String, Boolean>> resultInner = parseTarget(TargetInner, columnMap);

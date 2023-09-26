@@ -37,9 +37,9 @@ public class SceneDataSet {
     public void init(boolean isSingleValueSet, boolean rowChange, String path) {
         this.isSingleValueSet = isSingleValueSet;
         if (this.isSingleValueSet) {
-            this.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
+            this.singleValueSet = new CopyOnWriteArrayList<>();
         } else {
-            this.set = new CopyOnWriteArrayList<SceneDataObject>();
+            this.set = new CopyOnWriteArrayList<>();
         }
 
         this.setRowChange(rowChange);
@@ -55,8 +55,7 @@ public class SceneDataSet {
     }
 
     public Map<String, Boolean> getColChange() {
-        Map<String, Boolean> result = this.change.colChangeMap;
-        return result;
+        return this.change.colChangeMap;
     }
 
     public void setColChange(String col) {
@@ -74,8 +73,7 @@ public class SceneDataSet {
     }
 
     public JSONArray toJSON(int depth) {
-        JSONArray result = this.toJSON(depth, false);
-        return result;
+        return this.toJSON(depth, false);
     }
 
     public JSONArray toJSON(int depth, boolean with_change) {

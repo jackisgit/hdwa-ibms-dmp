@@ -3,7 +3,6 @@ package com.redxun.dmp.entity.repository;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.entity.scene.*;
 import com.redxun.dmp.utils.RepositoryDependency;
-import com.redxun.dmp.utils.WalkerList;
 import lombok.Data;
 
 import java.util.List;
@@ -17,9 +16,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 @Data
 public class RepositoryBase {
-
-    public boolean check_Criteria_useless_item = false;// expression quote trend curve
-
 
     /**
      * <p>接口数据--全量接口json</p>
@@ -94,33 +90,24 @@ public class RepositoryBase {
      */
     public Map<SceneProperty, List<SceneProperty>> beforeDic = new ConcurrentHashMap<>(16);
 
+    /**
+     * <p>查询后的结果数据</p>
+     */
+    public SceneDataObject objectData;
 
     // TODO: 2023/8/2 无用后期考虑删除 
-    public Map<SceneDataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<SceneDataValue, List<String>>();
-
-
-    public Map<SceneProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<SceneProperty, Map<String, Boolean>>();
-    public Map<SceneProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<SceneProperty, Map<String, Boolean>>();
-    public Map<SceneProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<SceneProperty, WalkerWrapper>();
-    public Map<SceneProperty, WalkerList> p2walker2 = new ConcurrentHashMap<SceneProperty, WalkerList>();
-
-    // 结果数据
-    public SceneDataObject objectData;
-    public Map<String, SceneDataValue> base_value = new ConcurrentHashMap<String, SceneDataValue>();
-
-
+    public Map<SceneDataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<>(16);
+    public Map<SceneProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
+    public Map<SceneProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);
+    public Map<SceneProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<>(16);
+    public Map<String, SceneDataValue> base_value = new ConcurrentHashMap<>(16);
     public RepositoryDependency dependency = new RepositoryDependency();
 
-    public WaitComputeQueue WaitCompute = new WaitComputeQueue();
 
     public RepositoryBase() {
     }
 
     public ConcurrentHashMap<SceneDataPrimitive, String> sdv2point() {
-        return new ConcurrentHashMap<>(16);
-    }
-
-    public ConcurrentHashMap<SceneDataPrimitive, String> sdv2set() {
         return new ConcurrentHashMap<>(16);
     }
 

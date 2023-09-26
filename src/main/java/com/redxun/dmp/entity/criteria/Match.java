@@ -3,8 +3,8 @@ package com.redxun.dmp.entity.criteria;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.entity.scene.SceneDataObject;
 import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.utils.DataUtil;
 import com.redxun.dmp.utils.MatchUtil;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 
 import java.util.HashSet;
 import java.util.List;
@@ -40,7 +40,7 @@ public class Match {
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.value_prim.value));
                 }
             }
 
@@ -172,7 +172,7 @@ public class Match {
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
                     Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (this.value.contains(itemValue)) {
                         result = false;
                         break;
@@ -210,7 +210,7 @@ public class Match {
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.value_prim.value));
                 }
             }
 
@@ -253,7 +253,7 @@ public class Match {
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
                     Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (!this.value.contains(itemValue)) {
                         result = false;
                         break;
@@ -292,7 +292,7 @@ public class Match {
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
                     Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (this.value.contains(itemValue)) {
                         result = true;
                         break;
@@ -330,7 +330,7 @@ public class Match {
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
                 for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.value_prim.value));
                 }
             }
 
