@@ -8788,20 +8788,20 @@
 														"PropertyValueType": "static"
 													},
 													{
-														"filter_rule": "",
-														"PropertyName": "清单",
-														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SELTCC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"lightLocate\": {\r\n      \"in\": [\r\n        \"4\",\r\n        \"5\",\r\n        \"6\"\r\n      ]\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
-														"offset_level": "0",
-														"query_attached": [
-															{
-																"PropertyName": "ibmsSceneCode",
-																"allow_pass": "1",
-																"query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
-																"offset_level": "0",
-																"query_attached": [
-																],
-																"read_level": "1",
+                                                      "filter_rule": "",
+                                                      "PropertyName": "清单",
+                                                      "allow_pass": "1",
+                                                      "query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"BDNTLP\"\r\n  },\r\n  \"Criteria\": {\r\n   \r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+                                                      "offset_level": "0",
+                                                      "query_attached": [
+                                                        {
+                                                          "PropertyName": "ibmsSceneCode",
+                                                          "allow_pass": "1",
+                                                          "query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
+                                                          "offset_level": "0",
+                                                          "query_attached": [
+                                                          ],
+                                                          "read_level": "1",
 																"static_array": [
 																],
 																"PropertyValueSchema": "string",
@@ -8830,19 +8830,19 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "query"
 													},
-													{
-														"PropertyName": "字典编码",
-														"static_value": "SELTCC",
-														"allow_pass": "1",
-														"query_sql": "",
-														"offset_level": "0",
-														"query_attached": [
-														],
-														"read_level": "1",
-														"static_array": [
-														],
-														"PropertyValueSchema": "string",
-														"PropertyVisible": false,
+                                                  {
+                                                    "PropertyName": "字典编码",
+                                                    "static_value": "BDNTLP",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                    ],
+                                                    "read_level": "1",
+                                                    "static_array": [
+                                                    ],
+                                                    "PropertyValueSchema": "string",
+                                                    "PropertyVisible": false,
 														"PropertyValueType": "static"
 													}
 												]
@@ -8879,21 +8879,21 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "static"
 													},
-													{
-														"filter_rule": "",
-														"PropertyName": "清单",
-														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"SELTCU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhaominghuilu'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
-														"offset_level": "0",
-														"query_attached": [
-															{
-																"PropertyName": "ibmsSceneCode",
-																"allow_pass": "1",
-																"query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
-																"offset_level": "0",
-																"query_attached": [
-																],
-																"read_level": "1",
+                                                  {
+                                                    "filter_rule": "",
+                                                    "PropertyName": "清单",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"NTCU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhaominghuilu'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                      {
+                                                        "PropertyName": "ibmsSceneCode",
+                                                        "allow_pass": "1",
+                                                        "query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
+                                                        "offset_level": "0",
+                                                        "query_attached": [
+                                                        ],
+                                                        "read_level": "1",
 																"static_array": [
 																],
 																"PropertyValueSchema": "string",
@@ -8922,20 +8922,20 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "query"
 													},
-													{
-														"filter_rule": "",
-														"PropertyName": "字典编码",
-														"static_value": "SELTCU",
-														"allow_pass": "1",
-														"query_sql": "",
-														"offset_level": "0",
-														"query_attached": [
-														],
-														"read_level": "1",
-														"static_array": [
-														],
-														"PropertyValueSchema": "string",
-														"PropertyVisible": false,
+                                                  {
+                                                    "filter_rule": "",
+                                                    "PropertyName": "字典编码",
+                                                    "static_value": "NTCU",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                    ],
+                                                    "read_level": "1",
+                                                    "static_array": [
+                                                    ],
+                                                    "PropertyValueSchema": "string",
+                                                    "PropertyVisible": false,
 														"PropertyValueType": "static"
 													}
 												]
@@ -9277,21 +9277,21 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "static"
 													},
-													{
-														"filter_rule": "",
-														"PropertyName": "清单",
-														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"SELTCC\"\r\n  },\r\n  \"Criteria\": {\r\n    \"lightLocate\": {\r\n      \"in\": [\r\n        \"1\",\r\n        \"2\",\r\n        \"3\"\r\n      ]\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
-														"offset_level": "0",
-														"query_attached": [
-															{
-																"PropertyName": "ibmsSceneCode",
-																"allow_pass": "1",
-																"query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
-																"offset_level": "0",
-																"query_attached": [
-																],
-																"read_level": "1",
+                                                  {
+                                                    "filter_rule": "",
+                                                    "PropertyName": "清单",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"objType\": \"equipment\",\r\n    \"classCode\": \"PSPLLP\"\r\n  },\r\n  \"Criteria\": {\r\n     \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                      {
+                                                        "PropertyName": "ibmsSceneCode",
+                                                        "allow_pass": "1",
+                                                        "query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
+                                                        "offset_level": "0",
+                                                        "query_attached": [
+                                                        ],
+                                                        "read_level": "1",
 																"static_array": [
 																],
 																"PropertyValueSchema": "string",
@@ -9320,19 +9320,19 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "query"
 													},
-													{
-														"PropertyName": "字典编码",
-														"static_value": "SELTCC",
-														"allow_pass": "1",
-														"query_sql": "",
-														"offset_level": "0",
-														"query_attached": [
-														],
-														"read_level": "1",
-														"static_array": [
-														],
-														"PropertyValueSchema": "string",
-														"PropertyVisible": false,
+                                                  {
+                                                    "PropertyName": "字典编码",
+                                                    "static_value": "PSPLLP",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                    ],
+                                                    "read_level": "1",
+                                                    "static_array": [
+                                                    ],
+                                                    "PropertyValueSchema": "string",
+                                                    "PropertyVisible": false,
 														"PropertyValueType": "static"
 													}
 												]
@@ -9369,21 +9369,21 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "static"
 													},
-													{
-														"filter_rule": "",
-														"PropertyName": "清单",
-														"allow_pass": "1",
-														"query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"SELTCU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhaominghuilu'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
-														"offset_level": "0",
-														"query_attached": [
-															{
-																"PropertyName": "ibmsSceneCode",
-																"allow_pass": "1",
-																"query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
-																"offset_level": "0",
-																"query_attached": [
-																],
-																"read_level": "1",
+                                                  {
+                                                    "filter_rule": "",
+                                                    "PropertyName": "清单",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "{\r\n  \"QueryType\": \"select\",\r\n  \"Target\": {\r\n    \"Source\": \"rwd\",\r\n    \"rwd\": \"object\",\r\n    \"classCode\": \"PLCU\"\r\n  },\r\n  \"Criteria\": {\r\n    \"id\": {\r\n      \"in\": {\r\n        \"QueryType\": \"select\",\r\n        \"Target\": {\r\n          \"Source\": \"rwd\",\r\n          \"rwd\": \"relation\",\r\n          \"graphCode\": \"MechCtrl\",\r\n          \"relCode\": \"EqCtrl\"\r\n        },\r\n        \"UniqueReturnColumn\": \"objFrom\",\r\n        \"Criteria\": {\r\n          \"objTo\": {\r\n            \"in\": {\r\n              \"QueryType\": \"select\",\r\n              \"UniqueReturnColumn\": \"id\",\r\n              \"Target\": {\r\n                \"Source\": \"ref\",\r\n                \"ref\": \"ancestor_2'id=zhaominghuilu'清单\"\r\n              },\r\n              \"Criteria\": {}\r\n            }\r\n          }\r\n        }\r\n      }\r\n    },\r\n    \"valid\": 1,\r\n    \"grouping\": {\r\n      \"ne\": 2\r\n    }\r\n  }\r\n}",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                      {
+                                                        "PropertyName": "ibmsSceneCode",
+                                                        "allow_pass": "1",
+                                                        "query_sql": "{\n\t\"QueryType\":\"quote\",\n\t\"Criteria\":{\n\t\t\"quote\":{\"ref\":\"ancestor_5'id\"}\n\t}\n}\n",
+                                                        "offset_level": "0",
+                                                        "query_attached": [
+                                                        ],
+                                                        "read_level": "1",
 																"static_array": [
 																],
 																"PropertyValueSchema": "string",
@@ -9412,20 +9412,20 @@
 														"PropertyVisible": false,
 														"PropertyValueType": "query"
 													},
-													{
-														"filter_rule": "",
-														"PropertyName": "字典编码",
-														"static_value": "SELTCU",
-														"allow_pass": "1",
-														"query_sql": "",
-														"offset_level": "0",
-														"query_attached": [
-														],
-														"read_level": "1",
-														"static_array": [
-														],
-														"PropertyValueSchema": "string",
-														"PropertyVisible": false,
+                                                  {
+                                                    "filter_rule": "",
+                                                    "PropertyName": "字典编码",
+                                                    "static_value": "PLCU",
+                                                    "allow_pass": "1",
+                                                    "query_sql": "",
+                                                    "offset_level": "0",
+                                                    "query_attached": [
+                                                    ],
+                                                    "read_level": "1",
+                                                    "static_array": [
+                                                    ],
+                                                    "PropertyValueSchema": "string",
+                                                    "PropertyVisible": false,
 														"PropertyValueType": "static"
 													}
 												]
