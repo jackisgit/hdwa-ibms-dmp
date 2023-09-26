@@ -248,20 +248,21 @@ public class ObjectDataService {
         return null;
     }
 
+
     /**
-     * 查询对象数据 Feign
+     * 查询对象数据，查询一条
      *
      * @param param
      * @return
      */
-    public Map<String, Object> listObjectDataFeign(ObjectParam param) {
+    public JSONObject getObjectData(ObjectParam param) {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
             QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
-            return pathApiService.queryRwd(sqlJson);
+            return pathApiService.getQueryRwdOne(sqlJson);
         } catch (Exception e) {
-            log.error("listObjectDataFeign查询对象数据出现参数:{},异常:{},", JSON.toJSONString(param), ExceptionUtils.getStackTrace(e));
+            log.error("查询对象数据出现异常，查询一条:{}", e);
         }
         return null;
     }

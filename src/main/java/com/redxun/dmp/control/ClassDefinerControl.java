@@ -67,11 +67,11 @@ public class ClassDefinerControl {
     @PostMapping("/getClassDefinerByCodeFeign")
     public Object getClassDefinerByCodeFeign(@RequestBody ClassDefinerParam param) {
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
 
         if (StringUtils.isEmpty(param.getClassCode())) {
-            return R.failed(BaseDecConstant.CLASS_CODE + "：属性不存在");
+            return R.failed(BaseDecConstant.CLASS_CODE + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
 
         //参数

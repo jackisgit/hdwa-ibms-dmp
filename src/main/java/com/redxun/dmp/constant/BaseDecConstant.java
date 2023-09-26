@@ -36,6 +36,43 @@ public class BaseDecConstant {
      */
     public static final String MECH_CTRL = "MechCtrl";
 
+    /**
+     * EqCtrl string
+     */
+    public static final String EQ_CTRL = "EqCtrl";
+
+    /**
+     * 所属控制模块对象 string
+     */
+    public static final String OWNING_CONTROL_MODULE_OBJECT = "所属控制模块对象";
+
+    /**
+     * 所属配电箱对象 string
+     */
+    public static final String OWNING_POWER_DISTRIBUTION_BOX_OBJECTS = "所属配电箱对象";
+
+
+    /**
+     * 属性不存在 string
+     */
+    public static final String ATTRIBUTE_NOT_PRESENT = "：属性不存在";
+
+    /**
+     * 参数不能为空 string
+     */
+    public static final String THE_PARAMETER_CANNOT_BE_NULL = "：参数不能为空";
+
+    /**
+     * 参数不能为空jsonObject string
+     */
+    public static final String THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT = "：参数不能为空jsonObject";
+
+
+    /**
+     * EqNormal string
+     */
+    public static final String EQ_NORMAL = "EqNormal";
+
 
     /**
      * MechPower string

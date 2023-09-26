@@ -72,6 +72,22 @@ public class PathApiService {
         return result;
     }
 
+    /**
+     * sql查询物理世界，一条数据
+     *
+     * @param queryJson
+     * @return
+     */
+    public JSONObject getQueryRwdOne(JSONObject queryJson) throws Exception {
+        Object queryResult = query(queryJson);
+        JSONArray data = (JSONArray) queryResult;
+        if (data != null && data.size() > 0) {
+            return (JSONObject) data.get(0);
+        } else {
+            return null;
+        }
+    }
+
 
     /**
      * sql查询

@@ -55,10 +55,10 @@ public class PointDefinerControl {
     @RequestMapping("/listPointDefinerFeign")
     public Object listPointDefinerFeign(@RequestBody PointDefinerParam param) {
         if (StringUtils.isEmpty(param.getProjectId())) {
-            return R.failed(BaseDecConstant.PROJECT_ID + "：属性不存在");
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
         if (param.getCondition().size() == 0) {
-            return R.failed(BaseDecConstant.CONDITION + "：参数不能为空jsonObject");
+            return R.failed(BaseDecConstant.CONDITION + BaseDecConstant.THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT);
         }
         return pointDefinerService.listPointDefiner(param);
     }
