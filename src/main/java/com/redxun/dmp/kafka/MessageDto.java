@@ -1,9 +1,6 @@
 package com.redxun.dmp.kafka;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
-
-import javax.validation.constraints.NotBlank;
 
 
 /**
@@ -14,11 +11,14 @@ import javax.validation.constraints.NotBlank;
 @Data
 public class MessageDto {
 
-    @NotBlank(message = "主题不可为空")
-    @ApiModelProperty(value = "主题", required = true)
+    /**
+     * topic
+     */
     private String topic;
 
-    @ApiModelProperty(value = "消息内容", required = true)
+    /**
+     * 消息内容
+     */
     private String message;
 
     /**

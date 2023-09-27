@@ -47,14 +47,14 @@ public class KafkaConsumer {
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
         Runnable task = () -> {
             //下载数据到redis
-            boolean flag = fuseDataAndInterfaceService.downLoadData(new InterfaceParam(msg.getGroupCode(), msg.getProjectId()));
+            boolean flag = fuseDataAndInterfaceService.downLoadData(new InterfaceParam(BaseDecConstant.WD, msg.getProjectId()));
             //下载操作没有异常才进行重新计算
             if (flag) {
                 log.warn(msg.getProjectId() + "=======通知所有节点刷新数据");
                 MessageDto messageDto = new MessageDto();
                 messageDto.setTopic(dmpTodmpTopic);
                 messageDto.setProjectId(msg.getProjectId());
-                messageDto.setGroupCode(msg.getGroupCode());
+                messageDto.setGroupCode(BaseDecConstant.WD);
                 messageDto.setMessage("重新计算接口数据");
                 kafkaProducer.sendMessage(messageDto);
             }
