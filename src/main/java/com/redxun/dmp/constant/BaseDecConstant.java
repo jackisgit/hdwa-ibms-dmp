@@ -586,9 +586,27 @@ public class BaseDecConstant {
      */
     public static final Map<String, JSONArray> POINT_DEF = new HashMap<>(16);
 
+    /**
+     * 公共照明回路classCode集合
+     */
+    public static final List<String> PUBLIC_LIGHTING_TYPE = new ArrayList<>();
+
+    /**
+     * 夜景照明回路classCode集合
+     */
+    public static final List<String> NOCTURNE_LIGHTING_TYPE = new ArrayList<>();
+
     static {
         ADD_ATTRIBUTE.add("Eq2Sp");
         ADD_ATTRIBUTE.add("Sy2Eq");
+
+        PUBLIC_LIGHTING_TYPE.add("PSPLLP");
+        PUBLIC_LIGHTING_TYPE.add("PKPLLP");
+        PUBLIC_LIGHTING_TYPE.add("GSPLLP");
+
+        NOCTURNE_LIGHTING_TYPE.add("BDNTLP");
+        NOCTURNE_LIGHTING_TYPE.add("LSNTLP");
+        NOCTURNE_LIGHTING_TYPE.add("SPNTLP");
     }
 
     static {

@@ -38,6 +38,13 @@ public class ObjectParam {
      */
     private JSONObject condition = new JSONObject();
 
+    /**
+     * type
+     * 0 ggzm
+     * 1 yjzm
+     */
+    private String type;
+
     public ObjectParam(String groupCode, String projectId) {
         this.groupCode = groupCode;
         this.projectId = projectId;
