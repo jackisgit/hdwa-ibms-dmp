@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -232,6 +233,47 @@ public class ObjectDataControl {
 
             jsonArray.add(lightingCircuit);
         }
+
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+
+    /**
+     * 根据类型查询所有照明回路数据
+     * 0公共照明 1夜景照明
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/listLightingCircuitByTypeFeign")
+    public Object listLightingCircuitByTypeFeign(@RequestBody ObjectParam param) {
+        if (StringUtils.isEmpty(param.getProjectId())) {
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
+        }
+        if (StringUtils.isEmpty(param.getType())) {
+            return R.failed(BaseDecConstant.TYPE + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
+        }
+        List<String> listClassCode;
+        if (param.getType().equals("1")) {
+            listClassCode = BaseDecConstant.PUBLIC_LIGHTING_TYPE;
+        } else if (param.getType().equals("2")) {
+            listClassCode = BaseDecConstant.NOCTURNE_LIGHTING_TYPE;
+        } else {
+            return R.failed(BaseDecConstant.TYPE + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
+        }
+        JSONArray jsonArray = new JSONArray();
+        listClassCode.forEach(o -> {
+            JSONObject criteria = new JSONObject();
+            criteria.put(BaseDecConstant.CLASS_CODE, o);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONArray data = (JSONArray) objectDataService.listObjectData(param).get(BaseDecConstant.DATA);
+            if (data.size() > 0) {
+                jsonArray.addAll(data);
+            }
+        });
 
         Map<String, Object> map = new HashMap<>(16);
         map.put(BaseDecConstant.DATA, jsonArray);

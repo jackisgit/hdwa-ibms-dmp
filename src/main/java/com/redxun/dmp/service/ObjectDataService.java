@@ -245,7 +245,7 @@ public class ObjectDataService {
         } catch (Exception e) {
             log.error("查询对象数据出现异常:{}", ExceptionUtils.getStackTrace(e));
         }
-        return null;
+        return new HashMap<>();
     }
 
 
@@ -262,7 +262,7 @@ public class ObjectDataService {
             QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.getQueryRwdOne(sqlJson);
         } catch (Exception e) {
-            log.error("查询对象数据出现异常，查询一条:{}", e);
+            log.error("查询对象数据出现异常，查询一条", e);
         }
         return null;
     }
