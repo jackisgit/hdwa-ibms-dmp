@@ -10,7 +10,7 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
 import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.feign.DonstructionClient;
-import com.redxun.dmp.utils.QueryJSONConvert;
+import com.redxun.dmp.utils.QueryConvert;
 import com.redxun.dmp.utils.fresh.ExcelDisposeUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -165,7 +165,7 @@ public class RelationService {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
-            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("查询关系数据异常", e);
@@ -184,7 +184,7 @@ public class RelationService {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
-            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.RELATION);
             return pathApiService.getQueryRwdOne(sqlJson);
         } catch (Exception e) {
             log.error("查询关系数据，只查询一条", e);

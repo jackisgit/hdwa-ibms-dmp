@@ -19,7 +19,7 @@ import java.util.Map;
  */
 @RequestMapping("/interfaceAndMerge")
 @RestController
-public class DynamicInterfaceAndMergeDataControl {
+public class InterfaceAndMergeControl {
 
     @Autowired
     private DynamicInterfaceAndMergeDataService dynamicInterfaceAndMergeDataService;

@@ -70,7 +70,7 @@ public class ValueObjectUtil {
         return result;
     }
 
-    public static boolean stringcompare(String operator, ValueObject b) {
+    public static boolean stringCompare(String operator, ValueObject b) {
         if (operator.equals("==")) {
             return b.stringValue == null;
         } else if (operator.equals("!=")) {
@@ -79,7 +79,7 @@ public class ValueObjectUtil {
         return true;
     }
 
-    public static boolean stringcompare(String operator, ValueObject a, ValueObject b) {
+    public static boolean stringCompare(String operator, ValueObject a, ValueObject b) {
         if (a.is_null() && b.is_null()) {
             return operator.equals("==");
         } else if (a.is_null()) {
@@ -143,7 +143,7 @@ public class ValueObjectUtil {
                 case ">=":
                     return a.intValue >= b.intValue;
                 case "==":
-                    return a.intValue == b.intValue;
+                    return Objects.equals(a.intValue, b.intValue);
                 case "!=":
                     return !Objects.equals(a.intValue, b.intValue);
             }

@@ -287,7 +287,7 @@ public class CalculateApiJsonUtil {
                     }
                 } else {
                     sv.value_prim = new SceneDataPrimitive();
-                    sv.value_prim.value = QueryUtil.parse_static(sceneProperty.propertyValueSchema, sceneProperty.static_value);
+                    sv.value_prim.value = QueryUtil.parseStatic(sceneProperty.propertyValueSchema, sceneProperty.static_value);
                     sv.value_prim.change = false;
                     sv.finish = true;
                 }

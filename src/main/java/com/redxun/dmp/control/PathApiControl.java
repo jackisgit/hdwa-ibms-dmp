@@ -31,7 +31,6 @@ public class PathApiControl {
      */
     @PostMapping(path = {"/post"})
     public Object post(@RequestBody PathApiParam param) {
-        //return JSONObject.toJSONString(pathApiService.post(projectId, path), SerializerFeature.WriteMapNullValue);
         JSONObject jsonObject = new JSONObject();
         jsonObject.put(BaseDecConstant.DATA, pathApiService.post(param));
         return jsonObject;

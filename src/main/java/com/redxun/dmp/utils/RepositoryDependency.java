@@ -48,7 +48,7 @@ public class RepositoryDependency {
     }
 
     public void membership_add(SceneDataObject arrayItemTmp, SceneDataObject sod) {
-        this.sdv2Children.putIfAbsent(arrayItemTmp, new ConcurrentHashMap<SceneDataObject, Boolean>());
+        this.sdv2Children.putIfAbsent(arrayItemTmp, new ConcurrentHashMap<>());
         this.sdv2Children.get(arrayItemTmp).put(sod, true);
         this.sdv2Father.put(sod, arrayItemTmp);
     }

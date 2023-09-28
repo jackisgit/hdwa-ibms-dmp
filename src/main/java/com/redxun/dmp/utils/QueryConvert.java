@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 2023/7/24
  * 查询语句转换类
  */
-public class QueryJSONConvert {
+public class QueryConvert {
 
     /**
      * 解析查询条件
@@ -23,7 +23,7 @@ public class QueryJSONConvert {
      */
     public static void parseQuery(JSONObject param, JSONObject queryJson, String type) {
         JSONObject criteria = new JSONObject((Map<String, Object>) param.get(BaseDecConstant.CRITERIA_2));
-        QueryJSONConvert.Parse_criteria(criteria, queryJson, type);
+        QueryConvert.parseCriteria(criteria, queryJson, type);
         if (param.containsKey("onlyCount") && param.get("onlyCount").equals(true)) {
             JSONObject aggregation = new JSONObject();
             aggregation.put("Function", "count");
@@ -62,8 +62,7 @@ public class QueryJSONConvert {
                     columnMap.put(column, true);
                 }
                 //默认显示的字段
-                String[] needs = {"id", "name", "localId", "localName", "projectId", "classCode", "objType", "valid", "createTime", "createApp",
-                        "updateTime", "updateApp", "grouping", "virtualInfoCodes"};
+                String[] needs = {"id", "name", "localId", "localName", "projectId", "classCode", "objType", "valid", "grouping"};
                 for (String need : needs) {
                     if (!columnMap.containsKey(need)) {
                         withColumns.add(need);
@@ -74,14 +73,21 @@ public class QueryJSONConvert {
         }
     }
 
-    public static void Parse_criteria(JSONObject criteriaFrom, JSONObject sdk_query_json, String type) {
+    /**
+     * 解析查询条件
+     *
+     * @param criteriaFrom
+     * @param sdk_query_json
+     * @param type
+     */
+    public static void parseCriteria(JSONObject criteriaFrom, JSONObject sdk_query_json, String type) {
         JSONObject Target = new JSONObject();
         JSONArray Criterias = new JSONArray();
         JSONObject criteriaLeft = new JSONObject();
         if (type.equals("relation_object")) {
             JSONObject relationFrom = (JSONObject) criteriaFrom.get("objectCriteria");
             JSONObject sdk_query_json1 = new JSONObject();
-            Parse_criteria(relationFrom, sdk_query_json1, "object");
+            parseCriteria(relationFrom, sdk_query_json1, "object");
 
             String graphCode = criteriaFrom.getString("graphCode");
             String relCode = criteriaFrom.getString("relCode");
@@ -104,7 +110,7 @@ public class QueryJSONConvert {
 
             JSONObject sdk_query_json_in = new JSONObject();
             sdk_query_json_in.put("Target", Target);
-            JSONObject OtherCriteria = Parse_crieria_inner(criteriaLeft);
+            JSONObject OtherCriteria = parseCriteriaInner(criteriaLeft);
             if (criteriaLeft.containsKey("objFrom")) {
                 sdk_query_json_in.put("UniqueReturnColumn", "objTo");
             } else {
@@ -219,12 +225,12 @@ public class QueryJSONConvert {
                 }
                 if (criteriaFrom.containsKey("relationFrom")) {
                     JSONObject relationFrom = (JSONObject) criteriaFrom.get("relationFrom");
-                    JSONObject CriteriaInner = Parse_relation(relationFrom, true);
+                    JSONObject CriteriaInner = parseRelation(relationFrom, true);
                     Criterias.add(CriteriaInner);
                 }
                 if (criteriaFrom.containsKey("relationTo")) {
                     JSONObject relationFrom = (JSONObject) criteriaFrom.get("relationTo");
-                    JSONObject CriteriaInner = Parse_relation(relationFrom, false);
+                    JSONObject CriteriaInner = parseRelation(relationFrom, false);
                     Criterias.add(CriteriaInner);
                 }
 
@@ -257,7 +263,7 @@ public class QueryJSONConvert {
         }
         sdk_query_json.put("Target", Target);
 
-        JSONObject OtherCriteria = Parse_crieria_inner(criteriaLeft);
+        JSONObject OtherCriteria = parseCriteriaInner(criteriaLeft);
 
         JSONObject Criteria;
         if (Criterias.size() > 0) {
@@ -272,7 +278,14 @@ public class QueryJSONConvert {
         sdk_query_json.put("QueryType", "select");
     }
 
-    public static JSONObject Parse_relation(JSONObject relationFrom, boolean isFrom) {
+    /**
+     * 解析查询关系
+     *
+     * @param relationFrom
+     * @param isFrom
+     * @return
+     */
+    public static JSONObject parseRelation(JSONObject relationFrom, boolean isFrom) {
         JSONObject queryInner = new JSONObject();
         queryInner.put("QueryType", "select");
         if (isFrom) {
@@ -305,7 +318,13 @@ public class QueryJSONConvert {
         return result;
     }
 
-    public static JSONObject Parse_crieria_inner(JSONObject criteriaLeft) {
+    /**
+     * 解析表达式
+     *
+     * @param criteriaLeft
+     * @return
+     */
+    public static JSONObject parseCriteriaInner(JSONObject criteriaLeft) {
         JSONObject Criteria = new JSONObject();
         if (criteriaLeft.containsKey("$andornot")) {
             String setOp = (String) criteriaLeft.get("$andornot");
@@ -319,14 +338,14 @@ public class QueryJSONConvert {
                 JSONArray conditions = (JSONArray) criteriaLeft.get("$criterias");
                 for (int i = 0; i < conditions.size(); i++) {
                     JSONObject condition = conditions.getJSONObject(i);
-                    JSONObject resultCriteria = Parse_crieria_inner(condition);
+                    JSONObject resultCriteria = parseCriteriaInner(condition);
                     Criterias.add(resultCriteria);
                 }
                 Criteria.put("Criterias", Criterias);
             } else if (setOp.equals("$not")) {
                 Criteria.put("LogicOperator", "not");
                 JSONObject condition = (JSONObject) criteriaLeft.get("$criteria");
-                JSONObject resultCriteria = Parse_crieria_inner(condition);
+                JSONObject resultCriteria = parseCriteriaInner(condition);
                 Criteria.put("Criteria", resultCriteria);
             }
         } else {

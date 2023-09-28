@@ -12,7 +12,7 @@ import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.FastJsonCompareUtil;
-import com.redxun.dmp.utils.QueryJSONConvert;
+import com.redxun.dmp.utils.QueryConvert;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -208,7 +208,7 @@ public class ClassDefinerService {
                 target.put(BaseDecConstant.SOURCE, BaseDecConstant.RWD);
                 target.put(BaseDecConstant.RWD, BaseDecConstant.CLASS);
                 querySql.put(BaseDecConstant.TARGET, target);
-                querySql.put(BaseDecConstant.CRITERIA, QueryJSONConvert.Parse_crieria_inner(param.getCondition()));
+                querySql.put(BaseDecConstant.CRITERIA, QueryConvert.parseCriteriaInner(param.getCondition()));
                 querySql.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
                 return pathApiService.queryRwd(querySql);
             }

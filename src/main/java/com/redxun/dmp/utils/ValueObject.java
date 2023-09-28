@@ -6,6 +6,7 @@ package com.redxun.dmp.utils;
  * @since 2023/7/24
  */
 public class ValueObject {
+
     public int type;
     public Long intValue;
     public Double doubleValue;
