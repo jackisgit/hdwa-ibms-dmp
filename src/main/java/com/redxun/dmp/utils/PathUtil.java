@@ -17,14 +17,22 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class PathUtil {
 
+    /**
+     * 属性路径
+     *
+     * @param Repository
+     * @param spInner
+     * @return
+     * @throws ExceptionItem
+     */
     public static String getPropertyPath(RepositoryBase Repository, Object spInner) throws ExceptionItem {
         if (spInner == null) {
             return null;
         }
 
         Object parentData = spInner;
-        List<Object> tmpList = new CopyOnWriteArrayList<Object>();
-        List<Integer> tmpIndexList = new CopyOnWriteArrayList<Integer>();
+        List<Object> tmpList = new CopyOnWriteArrayList<>();
+        List<Integer> tmpIndexList = new CopyOnWriteArrayList<>();
         while (true) {
             if (parentData == null) {
                 break;
@@ -75,10 +83,25 @@ public class PathUtil {
         return sb.toString();
     }
 
+    /**
+     * 数据路径
+     *
+     * @param sv
+     * @return
+     * @throws Exception
+     */
     public static String getDataPath(Object sv) throws Exception {
         return getDataPath(sv, new JSONArray());
     }
 
+    /**
+     * 数据路径
+     *
+     * @param sv
+     * @param pathArray
+     * @return
+     * @throws Exception
+     */
     public static String getDataPath(Object sv, JSONArray pathArray) throws Exception {
         List<Object> list = new CopyOnWriteArrayList<Object>();
         {

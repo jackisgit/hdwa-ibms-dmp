@@ -9,7 +9,7 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.feign.DonstructionClient;
-import com.redxun.dmp.utils.QueryJSONConvert;
+import com.redxun.dmp.utils.QueryConvert;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -240,7 +240,7 @@ public class ObjectDataService {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
-            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("查询对象数据出现异常:{}", ExceptionUtils.getStackTrace(e));
@@ -259,7 +259,7 @@ public class ObjectDataService {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
-            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.getQueryRwdOne(sqlJson);
         } catch (Exception e) {
             log.error("查询对象数据出现异常，查询一条", e);

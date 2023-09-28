@@ -40,6 +40,6 @@ public class MessageControl {
         messageDto.setProjectId(messageDto.getProjectId());
         messageDto.setMessage("接口调用-下载最新数据");
         kafkaProducer.sendMessage(messageDto);
-        return R.ok("");
+        return R.ok("ok");
     }
 }

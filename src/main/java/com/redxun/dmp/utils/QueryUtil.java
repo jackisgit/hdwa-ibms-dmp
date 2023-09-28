@@ -24,7 +24,6 @@ import org.antlr.runtime.tree.CommonTreeNodeStream;
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -38,25 +37,40 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 public class QueryUtil {
 
-    public static Object parse_static(String PropertyValueSchema, String static_value) {
+    /**
+     * 解析静态属性
+     *
+     * @param PropertyValueSchema
+     * @param static_value
+     * @return
+     */
+    public static Object parseStatic(String PropertyValueSchema, String static_value) {
         if (static_value == null || static_value.length() == 0) {
             return null;
         }
 
-        if (PropertyValueSchema.equals("string")) {
-            return static_value;
-        } else if (PropertyValueSchema.equals("double")) {
-            return Double.parseDouble(static_value);
-        } else if (PropertyValueSchema.equals("int")) {
-            return Integer.parseInt(static_value);
-        } else if (PropertyValueSchema.equals("boolean")) {
-            return Boolean.parseBoolean(static_value);
+        switch (PropertyValueSchema) {
+            case "string":
+                return static_value;
+            case "double":
+                return Double.parseDouble(static_value);
+            case "int":
+                return Integer.parseInt(static_value);
+            case "boolean":
+                return Boolean.parseBoolean(static_value);
         }
         return null;
     }
 
     /**
-     * @return SceneDataObject List<SceneDataValue> Object
+     * 查询
+     *
+     * @param Repository
+     * @param sv
+     * @param sql_json
+     * @param queryAssist
+     * @return
+     * @throws Exception
      */
     public static Object query(RepositoryBase Repository, SceneDataValue sv, JSONObject sql_json, QueryAssist queryAssist) throws Exception {
         if (sql_json.get("QueryType") != null) {
@@ -259,7 +273,7 @@ public class QueryUtil {
                                 QueryAssist_1.colChangeNeed.put(key, true);
                             }
                         }
-                    } else if (UniqueReturnColumn != null) {
+                    } else {
                         QueryAssist_1.rowChangeNeed = QueryAssist_before.rowChangeNeed;
                         if (QueryAssist_1.rowChangeNeed) {
                             QueryAssist_1.colChangeNeed.put(UniqueReturnColumn, true);
@@ -300,8 +314,7 @@ public class QueryUtil {
                                 String Column = (String) Item.get("Column");
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
-                                if (Function.equals("count")) {
-                                } else {
+                                if (!Function.equals("count")) {
                                     if (QueryAssist_before.colChangeNeed.containsKey(Name)) {
                                         QueryAssist_3.colChangeNeed.put(Column, true);
                                     }
@@ -317,8 +330,7 @@ public class QueryUtil {
                                 String Column = (String) Item.get("Column");
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
-                                if (Function.equals("count")) {
-                                } else {
+                                if (!Function.equals("count")) {
                                     if (QueryAssist_before.colChangeNeed.containsKey(Name)) {
                                         QueryAssist_3.colChangeNeed.put(Column, true);
                                     }
@@ -330,11 +342,9 @@ public class QueryUtil {
                         if (QueryAssist_3.rowChangeNeed) {
                             JSONObject AggregationObject = (JSONObject) Aggregation;
                             {
-                                JSONObject Item = AggregationObject;
-                                String Column = (String) Item.get("Column");
-                                String Function = (String) Item.get("Function");
-                                if (Function.equals("count")) {
-                                } else {
+                                String Column = (String) AggregationObject.get("Column");
+                                String Function = (String) AggregationObject.get("Function");
+                                if (!Function.equals("count")) {
                                     QueryAssist_3.colChangeNeed.put(Column, true);
                                 }
                             }
@@ -345,7 +355,7 @@ public class QueryUtil {
                 // 构造查询条件
                 QueryAssist QueryAssist2Criteria = new QueryAssist();
                 QueryAssist2Criteria.rowChangeNeed = QueryAssist_before.rowChangeNeed;
-                Map<String, Boolean> CriteriaColumns = new ConcurrentHashMap<String, Boolean>();
+                Map<String, Boolean> CriteriaColumns = new ConcurrentHashMap<>();
                 ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
 
                 // 构造备选集合
@@ -381,7 +391,7 @@ public class QueryUtil {
                 }
 
                 // 开始查询
-                result = query_select(targetSet, criteria);
+                result = querySelect(targetSet, criteria);
                 QueryAssist QueryAssist_after = QueryAssist2Criteria;
                 if (Aggregation != null) {
                     result = query_aggregation((SceneDataSet) result, Aggregation, GroupBy);
@@ -437,11 +447,9 @@ public class QueryUtil {
                             QueryAssist_3.rowFactor.merge(QueryAssist_after.rowFactor);
                             JSONObject AggregationObject = (JSONObject) Aggregation;
                             {
-                                JSONObject Item = AggregationObject;
-                                String Column = (String) Item.get("Column");
-                                String Function = (String) Item.get("Function");
-                                if (Function.equals("count")) {
-                                } else {
+                                String Column = (String) AggregationObject.get("Column");
+                                String Function = (String) AggregationObject.get("Function");
+                                if (!Function.equals("count")) {
                                     if (QueryAssist_after.colFactorMap.containsKey(Column)) {
                                         InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
                                         QueryAssist_3.rowFactor.merge(InfluenceFactor);
@@ -453,7 +461,7 @@ public class QueryUtil {
                     QueryAssist_after = QueryAssist_3;
                 }
                 if (OrderBy != null || Limit != null) {
-                    result = query_after1((SceneDataSet) result, OrderBy, Limit);
+                    result = queryAfter1((SceneDataSet) result, OrderBy, Limit);
                     if (OrderBy != null && Limit != null) {
                         if (QueryAssist_2.rowChangeNeed) {
                             QueryAssist_2.rowFactor.merge(QueryAssist_after.rowFactor);
@@ -471,12 +479,11 @@ public class QueryUtil {
                     }
                 }
                 if (ReturnColumns != null || UniqueReturnColumn != null) {
-                    result = query_after2((SceneDataSet) result, ReturnColumns, UniqueReturnColumn);
+                    result = queryAfter2((SceneDataSet) result, ReturnColumns, UniqueReturnColumn);
                     if (ReturnColumns != null) {
                         if (QueryAssist_1.rowChangeNeed) {
                             QueryAssist_1.rowFactor.merge(QueryAssist_after.rowFactor);
-                            for (int i = 0; i < ReturnColumns.size(); i++) {
-                                String Column = ReturnColumns.get(i);
+                            for (String Column : ReturnColumns) {
                                 if (QueryAssist_after.colFactorMap.containsKey(Column)) {
                                     InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
                                     QueryAssist_1.colFactorMap.putIfAbsent(Column, new InfluenceFactor());
@@ -488,9 +495,8 @@ public class QueryUtil {
                         if (QueryAssist_1.rowChangeNeed) {
                             QueryAssist_1.rowFactor.merge(QueryAssist_after.rowFactor);
                             {
-                                String Column = UniqueReturnColumn;
-                                if (QueryAssist_after.colFactorMap.containsKey(Column)) {
-                                    InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
+                                if (QueryAssist_after.colFactorMap.containsKey(UniqueReturnColumn)) {
+                                    InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(UniqueReturnColumn);
                                     QueryAssist_1.rowFactor.merge(InfluenceFactor);
                                 }
                             }
@@ -513,23 +519,18 @@ public class QueryUtil {
         }
     }
 
-    private static Object select_execute(SceneDataSet targetSet, ConditionBase criteria, Object Aggregation, JSONArray GroupBy, JSONArray OrderBy,
-                                         JSONObject Limit, List<String> ReturnColumns, String UniqueReturnColumn, QueryAssist QueryAssist) throws Exception {
-        Object result;
-        result = query_select(targetSet, criteria);
-        if (Aggregation != null) {
-            result = query_aggregation((SceneDataSet) result, Aggregation, GroupBy);
-        }
-        if (OrderBy != null || Limit != null) {
-            result = query_after1((SceneDataSet) result, OrderBy, Limit);
-        }
-        if (ReturnColumns != null || UniqueReturnColumn != null) {
-            result = query_after2((SceneDataSet) result, ReturnColumns, UniqueReturnColumn);
-        }
 
-        return result;
-    }
-
+    /**
+     * 解析查询条件
+     *
+     * @param Repository
+     * @param sv
+     * @param CriteriaObject
+     * @param queryAssist
+     * @param CriteriaColumns
+     * @return
+     * @throws Exception
+     */
     private static ConditionBase parseCriteria(RepositoryBase Repository, SceneDataValue sv, JSONObject CriteriaObject, QueryAssist queryAssist,
                                                Map<String, Boolean> CriteriaColumns) throws Exception {
         ConditionBase criteria;
@@ -787,11 +788,11 @@ public class QueryUtil {
                                     boolean change = false;
                                     JSONObject itemValueInnerJSON = (JSONObject) itemValueInner;
                                     ConditionBase criteria_elemMatch = parseCriteria(Repository, sv, itemValueInnerJSON, new QueryAssist(),
-                                            new ConcurrentHashMap<String, Boolean>());
+                                            new ConcurrentHashMap<>());
                                     if ("array_elemMatch_exist".equals(itemKeyInner)) {
                                         Match.MatchArrayElemMatchExist MatchInner = new Match.MatchArrayElemMatchExist(criteria_elemMatch, change);
                                         matchList.add(MatchInner);
-                                    } else if ("array_elemMatch_all".equals(itemKeyInner)) {
+                                    } else {
                                         Match.MatchArrayElemMatchAll MatchInner = new Match.MatchArrayElemMatchAll(criteria_elemMatch, change);
                                         matchList.add(MatchInner);
                                     }
@@ -811,6 +812,15 @@ public class QueryUtil {
         return criteria;
     }
 
+    /**
+     * 解析引用条件
+     *
+     * @param Repository
+     * @param valueInner
+     * @param sv
+     * @param QueryAssist
+     * @return
+     */
     private static SceneDataPrimitive parseCriteriaRef(RepositoryBase Repository, JSONObject valueInner, SceneDataValue sv, QueryAssist QueryAssist) {
         String refString = (valueInner.get("ref")).toString();
         String[] splits = refString.split("'");
@@ -824,16 +834,19 @@ public class QueryUtil {
                 if (tmp instanceof SceneDataValue) {
                     SceneDataValue tmpData = (SceneDataValue) tmp;
                     tmp = tmpData.parentObjectData;
-                } else if (tmp instanceof SceneDataObject) {
+                } else if (tmp != null) {
                     SceneDataObject tmpData = (SceneDataObject) tmp;
                     tmp = tmpData.parentObjectData != null ? tmpData.parentObjectData : tmpData.parentArrayData;
                 }
                 generate--;
             }
 
-            SceneDataObject parentData = (SceneDataObject) tmp;
+            SceneDataObject parentData = null;
+            if (tmp instanceof SceneDataObject) {
+                parentData = (SceneDataObject) tmp;
+            }
             // 比较值只能是value_object
-            if (parentData.hasColChange(splits[1])) {
+            if (parentData != null && parentData.hasColChange(splits[1])) {
                 change = true;
             }
             index_split = 2;
@@ -861,19 +874,14 @@ public class QueryUtil {
                 }
                 SceneDataValue sv_valid = null;
                 for (SceneDataObject sdb : svInner.value_array.set) {
-                    SceneDataObject sod = (SceneDataObject) sdb;
-                    if (sod.containsKey(propertyName) && propertyValue.equals(sod.get(propertyName).value_prim.value)) {
-                        SceneDataValue svWrapper = new SceneDataValue(null, sod, propertyName, null);
-                        svWrapper.value_object = sod;
+                    if (sdb.containsKey(propertyName) && propertyValue.equals(sdb.get(propertyName).value_prim.value)) {
+                        SceneDataValue svWrapper = new SceneDataValue(null, sdb, propertyName, null);
+                        svWrapper.value_object = sdb;
                         sv_valid = svWrapper;
                     }
                 }
                 last_sdv = svInner;
-                if (sv_valid != null) {
-                    svInner = sv_valid;
-                } else {
-                    svInner = null;
-                }
+                svInner = sv_valid;
             } else {
                 if (last_sdv != null) {
                     if (last_sdv.value_array.getRowChange() || last_sdv.value_array.hasColChange(split)) {
@@ -912,23 +920,18 @@ public class QueryUtil {
             result.setRowChange(false);
             if (isSingleValueSet) {
                 List<SceneDataValue> sdvList = BaseApiUtil.arrayToSdvList((JSONArray) setDesc);
-                result.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
-                for (SceneDataValue sdv : sdvList) {
-                    result.singleValueSet.add(sdv);
-                }
+                result.singleValueSet = new CopyOnWriteArrayList<>();
+                result.singleValueSet.addAll(sdvList);
             } else {
                 List<SceneDataObject> sdvList = BaseApiUtil.arrayToSdoList((JSONArray) setDesc);
-                result.set = new CopyOnWriteArrayList<SceneDataObject>();
-                for (SceneDataObject sdv : sdvList) {
-                    result.set.add(sdv);
-                }
+                result.set = new CopyOnWriteArrayList<>();
+                result.set.addAll(sdvList);
             }
             return result;
         }
 
         JSONObject descSet = (JSONObject) setDesc;
         if (descSet.get("Source") != null) {
-            result = null;
             String Source = (descSet.get("Source")).toString();
             if (Source.equals("ref")) {
                 String refString = (descSet.get("ref")).toString();
@@ -939,7 +942,7 @@ public class QueryUtil {
                     QueryAssist.rowFactor.rowChange.put(result, true);
                     for (String col : QueryAssist.colChangeNeed.keySet()) {
                         QueryAssist.colFactorMap.putIfAbsent(col, new InfluenceFactor());
-                        QueryAssist.colFactorMap.get(col).colChange.putIfAbsent(result, new ConcurrentHashMap<String, Boolean>());
+                        QueryAssist.colFactorMap.get(col).colChange.putIfAbsent(result, new ConcurrentHashMap<>());
                         QueryAssist.colFactorMap.get(col).colChange.get(result).put(col, true);
                     }
                 }
@@ -965,42 +968,46 @@ public class QueryUtil {
                             result.setRowChange(true);
                         }
                     }
-                    if (SetOperator.equals("add")) {
-                        for (SceneDataSet resultItem : resultList) {
-                            result.singleValueSet.addAll(resultItem.singleValueSet);
-                        }
-                    } else if (SetOperator.equals("merge")) {
-                        for (SceneDataSet resultItem : resultList) {
-                            for (SceneDataValue resultItemItem : resultItem.singleValueSet) {
-                                boolean exist = false;
-                                for (SceneDataValue existItem : result.singleValueSet) {
-                                    if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
-                                        exist = true;
-                                        break;
-                                    }
-                                }
-                                if (!exist) {
-                                    result.singleValueSet.add(resultItemItem);
-                                }
+                    switch (SetOperator) {
+                        case "add":
+                            for (SceneDataSet resultItem : resultList) {
+                                result.singleValueSet.addAll(resultItem.singleValueSet);
                             }
-                        }
-                    } else if (SetOperator.equals("unite")) {
-                        SceneDataSet resultFirst = resultList.get(0);
-                        for (SceneDataValue existItem : resultFirst.singleValueSet) {
-                            int exist = 0;
-                            for (int i = 1; i < resultList.size(); i++) {
-                                SceneDataSet resultItem = resultList.get(i);
+                            break;
+                        case "merge":
+                            for (SceneDataSet resultItem : resultList) {
                                 for (SceneDataValue resultItemItem : resultItem.singleValueSet) {
-                                    if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
-                                        exist++;
-                                        break;
+                                    boolean exist = false;
+                                    for (SceneDataValue existItem : result.singleValueSet) {
+                                        if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
+                                            exist = true;
+                                            break;
+                                        }
+                                    }
+                                    if (!exist) {
+                                        result.singleValueSet.add(resultItemItem);
                                     }
                                 }
                             }
-                            if (exist == resultList.size() - 1) {
-                                result.singleValueSet.add(existItem);
+                            break;
+                        case "unite":
+                            SceneDataSet resultFirst = resultList.get(0);
+                            for (SceneDataValue existItem : resultFirst.singleValueSet) {
+                                int exist = 0;
+                                for (int i = 1; i < resultList.size(); i++) {
+                                    SceneDataSet resultItem = resultList.get(i);
+                                    for (SceneDataValue resultItemItem : resultItem.singleValueSet) {
+                                        if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
+                                            exist++;
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (exist == resultList.size() - 1) {
+                                    result.singleValueSet.add(existItem);
+                                }
                             }
-                        }
+                            break;
                     }
                 } else if (SetOperator.equals("sub")) {
                     SceneDataSet Set1 = parseSet(Repository, sv, descSet.get("Set1"), QueryAssist, isSingleValueSet);
@@ -1020,7 +1027,7 @@ public class QueryUtil {
                     }
                 }
             } else {
-                result.set = new CopyOnWriteArrayList<SceneDataObject>();
+                result.set = new CopyOnWriteArrayList<>();
 
                 String SetOperator = (descSet.get("SetOperator")).toString();
                 if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
@@ -1055,7 +1062,7 @@ public class QueryUtil {
                                 }
                             }
                         }
-                    } else if (SetOperator.equals("unite")) {
+                    } else {
                         SceneDataSet resultFirst = resultList.get(0);
                         for (SceneDataObject existItem : resultFirst.set) {
                             int exist = 0;
@@ -1119,7 +1126,7 @@ public class QueryUtil {
                 if (tmp instanceof SceneDataValue) {
                     SceneDataValue tmpData = (SceneDataValue) tmp;
                     tmp = tmpData.parentObjectData;
-                } else if (tmp instanceof SceneDataObject) {
+                } else if (tmp != null) {
                     SceneDataObject tmpData = (SceneDataObject) tmp;
                     tmp = tmpData.parentObjectData != null ? tmpData.parentObjectData : tmpData.parentArrayData;
                 }
@@ -1132,13 +1139,13 @@ public class QueryUtil {
             splits_index = 0;
         }
 
+        List<SceneDataValue> svList = new CopyOnWriteArrayList<>();
         if (isSingleValueSet) {
             // 查询目标可以是value_object或者value_array
-            List<SceneDataValue> svList = new CopyOnWriteArrayList<SceneDataValue>();
             if (parentData instanceof SceneDataValue) {
                 SceneDataValue tmpData = (SceneDataValue) parentData;
                 svList.add(tmpData);
-            } else if (parentData instanceof SceneDataObject) {
+            } else if (parentData != null) {
                 SceneDataObject tmpData = (SceneDataObject) parentData;
                 SceneDataValue svWrapper = new SceneDataValue(null, null, null, null);
                 svWrapper.value_object = tmpData;
@@ -1165,10 +1172,9 @@ public class QueryUtil {
                                 result.setRowChange(true);
                             }
                             for (SceneDataObject sdb : svInner.value_array.set) {
-                                SceneDataObject sod = (SceneDataObject) sdb;
-                                if (sod.containsKey(propertyName) && propertyValue.equals(sod.get(propertyName).value_prim.value)) {
-                                    SceneDataValue svWrapper = new SceneDataValue(null, sod, propertyName, null);
-                                    svWrapper.value_object = sod;
+                                if (sdb.containsKey(propertyName) && propertyValue.equals(sdb.get(propertyName).value_prim.value)) {
+                                    SceneDataValue svWrapper = new SceneDataValue(null, sdb, propertyName, null);
+                                    svWrapper.value_object = sdb;
                                     svListInner.add(svWrapper);
                                 }
                             }
@@ -1177,15 +1183,14 @@ public class QueryUtil {
                                 result.setRowChange(true);
                             }
                             for (SceneDataObject sdb : svInner.value_array.set) {
-                                SceneDataObject sod = (SceneDataObject) sdb;
-                                svListInner.add(sod.get(split));
+                                svListInner.add(sdb.get(split));
                             }
                         }
                     }
                 }
                 svList = svListInner;
             }
-            result.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
+            result.singleValueSet = new CopyOnWriteArrayList<>();
             for (SceneDataValue svTmp : svList) {
                 if (svTmp.value_prim != null) {
                     result.singleValueSet.add(svTmp);
@@ -1212,11 +1217,10 @@ public class QueryUtil {
             }
         } else {
             // 查询目标可以是value_object或者value_array
-            List<SceneDataValue> svList = new CopyOnWriteArrayList<SceneDataValue>();
             if (parentData instanceof SceneDataValue) {
                 SceneDataValue tmpData = (SceneDataValue) parentData;
                 svList.add(tmpData);
-            } else if (parentData instanceof SceneDataObject) {
+            } else if (parentData != null) {
                 SceneDataObject tmpData = (SceneDataObject) parentData;
                 SceneDataValue svWrapper = new SceneDataValue(null, null, null, null);
                 svWrapper.value_object = tmpData;
@@ -1243,10 +1247,9 @@ public class QueryUtil {
                                 result.setRowChange(true);
                             }
                             for (SceneDataObject sdb : svInner.value_array.set) {
-                                SceneDataObject sod = (SceneDataObject) sdb;
-                                if (sod.containsKey(propertyName) && propertyValue.equals(sod.get(propertyName).value_prim.value)) {
-                                    SceneDataValue svWrapper = new SceneDataValue(null, sod, propertyName, null);
-                                    svWrapper.value_object = sod;
+                                if (sdb.containsKey(propertyName) && propertyValue.equals(sdb.get(propertyName).value_prim.value)) {
+                                    SceneDataValue svWrapper = new SceneDataValue(null, sdb, propertyName, null);
+                                    svWrapper.value_object = sdb;
                                     svListInner.add(svWrapper);
                                 }
                             }
@@ -1255,8 +1258,7 @@ public class QueryUtil {
                                 result.setRowChange(true);
                             }
                             for (SceneDataObject sdb : svInner.value_array.set) {
-                                SceneDataObject sod = (SceneDataObject) sdb;
-                                svListInner.add(sod.get(split));
+                                svListInner.add(sdb.get(split));
                             }
                         }
                     }
@@ -1264,10 +1266,10 @@ public class QueryUtil {
                 svList = svListInner;
             }
             if (isDeamon) {
-                result.singleValueSet = new CopyOnWriteArrayList<SceneDataValue>();
+                result.singleValueSet = new CopyOnWriteArrayList<>();
                 result.singleValueSet.addAll(svList);
             } else {
-                result.set = new CopyOnWriteArrayList<SceneDataObject>();
+                result.set = new CopyOnWriteArrayList<>();
                 for (SceneDataValue svTmp : svList) {
                     if (svTmp.value_array == null) {
                         continue;
@@ -1285,13 +1287,6 @@ public class QueryUtil {
                         }
                     }
                 }
-             /*   if (!result.getRowChange()) {
-                    for (SceneDataValue svTmp : svList) {
-                        for (String col : svTmp.value_array.getColChange().keySet()) {
-                            result.setColChange(col);
-                        }
-                    }
-                }*/
             }
         }
 
@@ -1299,11 +1294,15 @@ public class QueryUtil {
     }
 
     /**
-     * @return SceneDataObject List<SceneDataValue> Object
+     * 语句查询
+     *
+     * @param set
+     * @param criteria
+     * @return
      */
-    private static SceneDataSet query_select(SceneDataSet set, ConditionBase criteria) {
+    private static SceneDataSet querySelect(SceneDataSet set, ConditionBase criteria) {
         SceneDataSet result = new SceneDataSet(false);
-        result.set = new CopyOnWriteArrayList<SceneDataObject>();
+        result.set = new CopyOnWriteArrayList<>();
         for (int i = 0; i < set.set.size(); i++) {
             SceneDataObject setValue = set.set.get(i);
             if (criteria.match(setValue)) {
@@ -1340,8 +1339,7 @@ public class QueryUtil {
         } else if (criteria instanceof Condition.ConditionNot) {
             Condition.ConditionNot Criteria_not = (Condition.ConditionNot) criteria;
             ConditionBase criteriaInner = Criteria_not.criteria;
-            boolean tmp = criteriaColumnChange(colChangeMap, criteriaInner);
-            return tmp;
+            return criteriaColumnChange(colChangeMap, criteriaInner);
         } else if (criteria instanceof Condition.ConditionDefault) {
             Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
@@ -1374,8 +1372,7 @@ public class QueryUtil {
         } else if (criteria instanceof Condition.ConditionNot) {
             Condition.ConditionNot Criteria_not = (Condition.ConditionNot) criteria;
             ConditionBase criteriaInner = Criteria_not.criteria;
-            boolean tmp = criteriaValueChange(criteriaInner);
-            return tmp;
+            return criteriaValueChange(criteriaInner);
         } else if (criteria instanceof Condition.ConditionDefault) {
             Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
             for (String col : CriteriaDefault.column2MatchList.keySet()) {
@@ -1425,8 +1422,8 @@ public class QueryUtil {
                 key = "default";
             } else {
                 JSONObject keyObject = new JSONObject();
-                for (int ii = 0; ii < GroupBy.size(); ii++) {
-                    String GroupByColumn = (GroupBy.get(ii)).toString();
+                for (Object o : GroupBy) {
+                    String GroupByColumn = o.toString();
                     SceneDataValue sdvColumn = setValue.get(GroupByColumn);
                     if (sdvColumn != null && sdvColumn.value_prim != null) {
                         keyObject.put(GroupByColumn, sdvColumn.value_prim.value);
@@ -1437,7 +1434,7 @@ public class QueryUtil {
                 key = JSONObject.toJSONString(keyObject, SerializerFeature.WriteMapNullValue);
             }
             if (!agg_items.containsKey(key)) {
-                agg_items.put(key, new ConcurrentHashMap<String, List<SceneDataPrimitive>>());
+                agg_items.put(key, new ConcurrentHashMap<>());
             }
             if (!agg_count.containsKey(key)) {
                 SceneDataObject countObject = new SceneDataObject(null, null, null, null, null, null, null);
@@ -1455,7 +1452,7 @@ public class QueryUtil {
             Map<String, List<SceneDataPrimitive>> itemListDic = agg_items.get(key);
             for (String dicKey : columnDic.keySet()) {
                 if (!itemListDic.containsKey(dicKey)) {
-                    itemListDic.put(dicKey, new CopyOnWriteArrayList<SceneDataPrimitive>());
+                    itemListDic.put(dicKey, new CopyOnWriteArrayList<>());
                 }
                 List<SceneDataPrimitive> items = itemListDic.get(dicKey);
                 if (setValue.containsKey(dicKey)) {
@@ -1467,7 +1464,7 @@ public class QueryUtil {
         if (GroupBy == null) {
             if (AggregationObject != null) {
                 SceneDataPrimitive result = new SceneDataPrimitive();
-                result.value = query_aggregationProcess(agg_count, agg_items, AggregationObject, "default");
+                result.value = queryAggregationProcess(agg_count, agg_items, AggregationObject, "default");
                 if (set.getRowChange()) {
                     result.change = true;
                 } else {
@@ -1488,7 +1485,7 @@ public class QueryUtil {
                     SceneDataValue sdvvv = new SceneDataValue(null, null, null, null);
                     sdvvv.finish = true;
                     sdvvv.value_prim = new SceneDataPrimitive();
-                    sdvvv.value_prim.value = query_aggregationProcess(agg_count, agg_items, agg_one, "default");
+                    sdvvv.value_prim.value = queryAggregationProcess(agg_count, agg_items, agg_one, "default");
                     result.put(Name, sdvvv);
                 }
                 if (set.getRowChange()) {
@@ -1514,7 +1511,7 @@ public class QueryUtil {
             }
         } else {
             SceneDataSet result = new SceneDataSet(false);
-            result.set = new CopyOnWriteArrayList<SceneDataObject>();
+            result.set = new CopyOnWriteArrayList<>();
             for (String key : agg_count.keySet()) {
                 JSONObject keyObject = JSON.parseObject(key);
                 SceneDataObject resultItem = new SceneDataObject(null, null, null, null, null, null, null);
@@ -1532,7 +1529,7 @@ public class QueryUtil {
                     SceneDataValue sdvvv = new SceneDataValue(null, resultItem, Name, null);
                     sdvvv.finish = true;
                     sdvvv.value_prim = new SceneDataPrimitive();
-                    sdvvv.value_prim.value = query_aggregationProcess(agg_count, agg_items, agg_one, key);
+                    sdvvv.value_prim.value = queryAggregationProcess(agg_count, agg_items, agg_one, key);
                     resultItem.put(Name, sdvvv);
                 }
                 result.set.add(resultItem);
@@ -1540,8 +1537,8 @@ public class QueryUtil {
             if (set.getRowChange()) {
                 result.setRowChange(true);
             } else {
-                for (int ii = 0; ii < GroupBy.size(); ii++) {
-                    String GroupByColumn = (GroupBy.get(ii)).toString();
+                for (Object o : GroupBy) {
+                    String GroupByColumn = o.toString();
                     if (set.hasColChange(GroupByColumn)) {
                         result.setRowChange(true);
                     }
@@ -1564,8 +1561,18 @@ public class QueryUtil {
         }
     }
 
-    private static Object query_aggregationProcess(Map<String, SceneDataObject> agg_count,
-                                                   Map<String, Map<String, List<SceneDataPrimitive>>> agg_items, JSONObject agg_obj, String key) throws Exception {
+    /**
+     * 查询聚合数据
+     *
+     * @param agg_count
+     * @param agg_items
+     * @param agg_obj
+     * @param key
+     * @return
+     * @throws Exception
+     */
+    private static Object queryAggregationProcess(Map<String, SceneDataObject> agg_count,
+                                                  Map<String, Map<String, List<SceneDataPrimitive>>> agg_items, JSONObject agg_obj, String key) throws Exception {
         Object result = null;
         String Function = (agg_obj.get("Function")).toString();
         if (Function.equals("count")) {
@@ -1580,106 +1587,117 @@ public class QueryUtil {
             if (agg_items.get(key) != null && agg_items.get(key).containsKey(Column)) {
                 agg_items_one = agg_items.get(key).get(Column);
             }
-            if (Function.equals("sum") || Function.equals("avg")) {
-                double sum = 0.0;
-                int count_valid = 0;
-                for (SceneDataPrimitive jtSDP : agg_items_one) {
-                    Object jt = jtSDP != null ? jtSDP.value : null;
-                    if (jt != null) {
-                        double jtValue;
-                        if (jt instanceof Integer) {
-                            jtValue = ((Integer) jt).doubleValue();
-                        } else if (jt instanceof Long) {
-                            jtValue = ((Long) jt).doubleValue();
-                        } else if (jt instanceof BigInteger) {
-                            jtValue = ((BigInteger) jt).doubleValue();
-                        } else if (jt instanceof Float) {
-                            jtValue = ((Float) jt).doubleValue();
-                        } else if (jt instanceof Double) {
-                            jtValue = ((Double) jt).doubleValue();
-                        } else if (jt instanceof BigDecimal) {
-                            jtValue = ((BigDecimal) jt).doubleValue();
-                        } else {
-                            throw new Exception(jt.getClass().toString());
-                        }
-                        sum += jtValue;
-                        count_valid++;
-                    }
-                }
-                if (count_valid == 0) {
-                    result = null;
-                } else {
-                    if (Function.equals("sum")) {
-                        result = sum;
-                    } else if (Function.equals("avg")) {
-                        result = sum / count_valid;
-                    }
-                }
-            } else if (Function.equals("max") || Function.equals("min")) {
-                for (SceneDataPrimitive jtSDP : agg_items_one) {
-                    Object jt = jtSDP != null ? jtSDP.value : null;
-                    if (jt != null) {
-                        double jtValue;
-                        if (jt instanceof Integer) {
-                            jtValue = ((Integer) jt).doubleValue();
-                        } else if (jt instanceof Long) {
-                            jtValue = ((Long) jt).doubleValue();
-                        } else if (jt instanceof Float) {
-                            jtValue = ((Float) jt).doubleValue();
-                        } else {
-                            jtValue = ((Double) jt).doubleValue();
-                        }
-                        if (result == null) {
-                            result = jt;
-                        } else {
-                            double resultValue;
-                            if (result instanceof Integer) {
-                                resultValue = ((Integer) result).doubleValue();
-                            } else if (result instanceof Long) {
-                                resultValue = ((Long) result).doubleValue();
-                            } else if (result instanceof Float) {
-                                resultValue = ((Float) result).doubleValue();
+            switch (Function) {
+                case "sum":
+                case "avg":
+                    double sum = 0.0;
+                    int count_valid = 0;
+                    for (SceneDataPrimitive jtSDP : agg_items_one) {
+                        Object jt = jtSDP != null ? jtSDP.value : null;
+                        if (jt != null) {
+                            double jtValue;
+                            if (jt instanceof Integer) {
+                                jtValue = ((Integer) jt).doubleValue();
+                            } else if (jt instanceof Long) {
+                                jtValue = ((Long) jt).doubleValue();
+                            } else if (jt instanceof BigInteger) {
+                                jtValue = ((BigInteger) jt).doubleValue();
+                            } else if (jt instanceof Float) {
+                                jtValue = ((Float) jt).doubleValue();
+                            } else if (jt instanceof Double) {
+                                jtValue = (Double) jt;
+                            } else if (jt instanceof BigDecimal) {
+                                jtValue = ((BigDecimal) jt).doubleValue();
                             } else {
-                                resultValue = ((Double) result).doubleValue();
+                                throw new Exception(jt.getClass().toString());
                             }
-                            if (Function.equals("max") && resultValue < jtValue || Function.equals("min") && resultValue > jtValue) {
-                                result = jt;
-                            }
+                            sum += jtValue;
+                            count_valid++;
                         }
                     }
-                }
-            } else if (Function.equals("equal_value")) {
-                Double value = null;
-                boolean equal = true;
-                for (SceneDataPrimitive jtSDP : agg_items_one) {
-                    Object jt = jtSDP != null ? jtSDP.value : null;
-                    if (jt != null) {
-                        if (value == null) {
-                            value = (Double) jt;
+
+                    if (count_valid != 0) {
+                        if (Function.equals("sum")) {
+                            result = sum;
                         } else {
-                            if (value.doubleValue() != (Double) jt) {
-                                equal = false;
-                                break;
+                            result = sum / count_valid;
+                        }
+                    }
+                    break;
+                case "max":
+                case "min":
+                    for (SceneDataPrimitive jtSDP : agg_items_one) {
+                        Object jt = jtSDP != null ? jtSDP.value : null;
+                        if (jt != null) {
+                            double jtValue;
+                            if (jt instanceof Integer) {
+                                jtValue = ((Integer) jt).doubleValue();
+                            } else if (jt instanceof Long) {
+                                jtValue = ((Long) jt).doubleValue();
+                            } else if (jt instanceof Float) {
+                                jtValue = ((Float) jt).doubleValue();
+                            } else {
+                                jtValue = (Double) jt;
+                            }
+                            if (result == null) {
+                                result = jt;
+                            } else {
+                                double resultValue;
+                                if (result instanceof Integer) {
+                                    resultValue = ((Integer) result).doubleValue();
+                                } else if (result instanceof Long) {
+                                    resultValue = ((Long) result).doubleValue();
+                                } else if (result instanceof Float) {
+                                    resultValue = ((Float) result).doubleValue();
+                                } else {
+                                    resultValue = (Double) result;
+                                }
+                                if (Function.equals("max") && resultValue < jtValue || Function.equals("min") && resultValue > jtValue) {
+                                    result = jt;
+                                }
                             }
                         }
                     }
-                }
-                if (equal) {
-                    result = value;
-                } else {
-                    result = null;
-                }
+                    break;
+                case "equal_value":
+                    Double value = null;
+                    boolean equal = true;
+                    for (SceneDataPrimitive jtSDP : agg_items_one) {
+                        Object jt = jtSDP != null ? jtSDP.value : null;
+                        if (jt != null) {
+                            if (value == null) {
+                                value = (Double) jt;
+                            } else {
+                                if (value.doubleValue() != (Double) jt) {
+                                    equal = false;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (equal) {
+                        result = value;
+                    }
+                    break;
             }
         }
         return result;
     }
 
-    private static SceneDataSet query_after1(SceneDataSet set, JSONArray OrderBy, JSONObject Limit) {
+    /**
+     * 末尾追加查询
+     *
+     * @param set
+     * @param OrderBy
+     * @param Limit
+     * @return
+     */
+    private static SceneDataSet queryAfter1(SceneDataSet set, JSONArray OrderBy, JSONObject Limit) {
         SceneDataSet resultArray = new SceneDataSet(false);
-        resultArray.set = new CopyOnWriteArrayList<SceneDataObject>();
+        resultArray.set = new CopyOnWriteArrayList<>();
         resultArray.set.addAll(set.set);
         if (OrderBy != null && OrderBy.size() > 0) {
-            Collections.sort(resultArray.set, new ComparatorSceneDataObject(OrderBy));
+            resultArray.set.sort(new ComparatorSceneDataObject(OrderBy));
         }
         if (Limit != null) {
             int Limit_Skip = Limit.getIntValue("Skip");
@@ -1716,22 +1734,23 @@ public class QueryUtil {
         return resultArray;
     }
 
-    private static SceneDataSet query_after2(SceneDataSet set, List<String> ReturnColumns, String UniqueReturnColumn) {
+    /**
+     * 末尾追加查询
+     *
+     * @param set
+     * @param ReturnColumns
+     * @param UniqueReturnColumn
+     * @return
+     */
+    private static SceneDataSet queryAfter2(SceneDataSet set, List<String> ReturnColumns, String UniqueReturnColumn) {
         SceneDataSet resultArray = new SceneDataSet(UniqueReturnColumn != null);
-        resultArray.set = new CopyOnWriteArrayList<SceneDataObject>();
+        resultArray.set = new CopyOnWriteArrayList<>();
         resultArray.set.addAll(set.set);
 
         if (UniqueReturnColumn != null) {
-            List<SceneDataValue> resultArray_new = new CopyOnWriteArrayList<SceneDataValue>();
+            List<SceneDataValue> resultArray_new = new CopyOnWriteArrayList<>();
             for (SceneDataObject setValue : resultArray.set) {
                 resultArray_new.add(setValue.get(UniqueReturnColumn));
-                // if (setValue.containsKey(UniqueReturnColumn)) {
-                // resultArray_new.add(setValue.get(UniqueReturnColumn));
-                // } else {
-                // SceneDataValue sdvInner = new SceneDataValue(null, null, null, null);
-                // sdvInner.value_prim = new SceneDataPrimitive();
-                // resultArray_new.add(sdvInner);
-                // }
             }
             resultArray.singleValueSet = resultArray_new;
             if (set.getRowChange()) {
@@ -1743,11 +1762,11 @@ public class QueryUtil {
             }
             return resultArray;
         } else {
-            Map<String, Boolean> ReturnColumnMap = new ConcurrentHashMap<String, Boolean>();
+            Map<String, Boolean> ReturnColumnMap = new ConcurrentHashMap<>();
             for (String Column : ReturnColumns) {
                 ReturnColumnMap.put(Column, true);
             }
-            List<SceneDataObject> resultArray_new = new CopyOnWriteArrayList<SceneDataObject>();
+            List<SceneDataObject> resultArray_new = new CopyOnWriteArrayList<>();
             for (SceneDataObject setValue : resultArray.set) {
                 SceneDataObject resultItem = new SceneDataObject(null, null, null, null, null, null, setValue);
                 resultItem.fatherReturnColumnMap = ReturnColumnMap;

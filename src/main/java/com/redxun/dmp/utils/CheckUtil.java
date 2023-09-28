@@ -72,19 +72,18 @@ public class CheckUtil {
                     add(result, Repository.attachproperty2host.get(sceneProperty));
                 }
             }
-            return result;
         } else {
             // query和deamon类型
             getPropertyBefore_query(Repository, sceneProperty, result);
-            return result;
         }
+        return result;
     }
 
     // propertyValueType是query、deamon
     private static void getPropertyBefore_query(RepositoryBase Repository, SceneProperty sceneProperty, List<SceneProperty> result) throws Exception {
         JSONObject sql_json = JSON.parseObject(sceneProperty.query_sql);
 
-        Map<String, Map<String, Boolean>> refList = new ConcurrentHashMap<String, Map<String, Boolean>>();
+        Map<String, Map<String, Boolean>> refList = new ConcurrentHashMap<>();
         query(sql_json, refList);
         // 查询目标中的引用为true，其他引用为false
         for (String refString : refList.keySet()) {
@@ -141,14 +140,12 @@ public class CheckUtil {
             addAll(result, spList);
             // 查询中引用集合的关联依赖属性
             if (columns != null) {
-                List<SceneProperty> tmpList = new CopyOnWriteArrayList<SceneProperty>();
+                List<SceneProperty> tmpList = new CopyOnWriteArrayList<>();
                 for (String column : columns.keySet()) {
                     List<SceneProperty> attachedInner = get_attached(Repository, spList, column);
                     tmpList.addAll(attachedInner);
                 }
-                for (SceneProperty spTmp : tmpList) {
-                    result.add(spTmp);
-                }
+                result.addAll(tmpList);
             }
         }
     }
@@ -175,7 +172,7 @@ public class CheckUtil {
     // 根据当前所处parent级别获取依赖属性
     private static List<SceneProperty> getProperty(RepositoryBase Repository, SceneProperty parentData, String[] splits, int splits_index)
             throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
         if (parentData.propertyValueType.equals("deamon")) {
             throw new Exception("ref path cant be deamon");
         }
@@ -254,7 +251,7 @@ public class CheckUtil {
 
     // 根据关联column寻找依赖的属性，递归往前找
     private static List<SceneProperty> get_attached(RepositoryBase Repository, List<SceneProperty> startList, String column) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
         for (SceneProperty spTmp : startList) {
             SceneProperty attach_column = null;
             if (spTmp.query_attached != null) {
@@ -288,7 +285,7 @@ public class CheckUtil {
 
     // 寻找集合依赖的集合
     private static List<SceneProperty> get_parent_ref_Set(RepositoryBase Repository, SceneProperty sceneProperty) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+        List<SceneProperty> result = new CopyOnWriteArrayList<>();
         if (!sceneProperty.propertyValueType.equals("query")) {
             return result;
         }
@@ -338,10 +335,10 @@ public class CheckUtil {
             }
 
             int splits_index = 1;
-            List<Object> tmpList = new CopyOnWriteArrayList<Object>();
+            List<Object> tmpList = new CopyOnWriteArrayList<>();
             tmpList.add(parentData);
             for (int i = splits_index; i < splits.length; i++) {
-                List<Object> tmpListInner = new CopyOnWriteArrayList<Object>();
+                List<Object> tmpListInner = new CopyOnWriteArrayList<>();
                 String split = splits[i];
                 int index_ = split.indexOf('=');
                 if (index_ != -1) {
@@ -431,7 +428,7 @@ public class CheckUtil {
 
     // 根据语句寻找依赖集合
     private static Map<String, Boolean> get_parent_ref(Object obj) throws Exception {
-        Map<String, Boolean> columnMap = new ConcurrentHashMap<String, Boolean>();
+        Map<String, Boolean> columnMap = new ConcurrentHashMap<>();
         if (!(obj instanceof JSONObject)) {
             return columnMap;
         }
@@ -558,7 +555,7 @@ public class CheckUtil {
         }
     }
 
-    private static void parseCriteriaColumn(JSONObject CriteriaObject, Map<String, Boolean> columnMap) throws Exception {
+    private static void parseCriteriaColumn(JSONObject CriteriaObject, Map<String, Boolean> columnMap) {
         Object LogicOperator = CriteriaObject.get("LogicOperator");
         if (LogicOperator != null) {
             String LogicOperatorString = (LogicOperator).toString();
@@ -641,7 +638,7 @@ public class CheckUtil {
     }
 
     private static Map<String, Map<String, Boolean>> parseTarget(JSONObject SetDesc, Map<String, Boolean> columnMap) throws Exception {
-        Map<String, Map<String, Boolean>> result = new ConcurrentHashMap<String, Map<String, Boolean>>();
+        Map<String, Map<String, Boolean>> result = new ConcurrentHashMap<>();
         if (SetDesc.containsKey("Source")) {
             String Source = SetDesc.getString("Source");
             if (Source.equals("ref")) {
@@ -678,7 +675,7 @@ public class CheckUtil {
                     Map<String, Map<String, Boolean>> resultInner = parseTarget(TargetInner, columnMap);
                     for (String refString : resultInner.keySet()) {
                         if (!result.containsKey(refString)) {
-                            result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                            result.put(refString, new ConcurrentHashMap<>());
                         }
                         Map<String, Boolean> columnMapTmp = result.get(refString);
                         Map<String, Boolean> columnMapInner = resultInner.get(refString);

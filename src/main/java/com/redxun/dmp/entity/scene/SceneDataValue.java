@@ -81,7 +81,7 @@ public class SceneDataValue {
                 } else if (this.rel_property.propertyValueSchema.equals("JSONArray")) {
                 } else {
                     this.value_prim = new SceneDataPrimitive();
-                    this.value_prim.value = QueryUtil.parse_static(this.rel_property.propertyValueSchema, this.rel_property.static_value);
+                    this.value_prim.value = QueryUtil.parseStatic(this.rel_property.propertyValueSchema, this.rel_property.static_value);
                     this.value_prim.change = false;
                     this.finish = true;
                 }
