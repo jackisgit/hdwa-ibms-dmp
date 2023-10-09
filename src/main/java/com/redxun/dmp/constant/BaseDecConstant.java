@@ -181,6 +181,17 @@ public class BaseDecConstant {
      */
     public static final String BASE = "基础";
 
+    /**
+     * GeneralZone
+     */
+    public static final String GENERAL_ZONE = "GeneralZone";
+
+
+    /**
+     * isSpecial
+     */
+    public static final String IS_SPECIAL = "isSpecial";
+
 
     /**
      * CBD接口路径 String
