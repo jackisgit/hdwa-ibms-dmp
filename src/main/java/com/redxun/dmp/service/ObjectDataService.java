@@ -64,13 +64,8 @@ public class ObjectDataService {
 
             //查询项目构建机电对象列表
             JsonResult jsonResult = donstructionClient.getObjectListByProjectId(param.getProjectId());
-            //中台
-            /*Map<String, String> pa = new HashMap<>();
-            pa.put("tenantId", "1");
-            pa.put("jdProjectId", param.getProjectId());
-            JsonPageResult jsonResult = spaceClient.getSpaceList(pa);*/
 
-            JSONArray objectArray = null;
+            JSONArray objectArray;
             if (jsonResult.isSuccess()) {
                 objectArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (objectArray.size() < 1) {
@@ -80,10 +75,13 @@ public class ObjectDataService {
             } else {
                 throw new RuntimeException("查询构建平台数据异常");
             }
+
+            //需要过滤的对象
+            JSONArray deleteArray = new JSONArray();
+
             //添加属性
             for (Object o : objectArray) {
                 JSONObject jsonObject = (JSONObject) o;
-
                 //classCode为空就是大类型
                 if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null) {
                     jsonObject.put(BaseDecConstant.CLASS_CODE, jsonObject.getString(BaseDecConstant.OBJ_TYPE));
@@ -101,12 +99,22 @@ public class ObjectDataService {
                 } else {
                     objTypeMap.put(objType, true);
                 }
+
+                //GeneralZone 此空间中台会生成2个,要根据"isSpecial": "1" 去掉一个
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE)) {
+                    if (jsonObject.getString(BaseDecConstant.IS_SPECIAL).equals("1")) {
+                        deleteArray.add(o);
+                    }
+                }
             }
+            //过滤数据
+            objectArray.removeAll(deleteArray);
 
             //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
                 String code = temp.getString(BaseDecConstant.CODE);
+
                 //筛选类型
                 //if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
                 //    continue;
@@ -133,7 +141,7 @@ public class ObjectDataService {
             log.warn(param.getProjectId() + "*****结束查询-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return classToObjectMap;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "查询对象数据异常", e);
+            log.error(param.getProjectId() + "***查询对象数据异常", e);
             throw e;
         }
     }
