@@ -133,6 +133,22 @@ public class BaseDecConstant {
      */
     public static final String OBJ_TYPE = "objType";
 
+    /**
+     * floor
+     */
+    public static final String floor = "floor";
+
+    /**
+     * floorId
+     */
+    public static final String FLOOR_ID = "floorId";
+
+
+    /**
+     * SN
+     */
+    public static final String SN = "SN";
+
 
     /**
      * 名称string
@@ -503,6 +519,12 @@ public class BaseDecConstant {
      * equipment String
      */
     public static final String EQUIPMENT = "equipment";
+
+
+    /**
+     * sort String
+     */
+    public static final String sort = "sort";
 
     /**
      * system String
