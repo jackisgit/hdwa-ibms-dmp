@@ -78,6 +78,7 @@ public class ObjectDataService {
 
             //需要过滤的对象
             JSONArray deleteArray = new JSONArray();
+            JSONArray floorArray = new JSONArray();
 
             //添加属性
             for (Object o : objectArray) {
@@ -100,13 +101,34 @@ public class ObjectDataService {
                     objTypeMap.put(objType, true);
                 }
 
-                //GeneralZone 此空间中台会生成2个,要根据"isSpecial": "1" 去掉一个
+                //GeneralZone 生成的多余一个空间对象数据
                 if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE)) {
                     if (jsonObject.getString(BaseDecConstant.IS_SPECIAL).equals("1")) {
                         deleteArray.add(o);
                     }
                 }
+
+                //楼层数据
+                if (objType.equals(BaseDecConstant.floor)) {
+                    floorArray.add(o);
+                }
             }
+
+            //数据处理
+            for (Object o : objectArray) {
+                JSONObject jsonObject = (JSONObject) o;
+                String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
+                //解析排序字段localId，只拆解设备类，按-拆分，拆分为多个排序字段 需要最后一个元素
+                if (objType.equals(BaseDecConstant.EQUIPMENT)) {
+                    //取出楼层排序字段
+                    JSONArray any = floorArray.stream().filter(o1 -> jsonObject.getString(BaseDecConstant.FLOOR_ID).equals(((JSONObject) o1).getString(BaseDecConstant.ID))).collect(Collectors.toCollection(JSONArray::new));
+
+                    String[] s = jsonObject.getString(BaseDecConstant.LOCAL_ID).split("-");
+                    jsonObject.put(BaseDecConstant.sort + "1", ((JSONObject) any.get(0)).getIntValue(BaseDecConstant.SN));
+                    jsonObject.put(BaseDecConstant.sort + "2", Integer.valueOf(s[s.length - 1]));
+                }
+            }
+
             //过滤数据
             objectArray.removeAll(deleteArray);
 
