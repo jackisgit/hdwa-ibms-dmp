@@ -632,6 +632,8 @@ public class BaseDecConstant {
     static {
         ADD_ATTRIBUTE.add("Eq2Sp");
         ADD_ATTRIBUTE.add("Sy2Eq");
+        ADD_ATTRIBUTE.add("Eq2Fl");
+        ADD_ATTRIBUTE.add("Eq2Bd");
 
         PUBLIC_LIGHTING_TYPE.add("PSPLLP");
         PUBLIC_LIGHTING_TYPE.add("PKPLLP");
