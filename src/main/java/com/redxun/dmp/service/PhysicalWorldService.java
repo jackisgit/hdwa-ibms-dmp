@@ -382,7 +382,7 @@ public class PhysicalWorldService {
                                     } else {
                                         //说明有多个关系
                                         if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----null：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                            log.error(sdvFrom.value_object.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.value_prim.value + "、" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
                                         }
                                     }
                                 });
@@ -417,7 +417,7 @@ public class PhysicalWorldService {
                                     } else {
                                         //说明有多个关系
                                         if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(rel.getGraphCode() + "-----" + rel.getRelCode() + "----" + (tempSdv.value_object != null ? tempSdv.value_object.get(BaseDecConstant.ID) : "null") + "：绑定了多个---" + rel.getToName() + "---" + tempSdv.value_prim.value + "---" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                            log.error(sdvTo.value_object.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.value_prim.value + "、" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
                                         }
                                     }
                                 });
