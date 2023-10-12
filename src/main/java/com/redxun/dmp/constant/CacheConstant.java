@@ -31,4 +31,9 @@ public class CacheConstant {
      * 关系 String
      */
     public static final String RELATION = "relation";
+
+    /**
+     * kafka消费标识 String
+     */
+    public static final String KAFKA_CONSUME_FLAG = "kafka_consume_flag";
 }

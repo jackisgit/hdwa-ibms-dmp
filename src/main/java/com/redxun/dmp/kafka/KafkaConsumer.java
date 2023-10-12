@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.redxun.core.util.redis.RedisLock;
 import com.redxun.dmp.constant.BaseDecConstant;
+import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
 import lombok.extern.slf4j.Slf4j;
@@ -11,6 +12,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.task.TaskExecutor;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
@@ -38,6 +40,15 @@ public class KafkaConsumer {
     @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
     private String dmpToSdkTopic;
 
+    @NacosValue(value = "${kafka.cache.consumeFlagTimOut}", autoRefreshed = true)
+    private Integer cacheKafkaConsumeFlagTimOut;
+
+    @NacosValue(value = "${kafka.cache.toSdkLockTimOut}", autoRefreshed = true)
+    private Integer cacheKafkaToSdkLockTimeOut;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
+
     /**
      * 监听实施端消息，只有一个节点消费数据，下载数据
      */
@@ -45,6 +56,14 @@ public class KafkaConsumer {
     public void downLoadData(ConsumerRecord<String, String> record) {
         log.warn("=======开始消费实施端消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
+        //同一个广场，限制消费频率
+        String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + CacheConstant.KAFKA_CONSUME_FLAG;
+        if (Boolean.TRUE.equals(redisTemplate.hasKey(key))) {
+            log.warn(msg.getProjectId() + "=======此次同步不执行，限制同步间隔" + cacheKafkaConsumeFlagTimOut + "秒");
+            return;
+        } else {
+            RedisLock.lock(key, cacheKafkaConsumeFlagTimOut);
+        }
         Runnable task = () -> {
             //下载数据到redis
             boolean flag = fuseDataAndInterfaceService.downLoadData(new InterfaceParam(BaseDecConstant.WD, msg.getProjectId()));
@@ -58,7 +77,6 @@ public class KafkaConsumer {
                 messageDto.setMessage("重新计算接口数据");
                 kafkaProducer.sendMessage(messageDto);
             }
-
         };
         //执行异步任务
         taskExecutor.execute(task);
@@ -78,7 +96,7 @@ public class KafkaConsumer {
                 //使用分布式锁实现只有一个节点给边端发消息
                 String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
                 try {
-                    if (RedisLock.lock(key)) {
+                    if (RedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
                         log.warn(msg.getProjectId() + "=======通知业务接口服务拉取数据");
                         MessageDto messageDto = new MessageDto();
                         messageDto.setTopic(dmpToSdkTopic);
