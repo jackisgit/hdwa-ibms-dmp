@@ -8,16 +8,19 @@ import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
+import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryConvert;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -41,6 +44,9 @@ public class ObjectDataService {
 
     @Autowired
     private DonstructionClient donstructionClient;
+
+    @Autowired
+    private RelationService relationService;
 
     /**
      * 加载对象数据
@@ -259,6 +265,165 @@ public class ObjectDataService {
         }
         return null;
     }*/
+
+
+    /**
+     * 根据id查询对象数据Feign
+     *
+     * @param param
+     * @return
+     */
+    public JSONObject getObjectDataByIdFeign(ObjectParam param) {
+        //参数
+        JSONObject criteria = new JSONObject();
+        criteria.put(BaseDecConstant.ID, param.getId());
+        param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+        return getObjectData(param);
+    }
+
+    /**
+     * 根据id集合查询对象数据
+     *
+     * @param param
+     * @return
+     */
+    public Map<String, Object> listObjectDataByIdsFeign(ObjectParam param) {
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        for (String id : param.getIds()) {
+            criteria.put(BaseDecConstant.ID, id);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONObject data = getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
+            }
+        }
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 根据关系查询对象
+     *
+     * @param param
+     * @param criteriaMap
+     * @return
+     */
+    public Map<String, Object> listObjectDataByRelationFeign(ObjectParam param, Map criteriaMap) {
+        RelationParam relationParam = new RelationParam();
+        BeanUtils.copyProperties(param, relationParam);
+        Map<String, Object> resultMap = relationService.listRelationData(relationParam);
+        //查询对象数据
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        param.setCondition(new JSONObject());
+        for (Object o : (JSONArray) resultMap.get(BaseDecConstant.DATA)) {
+            if (criteriaMap.containsKey(BaseDecConstant.OBJ_FROM)) {
+                criteria.put(BaseDecConstant.ID, ((JSONObject) o).get(BaseDecConstant.OBJ_TO));
+            } else {
+                criteria.put(BaseDecConstant.ID, ((JSONObject) o).get(BaseDecConstant.OBJ_FROM));
+            }
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONObject data = getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
+            }
+        }
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 根据类型查询所有照明回路数据
+     *
+     * @param param
+     * @param listClassCode 照明类型
+     * @return
+     */
+    public Map<String, Object> listLightingCircuitByTypeFeign(ObjectParam param, List<String> listClassCode) {
+        JSONArray jsonArray = new JSONArray();
+        listClassCode.forEach(o -> {
+            JSONObject criteria = new JSONObject();
+            criteria.put(BaseDecConstant.CLASS_CODE, o);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONArray data = (JSONArray) listObjectData(param).get(BaseDecConstant.DATA);
+            if (data.size() > 0) {
+                jsonArray.addAll(data);
+            }
+        });
+
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 查询照明回路数据，附加配电箱和照明模块关系数据
+     *
+     * @param param
+     * @return
+     */
+    public Map<String, Object> listLightingCircuitByIdsFeign(ObjectParam param) {
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (String id : param.getIds()) {
+            criteria.put(BaseDecConstant.ID, id);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            //查询对象数据
+            JSONObject lightingCircuit = getObjectData(param);
+            if (lightingCircuit == null) {
+                continue;
+            }
+            //属性都需要有
+            lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, null);
+            lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, null);
+            lightingCircuit.put(BaseDecConstant.OWNING_ELECTRIC_WELL_OBJECT, null);
+
+            //查询控制模块关系、对象
+            RelationParam relationParam = new RelationParam();
+            BeanUtils.copyProperties(param, relationParam);
+            JSONObject temp = new JSONObject();
+            temp.put(BaseDecConstant.OBJ_TO, id);
+            temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_CTRL);
+            relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+            JSONObject moduleRelation = relationService.getRelationData(relationParam);
+            //objFrom为控制模块id
+            param.setId(moduleRelation.getString(BaseDecConstant.OBJ_FROM));
+            JSONObject module = getObjectDataByIdFeign(param);
+            lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, module);
+
+            //根据控制模块查询配电箱对象
+            if (module != null) {
+                temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
+                temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
+                relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+                JSONObject distributionBoxRelation = relationService.getRelationData(relationParam);
+                if (distributionBoxRelation != null) {
+                    param.setId(distributionBoxRelation.getString(BaseDecConstant.OBJ_FROM));
+                    lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, getObjectDataByIdFeign(param));
+                }
+            }
+
+            //查询所属电井对象，因为回路和电井绑定了Eq2Sp关系，直接用所属楼层id就可以查
+            if (lightingCircuit.get(BaseDecConstant.LOCATION_SPACE_ID) != null) {
+                param.setId(lightingCircuit.getString(BaseDecConstant.LOCATION_SPACE_ID));
+                lightingCircuit.put(BaseDecConstant.OWNING_ELECTRIC_WELL_OBJECT, getObjectDataByIdFeign(param));
+            }
+
+            jsonArray.add(lightingCircuit);
+        }
+
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
 
     /**
      * 查询对象数据

@@ -53,6 +53,12 @@ public class BaseDecConstant {
 
 
     /**
+     * 所属电井对象 string
+     */
+    public static final String OWNING_ELECTRIC_WELL_OBJECT = "owningElectricWellObject";
+
+
+    /**
      * 属性不存在 string
      */
     public static final String ATTRIBUTE_NOT_PRESENT = "：属性不存在";
@@ -72,6 +78,11 @@ public class BaseDecConstant {
      * EqNormal string
      */
     public static final String EQ_NORMAL = "EqNormal";
+
+    /**
+     * Eq2Sp string
+     */
+    public static final String EQ_SP = "Eq2Sp";
 
 
     /**
@@ -535,6 +546,12 @@ public class BaseDecConstant {
      * space String
      */
     public static final String SPACE = "space";
+
+
+    /**
+     * 所在空间-id String
+     */
+    public static final String LOCATION_SPACE_ID = "所在空间-id";
 
     /**
      * info String
