@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -85,7 +86,9 @@ public class ObjectDataControl {
         if (StringUtils.isEmpty(param.getId())) {
             return R.failed(BaseDecConstant.ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
-        return objectDataService.getObjectDataByIdFeign(param);
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, objectDataService.getObjectDataByIdFeign(param));
+        return map;
     }
 
     /**
