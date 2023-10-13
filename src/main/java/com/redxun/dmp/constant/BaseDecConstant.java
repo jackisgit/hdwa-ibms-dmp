@@ -147,7 +147,13 @@ public class BaseDecConstant {
     /**
      * floor
      */
-    public static final String floor = "floor";
+    public static final String FLOOR = "floor";
+
+
+    /**
+     * building
+     */
+    public static final String BUILDING = "building";
 
     /**
      * floorId
@@ -292,6 +298,11 @@ public class BaseDecConstant {
      * ids String
      */
     public static final String IDS = "ids";
+
+    /**
+     * buildingId String
+     */
+    public static final String BUILDING_ID = "buildingId";
 
     /**
      * aliasName String
@@ -651,6 +662,7 @@ public class BaseDecConstant {
         ADD_ATTRIBUTE.add("Sy2Eq");
         ADD_ATTRIBUTE.add("Eq2Fl");
         ADD_ATTRIBUTE.add("Eq2Bd");
+        ADD_ATTRIBUTE.add("Bd2Fl");
 
         PUBLIC_LIGHTING_TYPE.add("PSPLLP");
         PUBLIC_LIGHTING_TYPE.add("PKPLLP");
