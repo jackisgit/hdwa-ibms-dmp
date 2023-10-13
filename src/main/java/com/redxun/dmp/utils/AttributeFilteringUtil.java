@@ -21,6 +21,7 @@ public class AttributeFilteringUtil {
         keyProperty.add("名称");
 
         keyWordMap.put("所在建筑", true);
+        keyWordMap.put("所属建筑", true);
         keyWordMap.put("所在楼层", true);
         keyWordMap.put("所在空间", true);
         keyWordMap.put("被设备控制", true);

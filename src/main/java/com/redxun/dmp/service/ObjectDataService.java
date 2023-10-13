@@ -11,6 +11,7 @@ import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.entity.param.RelationParam;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryConvert;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.beans.BeanUtils;
@@ -85,6 +86,7 @@ public class ObjectDataService {
             //需要过滤的对象
             JSONArray deleteArray = new JSONArray();
             JSONArray floorArray = new JSONArray();
+            JSONArray buildingArray = new JSONArray();
 
             //添加属性
             for (Object o : objectArray) {
@@ -115,18 +117,42 @@ public class ObjectDataService {
                 }
 
                 //楼层数据
-                if (objType.equals(BaseDecConstant.floor)) {
+                if (objType.equals(BaseDecConstant.FLOOR)) {
                     floorArray.add(o);
+                }
+                //建筑数据
+                else if (objType.equals(BaseDecConstant.BUILDING)) {
+                    buildingArray.add(o);
                 }
             }
 
-            //数据处理
+            //建筑和楼层的排序处理
+            if (buildingArray.size() > 1) {
+                //按localId 排序
+                buildingArray = BaseApiUtil.jsonArraySort(buildingArray, BaseDecConstant.LOCAL_ID);
+
+                for (int i = 0; i < buildingArray.size(); i++) {
+                    //给建筑排序
+                    JSONObject building = (JSONObject) buildingArray.get(i);
+                    building.put(BaseDecConstant.sort + "1", i + 1);
+
+                    //楼层排序属性SN加上建筑的排序值
+                    for (Object o : floorArray) {
+                        JSONObject floor = (JSONObject) o;
+                        if (building.getString(BaseDecConstant.ID).equals(floor.getString(BaseDecConstant.BUILDING_ID))) {
+                            floor.put(BaseDecConstant.SN, Integer.valueOf(i + 1 + "" + floor.getIntValue(BaseDecConstant.SN)));
+                        }
+                    }
+                }
+            }
+
+            //设备的排序处理
             for (Object o : objectArray) {
                 JSONObject jsonObject = (JSONObject) o;
                 String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
                 //解析排序字段localId，只拆解设备类，按-拆分，拆分为多个排序字段 需要最后一个元素
                 if (objType.equals(BaseDecConstant.EQUIPMENT)) {
-                    //取出楼层排序字段
+                    //取出楼层排序字段SN
                     JSONArray any = floorArray.stream().filter(o1 -> jsonObject.getString(BaseDecConstant.FLOOR_ID).equals(((JSONObject) o1).getString(BaseDecConstant.ID))).collect(Collectors.toCollection(JSONArray::new));
 
                     String[] s = jsonObject.getString(BaseDecConstant.LOCAL_ID).split("-");
@@ -147,17 +173,11 @@ public class ObjectDataService {
                 //if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
                 //    continue;
                 //}
-                JSONArray newJSONArray = objectArray.stream()
-                        .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE)))
-                        .collect(Collectors.toCollection(JSONArray::new));
+                JSONArray newJSONArray = objectArray.stream().filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE))).collect(Collectors.toCollection(JSONArray::new));
 
                 //增加类型
                 if (code.equals(BaseDecConstant.SYSTEM)) {
-                    newJSONArray.addAll(
-                            objectArray.stream()
-                                    .filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.OBJ_TYPE)))
-                                    .collect(Collectors.toCollection(JSONArray::new))
-                    );
+                    newJSONArray.addAll(objectArray.stream().filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.OBJ_TYPE))).collect(Collectors.toCollection(JSONArray::new)));
                 }
 
                 if (newJSONArray.size() < 1) {

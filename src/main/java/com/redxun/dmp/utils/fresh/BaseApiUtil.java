@@ -7,6 +7,7 @@ import com.redxun.dmp.entity.scene.*;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -16,6 +17,32 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * 动态接口工具类
  */
 public class BaseApiUtil {
+
+
+    /**
+     * jsonArray排序
+     *
+     * @param jsonArray 排序对象
+     * @param sortStr   排序属性
+     * @return 排序后的数据
+     */
+    public static JSONArray jsonArraySort(JSONArray jsonArray, String sortStr) {
+        List<JSONObject> list = new ArrayList<>();
+        for (int i = 0; i < jsonArray.size(); i++) {
+            list.add(jsonArray.getJSONObject(i));
+        }
+        // 自定义排序逻辑，升序排序
+        list.sort((o1, o2) -> {
+            String str1 = o1.getString(sortStr);
+            String str2 = o2.getString(sortStr);
+            return str1.compareTo(str2);
+        });
+        // 清空原JSONArray
+        jsonArray = new JSONArray();
+        // 将排序后的JSONObject对象添加回JSONArray
+        jsonArray.addAll(list);
+        return jsonArray;
+    }
 
     /**
      * 获取下级所有非custom自定义类型的对象
