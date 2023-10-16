@@ -1,7 +1,8 @@
-package com.redxun.dmp.entity.scene;
+package com.redxun.dmp.utils;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.redxun.dmp.entity.scene.SceneDataObject;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;

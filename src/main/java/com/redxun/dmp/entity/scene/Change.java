@@ -8,6 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 2023/7/25
  */
 public class Change {
+
     public boolean row_change = false;
     public Map<String, Boolean> colChangeMap = new ConcurrentHashMap<>(16);
 

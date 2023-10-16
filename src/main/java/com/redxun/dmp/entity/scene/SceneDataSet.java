@@ -15,11 +15,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * 数据集
  */
 public class SceneDataSet {
+
     public boolean isSingleValueSet = false;
     public List<SceneDataObject> set = new ArrayList<>();
     public List<SceneDataValue> singleValueSet;
     public Change change = new Change();
-
     public String path;
 
     public SceneDataSet(boolean isSingleValueSet) {

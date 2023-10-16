@@ -199,23 +199,25 @@ public class QueryConvert {
                         }
                     } else {
                         JSONArray CriteriasInner = new JSONArray();
-                        for (int ii = 0; ii < classCodeArray.size(); ii++) {
-                            String classCode = classCodeArray.getString(ii);
-                            JSONObject CriteriaInner = new JSONObject();
-                            if (classCode.indexOf('&') == -1) {
-                                CriteriaInner.put("classCode", classCode);
-                            } else {
-                                String[] splits = classCode.split("&");
-                                CriteriaInner.put("classCode", splits[0]);
-                                for (int i = 1; i < splits.length; i++) {
-                                    String split = splits[i];
-                                    int index__ = split.indexOf('=');
-                                    String infoCode = split.substring(0, index__);
-                                    String infoValue = split.substring(index__ + 1);
-                                    CriteriaInner.put(infoCode, infoValue);
+                        if (classCodeArray != null) {
+                            for (int ii = 0; ii < classCodeArray.size(); ii++) {
+                                String classCode = classCodeArray.getString(ii);
+                                JSONObject CriteriaInner = new JSONObject();
+                                if (classCode.indexOf('&') == -1) {
+                                    CriteriaInner.put("classCode", classCode);
+                                } else {
+                                    String[] splits = classCode.split("&");
+                                    CriteriaInner.put("classCode", splits[0]);
+                                    for (int i = 1; i < splits.length; i++) {
+                                        String split = splits[i];
+                                        int index__ = split.indexOf('=');
+                                        String infoCode = split.substring(0, index__);
+                                        String infoValue = split.substring(index__ + 1);
+                                        CriteriaInner.put(infoCode, infoValue);
+                                    }
                                 }
+                                CriteriasInner.add(CriteriaInner);
                             }
-                            CriteriasInner.add(CriteriaInner);
                         }
                         JSONObject CriteriaOr = new JSONObject();
                         CriteriaOr.put("LogicOperator", "or");
