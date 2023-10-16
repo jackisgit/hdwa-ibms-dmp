@@ -20,7 +20,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 
 /**
@@ -57,17 +56,11 @@ public class ClassDefinerService {
                 //添加大类型定义，建筑，项目，楼层，空间
                 jsonArray.addAll(BaseDecConstant.TYPE_DEF);
 
-                //过滤某些无需的类型
-                Iterator<Object> iterator = jsonArray.iterator();
-                while (iterator.hasNext()) {
-                    JSONObject jsonObject = (JSONObject) iterator.next();
-                    String code = jsonObject.getString(BaseDecConstant.CLASS_CODE);
-                    if (code.length() == 8 && code.equals(code.toUpperCase())) {
-                        iterator.remove();
-                    }
-
+                //数据处理
+                for (Object o : jsonArray) {
+                    JSONObject jsonObject = (JSONObject) o;
                     //添加属性
-                    jsonObject.put(BaseDecConstant.CODE, code);
+                    jsonObject.put(BaseDecConstant.CODE, jsonObject.get(BaseDecConstant.CLASS_CODE));
                     jsonObject.put(BaseDecConstant.OBJ_TYPE, jsonObject.get(BaseDecConstant.TYPE));
                 }
                 //写入缓存
