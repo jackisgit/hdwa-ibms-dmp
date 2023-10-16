@@ -13,7 +13,6 @@ import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryConvert;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -458,7 +457,7 @@ public class ObjectDataService {
             QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
-            log.error("查询对象数据出现异常:{}", ExceptionUtils.getStackTrace(e));
+            log.error("查询对象数据出现异常", e);
         }
         return new HashMap<>();
     }
