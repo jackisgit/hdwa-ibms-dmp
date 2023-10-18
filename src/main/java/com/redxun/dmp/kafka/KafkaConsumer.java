@@ -46,6 +46,9 @@ public class KafkaConsumer {
     @NacosValue(value = "${kafka.cache.toSdkLockTimOut}", autoRefreshed = true)
     private Integer cacheKafkaToSdkLockTimeOut;
 
+    @NacosValue(value = "${projectIds}", autoRefreshed = true)
+    private String projectIds;
+
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
@@ -56,6 +59,11 @@ public class KafkaConsumer {
     public void downLoadData(ConsumerRecord<String, String> record) {
         log.warn("=======开始消费实施端消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
+        //验证广场id是否在配置中
+        if (!projectIds.contains(msg.getProjectId())) {
+            log.warn(msg.getProjectId() + "=======此次同步不执行，项目id未配置");
+            return;
+        }
         //同一个广场，限制消费频率
         String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + CacheConstant.KAFKA_CONSUME_FLAG;
         if (Boolean.TRUE.equals(redisTemplate.hasKey(key))) {

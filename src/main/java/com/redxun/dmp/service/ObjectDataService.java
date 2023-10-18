@@ -413,22 +413,22 @@ public class ObjectDataService {
             relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
             JSONObject moduleRelation = relationService.getRelationData(relationParam);
             //objFrom为控制模块id
-            param.setId(moduleRelation.getString(BaseDecConstant.OBJ_FROM));
-            JSONObject module = getObjectDataByIdFeign(param);
-            lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, module);
-
-            //根据控制模块查询配电箱对象
-            if (module != null) {
-                temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
-                temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
-                relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
-                JSONObject distributionBoxRelation = relationService.getRelationData(relationParam);
-                if (distributionBoxRelation != null) {
-                    param.setId(distributionBoxRelation.getString(BaseDecConstant.OBJ_FROM));
-                    lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, getObjectDataByIdFeign(param));
+            if (moduleRelation != null) {
+                param.setId(moduleRelation.getString(BaseDecConstant.OBJ_FROM));
+                JSONObject module = getObjectDataByIdFeign(param);
+                lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, module);
+                //根据控制模块查询配电箱对象
+                if (module != null) {
+                    temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
+                    temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
+                    relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+                    JSONObject distributionBoxRelation = relationService.getRelationData(relationParam);
+                    if (distributionBoxRelation != null) {
+                        param.setId(distributionBoxRelation.getString(BaseDecConstant.OBJ_FROM));
+                        lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, getObjectDataByIdFeign(param));
+                    }
                 }
             }
-
             //查询所属电井对象，因为回路和电井绑定了Eq2Sp关系，直接用所属楼层id就可以查
             if (lightingCircuit.get(BaseDecConstant.LOCATION_SPACE_ID) != null) {
                 param.setId(lightingCircuit.getString(BaseDecConstant.LOCATION_SPACE_ID));
