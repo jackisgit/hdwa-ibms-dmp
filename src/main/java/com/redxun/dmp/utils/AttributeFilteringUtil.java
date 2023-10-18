@@ -23,6 +23,7 @@ public class AttributeFilteringUtil {
         keyWordMap.put("所在建筑", true);
         keyWordMap.put("所属建筑", true);
         keyWordMap.put("所在楼层", true);
+        keyWordMap.put("所属楼层", true);
         keyWordMap.put("所在空间", true);
         keyWordMap.put("被设备控制", true);
         keyWordMap.put("控制设备", true);

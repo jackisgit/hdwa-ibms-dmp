@@ -1,12 +1,12 @@
 package com.redxun.dmp.service;
 
+import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.task.TaskExecutor;
@@ -23,7 +23,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class DataInitializerService implements CommandLineRunner {
 
-    @Value("${projectIds}")
+    @NacosValue(value = "${projectIds}", autoRefreshed = true)
     private String projectIds;
 
     @Qualifier("loadDataExecutor")
