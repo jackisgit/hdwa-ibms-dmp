@@ -7552,7 +7552,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "温度传感器",
+                            "static_value": "温度探测器",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7568,7 +7568,7 @@
                           {
                             "PropertyName": "清单",
                             "allow_pass": "1",
-                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"OTSETP\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"TPS\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offset_level": "0",
                             "query_attached": [
                               {
@@ -7610,7 +7610,7 @@
                           {
                             "filter_rule": "",
                             "PropertyName": "字典编码",
-                            "static_value": "OTSETP",
+                            "static_value": "TPS",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7644,7 +7644,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "湿度传感器",
+                            "static_value": "湿度探测器",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7721,7 +7721,7 @@
                         "PropertyList": [
                           {
                             "PropertyName": "id",
-                            "static_value": "yali",
+                            "static_value": "yiyanghuatan",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7736,7 +7736,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "压力传感器",
+                            "static_value": "一氧化碳探测器",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7752,7 +7752,7 @@
                           {
                             "PropertyName": "清单",
                             "allow_pass": "1",
-                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"DWHPSPS\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"COS\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offset_level": "0",
                             "query_attached": [
                               {
@@ -7794,7 +7794,7 @@
                           {
                             "filter_rule": "",
                             "PropertyName": "字典编码",
-                            "static_value": "DWHPSPS",
+                            "static_value": "COS",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7813,7 +7813,7 @@
                         "PropertyList": [
                           {
                             "PropertyName": "id",
-                            "static_value": "nongdu",
+                            "static_value": "eryanghuatan",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7828,7 +7828,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "浓度传感器",
+                            "static_value": "二氧化碳探测器",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7844,7 +7844,7 @@
                           {
                             "PropertyName": "清单",
                             "allow_pass": "1",
-                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"OTSECT\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"CO2S\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offset_level": "0",
                             "query_attached": [
                               {
@@ -7886,7 +7886,7 @@
                           {
                             "filter_rule": "",
                             "PropertyName": "字典编码",
-                            "static_value": "OTSECT",
+                            "static_value": "COS",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
@@ -7920,7 +7920,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "照度传感器",
+                            "static_value": "照度探测器",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
