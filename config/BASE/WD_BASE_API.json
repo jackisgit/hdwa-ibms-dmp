@@ -10666,7 +10666,7 @@
                         "PropertyList": [
                           {
                             "PropertyName": "id",
-                            "static_value": "qianwubeng",
+                            "static_value": "wushuibeng",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
