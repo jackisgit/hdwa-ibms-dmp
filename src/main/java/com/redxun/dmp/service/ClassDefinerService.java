@@ -68,7 +68,7 @@ public class ClassDefinerService {
                 log.warn(param.getProjectId() + "*****结束查询-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
                 return jsonArray;
             } else {
-                throw new RuntimeException("查询构建平台数据异常");
+                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
             }
         } catch (Exception e) {
             log.error(param.getProjectId() + "***加载查询定义数据异常", e);

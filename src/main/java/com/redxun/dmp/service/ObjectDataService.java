@@ -79,7 +79,7 @@ public class ObjectDataService {
                     return null;
                 }
             } else {
-                throw new RuntimeException("查询构建平台数据异常");
+                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
             }
 
             //需要过滤的对象
