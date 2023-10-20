@@ -11541,7 +11541,7 @@
                           {
                             "PropertyName": "清单",
                             "allow_pass": "1",
-                            "query_sql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"space\",\"classCode\":\"PowerSupplyZone\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objFrom\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechInArch\",\"relCode\":\"Sp2Sy\"        },\"Criteria\": {\"objTo\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gaoyapeidianxitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "query_sql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"space\",\"classCode\":\"PowerSupplyZone\"},\"Criteria\":{}}",
                             "offset_level": "0",
                             "query_attached": [
                               {
