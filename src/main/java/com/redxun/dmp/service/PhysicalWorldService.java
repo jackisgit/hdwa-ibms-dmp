@@ -178,22 +178,20 @@ public class PhysicalWorldService {
                 for (Object tempObj : objArray) {
                     repository.id2object.put(((JSONObject) tempObj).get(BaseDecConstant.ID).toString(), (JSONObject) tempObj);
                 }
+                SceneDataSet sceneDataSet = new SceneDataSet(false);
 
                 //点位数据
                 SceneDataSet infoArray = repository.infoArrayDic.get(code);
-                if (infoArray == null) {
+                if (infoArray != null) {
+                    infoArray.set.forEach(tempInfo -> {
+                        //查看类型
+                        if (BaseApiUtil.getInfoTypeByTag(tempInfo) != 0) {
+                            sceneDataSet.setColChange(tempInfo.get(BaseDecConstant.CODE).value_prim.value.toString());
+                        }
+                    });
+                } else {
                     log.warn("***" + code + "：未查询到点位数据");
-                    continue;
                 }
-
-                SceneDataSet sceneDataSet = new SceneDataSet(false);
-                infoArray.set.forEach(tempInfo -> {
-                    //查看类型
-                    if (BaseApiUtil.getInfoTypeByTag(tempInfo) != 0) {
-                        sceneDataSet.setColChange(tempInfo.get(BaseDecConstant.CODE).value_prim.value.toString());
-                    }
-                });
-
                 sceneDataSet.set = BaseApiUtil.arrayToSdoList(objArray);
                 repository.objectArrayAll.set.addAll(sceneDataSet.set);
 
@@ -299,35 +297,37 @@ public class PhysicalWorldService {
                 }
                 //类型对应的点位定义数据
                 SceneDataSet infoArray = repository.infoArrayDic.get(code);
-                infoArray.set.stream()
-                        //筛选手自动点位
-                        .filter(sdo -> sdo.get(BaseDecConstant.CODE).value_prim.value.toString().equals(BaseDecConstant.MANUAL_AUTO_SET))
-                        //筛选后的处理
-                        .forEach(sdo -> {
-                            //code对应的对象数据列表
-                            SceneDataSet tempSds = repository.objectArrayDic.get(code);
-                            tempSds.set.forEach(obj -> {
-                                //对象id
-                                String objId = (String) obj.get(BaseDecConstant.ID).value_prim.value;
-                                //存在手自动点位的对象数据
-                                SceneDataValue isExist = null;
-                                for (String key : obj.keySet()) {
-                                    if (key.equals(BaseDecConstant.MANUAL_AUTO_SET)) {
-                                        isExist = obj.get(key);
-                                        break;
+                if (infoArray != null) {
+                    infoArray.set.stream()
+                            //筛选手自动点位
+                            .filter(sdo -> sdo.get(BaseDecConstant.CODE).value_prim.value.toString().equals(BaseDecConstant.MANUAL_AUTO_SET))
+                            //筛选后的处理
+                            .forEach(sdo -> {
+                                //code对应的对象数据列表
+                                SceneDataSet tempSds = repository.objectArrayDic.get(code);
+                                tempSds.set.forEach(obj -> {
+                                    //对象id
+                                    String objId = (String) obj.get(BaseDecConstant.ID).value_prim.value;
+                                    //存在手自动点位的对象数据
+                                    SceneDataValue isExist = null;
+                                    for (String key : obj.keySet()) {
+                                        if (key.equals(BaseDecConstant.MANUAL_AUTO_SET)) {
+                                            isExist = obj.get(key);
+                                            break;
+                                        }
                                     }
-                                }
-                                //不存在的加入点
-                                if (isExist == null) {
-                                    isExist = new SceneDataValue();
-                                    isExist.value_prim = new SceneDataPrimitive();
-                                    obj.put(BaseDecConstant.MANUAL_AUTO_SET, isExist);
-                                }
-                                //重写手自动点位值
-                                isExist.value_prim.value = BaseDecConstant.MANUAL_AUTO_SET + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
-                            });
+                                    //不存在的加入点
+                                    if (isExist == null) {
+                                        isExist = new SceneDataValue();
+                                        isExist.value_prim = new SceneDataPrimitive();
+                                        obj.put(BaseDecConstant.MANUAL_AUTO_SET, isExist);
+                                    }
+                                    //重写手自动点位值
+                                    isExist.value_prim.value = BaseDecConstant.MANUAL_AUTO_SET + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
+                                });
 
-                        });
+                            });
+                }
             });
         } catch (Exception e) {
             log.error(param.getProjectId() + "加载-物理世界-关系数据-出现错误", e);

@@ -62,7 +62,7 @@ public class RelationService {
                     throw new RuntimeException(param.getProjectId() + "：构建平台未查询到数据");
                 }
             } else {
-                throw new RuntimeException("查询构建平台数据异常");
+                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
             }
 
             //添加属性
