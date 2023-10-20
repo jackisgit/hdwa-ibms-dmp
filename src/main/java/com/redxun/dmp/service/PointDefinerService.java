@@ -64,12 +64,18 @@ public class PointDefinerService {
                     for (Object o : pointArray) {
                         JSONObject jsonObject = (JSONObject) o;
                         jsonObject.put(BaseDecConstant.FIRST_TAG, jsonObject.get(BaseDecConstant.TYPE_NAME));
+
+                        //处理dataSource去除转义
+                        String dataSource = jsonObject.getString(BaseDecConstant.DATA_SOURCE);
+                        if (dataSource != null) {
+                            jsonObject.put(BaseDecConstant.DATA_SOURCE, JSONArray.parseArray(dataSource));
+                        }
                     }
                     if (pointArray.size() > 0) {
                         classToPointMap.put(code, pointArray);
                     }
                 } else {
-                    throw new RuntimeException("查询构建平台数据异常");
+                    throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
                 }
             }
             //加入缺少的大类型定义
