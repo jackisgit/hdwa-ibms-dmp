@@ -10681,7 +10681,7 @@
                           },
                           {
                             "PropertyName": "名称",
-                            "static_value": "潜污泵",
+                            "static_value": "污水泵",
                             "allow_pass": "1",
                             "query_sql": "",
                             "offset_level": "0",
