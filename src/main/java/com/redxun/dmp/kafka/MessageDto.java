@@ -32,7 +32,7 @@ public class MessageDto {
     private String groupCode;
 
     /**
-     * 消息类型
+     * 消息类型 0为全部更新下载 1为逻辑编组更新下载
      */
-    private String msgType;
+    private String msgType = "0";
 }

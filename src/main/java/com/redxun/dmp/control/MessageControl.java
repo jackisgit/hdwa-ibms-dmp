@@ -28,7 +28,7 @@ public class MessageControl {
     private String dmpToSdkTopic;
 
     /**
-     * 云端系统调用发送消息给边端下载最新数据
+     * 云端系统调用发送消息给边端下载最新数据，目前是逻辑编组调用，边端只下载逻辑编组数据
      *
      * @param messageDto
      * @return
@@ -39,6 +39,7 @@ public class MessageControl {
         messageDto.setTopic(dmpToSdkTopic);
         messageDto.setProjectId(messageDto.getProjectId());
         messageDto.setMessage("接口调用-下载最新数据");
+        messageDto.setMsgType("1");
         kafkaProducer.sendMessage(messageDto);
         return R.ok("ok");
     }
