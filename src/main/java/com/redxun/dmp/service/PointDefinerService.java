@@ -27,8 +27,6 @@ import java.util.Map;
 @Service
 public class PointDefinerService {
 
-    @Autowired
-    private ClassDefinerService classDefinerService;
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
@@ -45,7 +43,7 @@ public class PointDefinerService {
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
+    public Object loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
             log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
@@ -83,7 +81,7 @@ public class PointDefinerService {
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));
             log.warn(param.getProjectId() + "*****结束查询-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return classToPointMap;
+            return "ok";
         } catch (Exception e) {
             log.error(param.getProjectId() + "查询点位定义数据异常", e);
             throw e;
