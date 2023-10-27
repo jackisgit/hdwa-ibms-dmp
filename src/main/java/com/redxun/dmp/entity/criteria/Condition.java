@@ -1,7 +1,7 @@
 package com.redxun.dmp.entity.criteria;
 
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataValue;
 
 import java.util.List;
 import java.util.Map;
@@ -21,7 +21,7 @@ public class Condition {
             this.type = "and";
         }
 
-        public boolean match(SceneDataObject item) {
+        public boolean match(DataObject item) {
             for (ConditionBase criteria : this.criteriaList) {
                 if (!criteria.match(item)) {
                     return false;
@@ -38,7 +38,7 @@ public class Condition {
             this.type = "not";
         }
 
-        public boolean match(SceneDataObject item) {
+        public boolean match(DataObject item) {
             return !criteria.match(item);
         }
     }
@@ -50,7 +50,7 @@ public class Condition {
             this.type = "or";
         }
 
-        public boolean match(SceneDataObject item) {
+        public boolean match(DataObject item) {
             for (ConditionBase criteria : this.criteriaList) {
                 if (criteria.match(item)) {
                     return true;
@@ -67,10 +67,10 @@ public class Condition {
             this.type = "default";
         }
 
-        public boolean match(SceneDataObject item) {
+        public boolean match(DataObject item) {
             for (String column : column2MatchList.keySet()) {
                 List<MatchBase> matchList = column2MatchList.get(column);
-                SceneDataValue sdv = item.get(column);
+                DataValue sdv = item.get(column);
                 for (MatchBase match : matchList) {
                     if (!match.match(sdv)) {
                         return false;

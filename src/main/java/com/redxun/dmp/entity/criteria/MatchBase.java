@@ -1,7 +1,7 @@
 package com.redxun.dmp.entity.criteria;
 
 
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataValue;
 
 /**
  * @author abao
@@ -15,7 +15,7 @@ public abstract class MatchBase {
      * @param item
      * @return
      */
-    public abstract boolean match(SceneDataValue item);
+    public abstract boolean match(DataValue item);
 
     /**
      * 修改方法

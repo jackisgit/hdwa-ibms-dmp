@@ -594,9 +594,9 @@ public class BaseDecConstant {
 
 
     /**
-     * read_level String
+     * readLevel String
      */
-    public static final String READ_LEVEL = "read_level";
+    public static final String READ_LEVEL = "readLevel";
 
 
     /**

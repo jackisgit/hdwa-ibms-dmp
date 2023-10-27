@@ -4,7 +4,7 @@ package com.redxun.dmp.entity.scene;
  * @author abao
  * @since 2023/7/25
  */
-public class SceneDataPrimitive {
+public class DataPrimitive {
 
     public Object value;
     public boolean change;

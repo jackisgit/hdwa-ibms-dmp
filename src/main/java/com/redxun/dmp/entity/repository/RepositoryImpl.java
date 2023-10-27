@@ -2,8 +2,8 @@ package com.redxun.dmp.entity.repository;
 
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataSet;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataSet;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,7 +29,7 @@ public class RepositoryImpl extends RepositoryBase {
      * <p>类型定义-全量数据</p>
      * <p>数据来源classArray</p>
      */
-    public SceneDataSet classArray = new SceneDataSet(false);
+    public DataSet classArray = new DataSet(false);
 
     /**
      * <p>类型定义-全量数据</p>
@@ -66,7 +66,7 @@ public class RepositoryImpl extends RepositoryBase {
      * <p>code--->sds</p>
      * <p>数据来源pointArray</p>
      */
-    public Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
+    public Map<String, DataSet> infoArrayDic = new ConcurrentHashMap<>(16);
 
 
     /**
@@ -80,56 +80,56 @@ public class RepositoryImpl extends RepositoryBase {
      * <p>对象数据--所有对象数据</p>
      * <p>数据来源objectArray</p>
      */
-    public SceneDataSet objectArrayAll = new SceneDataSet(false);
+    public DataSet objectArrayAll = new DataSet(false);
 
     /**
      * <p>对象数据--id-sdo</p>
      * * <p>id--->sdo</p>
      * <p>数据来源objectArray</p>
      */
-    public Map<String, SceneDataObject> id2sdv = new ConcurrentHashMap<>(16);
+    public Map<String, DataObject> id2sdv = new ConcurrentHashMap<>(16);
 
     /**
      * <p>对象数据--code-对象列表</p>
      * * <p>code--->sds</p>
      * <p>数据来源objectArray</p>
      */
-    public Map<String, SceneDataSet> objectArrayDic = new ConcurrentHashMap<>(16);
+    public Map<String, DataSet> objectArrayDic = new ConcurrentHashMap<>(16);
 
     /**
      * <p>对象数据--objType-（id-对象数据）</p>
      * <p>objType--->（id-->sdo）</p>
      * <p>数据来源objectArray</p>
      */
-    public Map<String, Map<String, SceneDataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
+    public Map<String, Map<String, DataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
 
     /**
      * <p>关系数据--graphCode-（relCode-关系数据）</p>
      * <p>graphCode 图例编码--->（relCode-->sds）</p>
      * <p>数据来源relationArray</p>
      */
-    public Map<String, Map<String, SceneDataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
+    public Map<String, Map<String, DataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
 
     /**
      * <p>关系数据--graphCode-关系数据</p>
      * <p>graphCode 图例编码--->sds</p>
      * <p>数据来源relationArray</p>
      */
-    public Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<>(16);
+    public Map<String, DataSet> graphCodeDic = new ConcurrentHashMap<>(16);
 
     /**
      * <p>关系数据--relCode-关系数据</p>
      * <p>relCode 关系编码--->sds</p>
      * <p>数据来源relationArray</p>
      */
-    public Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<>(16);
+    public Map<String, DataSet> relCodeDic = new ConcurrentHashMap<>(16);
 
     /**
      * <p>关系数据--全量数据</p>
      * <p>sds</p>
      * <p>数据来源relationArray</p>
      */
-    public SceneDataSet relationAll = new SceneDataSet(false);
+    public DataSet relationAll = new DataSet(false);
 
 
     public RepositoryImpl(String groupCode, String projectId) {
@@ -146,8 +146,8 @@ public class RepositoryImpl extends RepositoryBase {
      * @param str
      * @return
      */
-    public SceneDataSet parseSource(JSONObject object, String str) {
-        SceneDataSet result = null;
+    public DataSet parseSource(JSONObject object, String str) {
+        DataSet result = null;
         if (str.equals(BaseDecConstant.RWD)) {
             String rwd = (object.get(BaseDecConstant.RWD)).toString();
             switch (rwd) {
@@ -200,7 +200,7 @@ public class RepositoryImpl extends RepositoryBase {
                 default:
             }
             if (result == null) {
-                result = new SceneDataSet(false);
+                result = new DataSet(false);
                 result.setRowChange(false);
             }
         }

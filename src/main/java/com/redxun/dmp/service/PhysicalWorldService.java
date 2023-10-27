@@ -8,10 +8,10 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.enums.RelationModel;
 import com.redxun.dmp.entity.param.*;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataPrimitive;
-import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataPrimitive;
+import com.redxun.dmp.entity.scene.DataSet;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -140,9 +140,9 @@ public class PhysicalWorldService {
         log.warn(param.getProjectId() + "*****开始加载-物理世界-点位定义数据");
         try {
             JSONObject pointMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER));
-            Map<String, SceneDataSet> infoArrayDic = new ConcurrentHashMap<>(16);
+            Map<String, DataSet> infoArrayDic = new ConcurrentHashMap<>(16);
             pointMap.forEach((o, o2) -> {
-                SceneDataSet sds = new SceneDataSet(false);
+                DataSet sds = new DataSet(false);
                 sds.set = BaseApiUtil.arrayToSdoList((JSONArray) o2);
                 infoArrayDic.put(o, sds);
             });
@@ -164,7 +164,7 @@ public class PhysicalWorldService {
         log.warn(param.getProjectId() + "*****开始加载-物理世界-对象数据");
         try {
             JSONObject objectMap = JSON.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT));
-            Map<String, SceneDataSet> objectArray = new ConcurrentHashMap<>(16);
+            Map<String, DataSet> objectArray = new ConcurrentHashMap<>(16);
 
             for (Object temp : objectMap.keySet()) {
                 String code = temp.toString();
@@ -178,35 +178,35 @@ public class PhysicalWorldService {
                 for (Object tempObj : objArray) {
                     repository.id2object.put(((JSONObject) tempObj).get(BaseDecConstant.ID).toString(), (JSONObject) tempObj);
                 }
-                SceneDataSet sceneDataSet = new SceneDataSet(false);
+                DataSet dataSet = new DataSet(false);
 
                 //点位数据
-                SceneDataSet infoArray = repository.infoArrayDic.get(code);
+                DataSet infoArray = repository.infoArrayDic.get(code);
                 if (infoArray != null) {
                     infoArray.set.forEach(tempInfo -> {
                         //查看类型
                         if (BaseApiUtil.getInfoTypeByTag(tempInfo) != 0) {
-                            sceneDataSet.setColChange(tempInfo.get(BaseDecConstant.CODE).value_prim.value.toString());
+                            dataSet.setColChange(tempInfo.get(BaseDecConstant.CODE).valuePrim.value.toString());
                         }
                     });
                 } else {
                     log.warn("***" + code + "：未查询到点位数据");
                 }
-                sceneDataSet.set = BaseApiUtil.arrayToSdoList(objArray);
-                repository.objectArrayAll.set.addAll(sceneDataSet.set);
+                dataSet.set = BaseApiUtil.arrayToSdoList(objArray);
+                repository.objectArrayAll.set.addAll(dataSet.set);
 
-                for (SceneDataObject sdo : sceneDataSet.set) {
-                    repository.id2sdv.put((String) sdo.value_object.get(BaseDecConstant.ID).value_prim.value, sdo);
+                for (DataObject sdo : dataSet.set) {
+                    repository.id2sdv.put((String) sdo.valueObject.get(BaseDecConstant.ID).valuePrim.value, sdo);
                 }
 
-                objectArray.put(code, sceneDataSet);
+                objectArray.put(code, dataSet);
                 String objType = repository.code2objTypeMap.get(code);
                 if (objType != null) {
                     if (!objectArray.containsKey(objType)) {
-                        objectArray.put(objType, new SceneDataSet(false));
+                        objectArray.put(objType, new DataSet(false));
                     }
-                    objectArray.get(objType).set.addAll(sceneDataSet.set);
-                    for (String col : sceneDataSet.getColChange().keySet()) {
+                    objectArray.get(objType).set.addAll(dataSet.set);
+                    for (String col : dataSet.getColChange().keySet()) {
                         objectArray.get(objType).setColChange(col);
                     }
                 }
@@ -227,15 +227,15 @@ public class PhysicalWorldService {
     public void loadRelationConfig(PhysicalParam param) {
         RepositoryImpl repository = param.getRepository();
         //根据关系枚举匹配对象类型和对象数据
-        Map<String, Map<String, SceneDataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
+        Map<String, Map<String, DataObject>> objType2id2Value = new ConcurrentHashMap<>(16);
         RelationModel.listObjType().forEach(objType -> {
             //对象类型-->对象列表
-            SceneDataSet sdvList = repository.objectArrayDic.get(objType);
+            DataSet sdvList = repository.objectArrayDic.get(objType);
             //对象id-->对象值
-            Map<String, SceneDataObject> id2Value = new ConcurrentHashMap<>(16);
+            Map<String, DataObject> id2Value = new ConcurrentHashMap<>(16);
             if (sdvList != null && sdvList.set != null) {
-                for (SceneDataObject sdv : sdvList.set) {
-                    id2Value.put(sdv.value_object.get(BaseDecConstant.ID).value_prim.value.toString(), sdv);
+                for (DataObject sdv : sdvList.set) {
+                    id2Value.put(sdv.valueObject.get(BaseDecConstant.ID).valuePrim.value.toString(), sdv);
                 }
             }
             objType2id2Value.put(objType, id2Value);
@@ -254,21 +254,21 @@ public class PhysicalWorldService {
         RepositoryImpl repository = param.getRepository();
         try {
             JSONObject relationArray = JSONArray.parseObject(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION));
-            Map<String, Map<String, SceneDataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
-            Map<String, SceneDataSet> graphCodeDic = new ConcurrentHashMap<>(16);
-            Map<String, SceneDataSet> relCodeDic = new ConcurrentHashMap<>(16);
+            Map<String, Map<String, DataSet>> relationArrayDic = new ConcurrentHashMap<>(16);
+            Map<String, DataSet> graphCodeDic = new ConcurrentHashMap<>(16);
+            Map<String, DataSet> relCodeDic = new ConcurrentHashMap<>(16);
             //解析保存数据
             //外层图例
             RelationModel.listGraphCode().forEach(s -> {
-                Map<String, SceneDataSet> tempMap = new HashMap<>(16);
-                SceneDataSet graphCodeSet = new SceneDataSet(false);
+                Map<String, DataSet> tempMap = new HashMap<>(16);
+                DataSet graphCodeSet = new DataSet(false);
                 //内存关系编码
                 relationArray.forEach((relCode, data) -> {
                     if (!(Objects.requireNonNull(RelationModel.getRelation(relCode))).getGraphCode().equals(s)) {
                         return;
                     }
 
-                    SceneDataSet sds = new SceneDataSet(false);
+                    DataSet sds = new DataSet(false);
                     sds.set = BaseApiUtil.arrayToSdoList((JSONArray) data);
 
                     tempMap.put(relCode, sds);
@@ -276,7 +276,7 @@ public class PhysicalWorldService {
 
                     //不存在先实例避免报错
                     if (!relCodeDic.containsKey(relCode)) {
-                        relCodeDic.put(relCode, new SceneDataSet(false));
+                        relCodeDic.put(relCode, new DataSet(false));
                     }
                     relCodeDic.get(relCode).set.addAll(sds.set);
                     repository.relationAll.set.addAll(sds.set);
@@ -296,20 +296,20 @@ public class PhysicalWorldService {
                     return;
                 }
                 //类型对应的点位定义数据
-                SceneDataSet infoArray = repository.infoArrayDic.get(code);
+                DataSet infoArray = repository.infoArrayDic.get(code);
                 if (infoArray != null) {
                     infoArray.set.stream()
                             //筛选手自动点位
-                            .filter(sdo -> sdo.get(BaseDecConstant.CODE).value_prim.value.toString().equals(BaseDecConstant.MANUAL_AUTO_SET))
+                            .filter(sdo -> sdo.get(BaseDecConstant.CODE).valuePrim.value.toString().equals(BaseDecConstant.MANUAL_AUTO_SET))
                             //筛选后的处理
                             .forEach(sdo -> {
                                 //code对应的对象数据列表
-                                SceneDataSet tempSds = repository.objectArrayDic.get(code);
+                                DataSet tempSds = repository.objectArrayDic.get(code);
                                 tempSds.set.forEach(obj -> {
                                     //对象id
-                                    String objId = (String) obj.get(BaseDecConstant.ID).value_prim.value;
+                                    String objId = (String) obj.get(BaseDecConstant.ID).valuePrim.value;
                                     //存在手自动点位的对象数据
-                                    SceneDataValue isExist = null;
+                                    DataValue isExist = null;
                                     for (String key : obj.keySet()) {
                                         if (key.equals(BaseDecConstant.MANUAL_AUTO_SET)) {
                                             isExist = obj.get(key);
@@ -318,12 +318,12 @@ public class PhysicalWorldService {
                                     }
                                     //不存在的加入点
                                     if (isExist == null) {
-                                        isExist = new SceneDataValue();
-                                        isExist.value_prim = new SceneDataPrimitive();
+                                        isExist = new DataValue();
+                                        isExist.valuePrim = new DataPrimitive();
                                         obj.put(BaseDecConstant.MANUAL_AUTO_SET, isExist);
                                     }
                                     //重写手自动点位值
-                                    isExist.value_prim.value = BaseDecConstant.MANUAL_AUTO_SET + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
+                                    isExist.valuePrim.value = BaseDecConstant.MANUAL_AUTO_SET + "_" + code + "_" + objId.substring(objId.length() - 8) + "-" + 903;
                                 });
 
                             });
@@ -356,73 +356,73 @@ public class PhysicalWorldService {
                 //主对象
                 if (StringUtils.isNotBlank(rel.getFromName()) && StringUtils.isNotBlank(rel.getFromMultiple())) {
                     //主对象数据
-                    Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+                    Map<String, DataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
 
                     fromObjectMap.forEach((s, sdo) -> {
                         //前面添加的属性名称
-                        SceneDataObject sdvFrom = fromObjectMap.get(s);
-                        SceneDataValue sdvFromItem = sdvFrom.value_object.get(rel.getFromName());
+                        DataObject sdvFrom = fromObjectMap.get(s);
+                        DataValue sdvFromItem = sdvFrom.valueObject.get(rel.getFromName());
 
-                        if (sdvFromItem.value_array != null) {
+                        if (sdvFromItem.valueArray != null) {
                             //主对象数据
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName() + BaseDecConstant.ID2, null);
-                            tempSdv.value_prim = new SceneDataPrimitive();
+                            DataValue tempSdv = new DataValue(repository, sdo, rel.getFromName() + BaseDecConstant.ID2, null);
+                            tempSdv.valuePrim = new DataPrimitive();
 
                             //只有一条数据
-                            if (sdvFromItem.value_array.set.size() == 1) {
-                                tempSdv.value_prim.value = sdvFromItem.value_array.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).value_prim.value;
+                            if (sdvFromItem.valueArray.set.size() == 1) {
+                                tempSdv.valuePrim.value = sdvFromItem.valueArray.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).valuePrim.value;
                             }
                             //多条数据
-                            else if (sdvFromItem.value_array.set.size() > 1) {
+                            else if (sdvFromItem.valueArray.set.size() > 1) {
                                 //从对象数据列表
-                                sdvFromItem.value_array.set.forEach(tempSdo -> {
+                                sdvFromItem.valueArray.set.forEach(tempSdo -> {
                                     //赋值
-                                    if (tempSdv.value_prim.value == null) {
-                                        tempSdv.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
+                                    if (tempSdv.valuePrim.value == null) {
+                                        tempSdv.valuePrim.value = tempSdo.get(BaseDecConstant.ID).valuePrim.value;
                                     } else {
                                         //说明有多个关系
-                                        if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(sdvFrom.value_object.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.value_prim.value + "、" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                        if (!tempSdv.valuePrim.value.equals(tempSdo.get(BaseDecConstant.ID).valuePrim.value)) {
+                                            log.error(sdvFrom.valueObject.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.valuePrim.value + "、" + tempSdo.get(BaseDecConstant.ID).valuePrim.value);
                                         }
                                     }
                                 });
                             }
-                            sdvFrom.value_object.put(rel.getFromName() + "-id", tempSdv);
+                            sdvFrom.valueObject.put(rel.getFromName() + "-id", tempSdv);
                         }
                     });
                 }
                 //从对象
                 if (StringUtils.isNotBlank(rel.getToName()) && StringUtils.isNotBlank(rel.getToMultiple())) {
                     //主对象数据
-                    Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+                    Map<String, DataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
                     toObjectMap.forEach((s, sdo) -> {
                         //前面添加的属性名称
-                        SceneDataObject sdvTo = toObjectMap.get(s);
-                        SceneDataValue sdvToItem = sdvTo.value_object.get(rel.getToName());
-                        if (sdvToItem.value_array != null) {
+                        DataObject sdvTo = toObjectMap.get(s);
+                        DataValue sdvToItem = sdvTo.valueObject.get(rel.getToName());
+                        if (sdvToItem.valueArray != null) {
                             //主对象数据
-                            SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName() + BaseDecConstant.ID2, null);
-                            tempSdv.value_prim = new SceneDataPrimitive();
+                            DataValue tempSdv = new DataValue(repository, sdo, rel.getToName() + BaseDecConstant.ID2, null);
+                            tempSdv.valuePrim = new DataPrimitive();
                             //只有一条数据
-                            if (sdvToItem.value_array.set.size() == 1) {
-                                tempSdv.value_prim.value = sdvToItem.value_array.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).value_prim.value;
+                            if (sdvToItem.valueArray.set.size() == 1) {
+                                tempSdv.valuePrim.value = sdvToItem.valueArray.set.get(BigInteger.ZERO.intValue()).get(BaseDecConstant.ID).valuePrim.value;
                             }
                             //多条数据
-                            else if (sdvToItem.value_array.set.size() > 1) {
+                            else if (sdvToItem.valueArray.set.size() > 1) {
                                 //从对象数据列表
-                                sdvToItem.value_array.set.forEach(tempSdo -> {
+                                sdvToItem.valueArray.set.forEach(tempSdo -> {
                                     //赋值
-                                    if (tempSdv.value_prim.value == null) {
-                                        tempSdv.value_prim.value = tempSdo.get(BaseDecConstant.ID).value_prim.value;
+                                    if (tempSdv.valuePrim.value == null) {
+                                        tempSdv.valuePrim.value = tempSdo.get(BaseDecConstant.ID).valuePrim.value;
                                     } else {
                                         //说明有多个关系
-                                        if (!tempSdv.value_prim.value.equals(tempSdo.get(BaseDecConstant.ID).value_prim.value)) {
-                                            log.error(sdvTo.value_object.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.value_prim.value + "、" + tempSdo.get(BaseDecConstant.ID).value_prim.value);
+                                        if (!tempSdv.valuePrim.value.equals(tempSdo.get(BaseDecConstant.ID).valuePrim.value)) {
+                                            log.error(sdvTo.valueObject.get(BaseDecConstant.ID) + "----" + rel.getGraphCode() + "----" + rel.getRelCode() + "----绑定了多个：" + tempSdv.valuePrim.value + "、" + tempSdo.get(BaseDecConstant.ID).valuePrim.value);
                                         }
                                     }
                                 });
                             }
-                            sdvTo.value_object.put(rel.getToName() + "-id", tempSdv);
+                            sdvTo.valueObject.put(rel.getToName() + "-id", tempSdv);
                         }
                     });
                 }
@@ -447,19 +447,19 @@ public class PhysicalWorldService {
                 return;
             }
             //主对象数据
-            Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+            Map<String, DataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
             //从对象数据
-            Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+            Map<String, DataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
             //主对象角度有数据，添加属性名称
             if (StringUtils.isNotEmpty(rel.getFromName())) {
                 fromObjectMap.forEach((s, sdo) -> {
                     //加入属性
-                    if (!sdo.value_object.containsKey(rel.getFromName())) {
-                        SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getFromName(), null);
-                        tempSdv.value_array = new SceneDataSet(false);
-                        tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+                    if (!sdo.valueObject.containsKey(rel.getFromName())) {
+                        DataValue tempSdv = new DataValue(repository, sdo, rel.getFromName(), null);
+                        tempSdv.valueArray = new DataSet(false);
+                        tempSdv.valueArray.set = new CopyOnWriteArrayList<>();
 
-                        sdo.value_object.put(rel.getFromName(), tempSdv);
+                        sdo.valueObject.put(rel.getFromName(), tempSdv);
                     }
                 });
             }
@@ -467,12 +467,12 @@ public class PhysicalWorldService {
             if (StringUtils.isNotEmpty(rel.getToName())) {
                 toObjectMap.forEach((s, sdo) -> {
                     //加入属性
-                    if (!sdo.value_object.containsKey(rel.getToName())) {
-                        SceneDataValue tempSdv = new SceneDataValue(repository, sdo, rel.getToName(), null);
-                        tempSdv.value_array = new SceneDataSet(false);
-                        tempSdv.value_array.set = new CopyOnWriteArrayList<>();
+                    if (!sdo.valueObject.containsKey(rel.getToName())) {
+                        DataValue tempSdv = new DataValue(repository, sdo, rel.getToName(), null);
+                        tempSdv.valueArray = new DataSet(false);
+                        tempSdv.valueArray.set = new CopyOnWriteArrayList<>();
 
-                        sdo.value_object.put(rel.getToName(), tempSdv);
+                        sdo.valueObject.put(rel.getToName(), tempSdv);
                     }
                 });
             }
@@ -495,31 +495,31 @@ public class PhysicalWorldService {
                         return;
                     }
                     //图例--relCode--object
-                    List<SceneDataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
+                    List<DataObject> sdoList = repository.relationArrayDic.get(rel.getGraphCode()).get(rel.getRelCode()).set;
                     //主对象数据集合
-                    Map<String, SceneDataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
+                    Map<String, DataObject> fromObjectMap = repository.objType2id2Value.get(rel.getObjFrom());
                     //从对象数据集合
-                    Map<String, SceneDataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
+                    Map<String, DataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
 
                     sdoList.forEach(tempSdo -> {
                         //根据主对象id查找主对象数据
-                        SceneDataObject objFrom = fromObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_FROM).value_prim.value.toString());
+                        DataObject objFrom = fromObjectMap.get(tempSdo.valueObject.get(BaseDecConstant.OBJ_FROM).valuePrim.value.toString());
                         //根据从对象id查找从对象数据
-                        SceneDataObject objTo = toObjectMap.get(tempSdo.value_object.get(BaseDecConstant.OBJ_TO).value_prim.value.toString());
+                        DataObject objTo = toObjectMap.get(tempSdo.valueObject.get(BaseDecConstant.OBJ_TO).valuePrim.value.toString());
 
                         if (objFrom == null || objTo == null) {
                             return;
                         }
                         //主对象属性添加从对象id
                         if (StringUtils.isNotEmpty(rel.getFromName())) {
-                            SceneDataValue tempSdv = objFrom.value_object.get(rel.getFromName());
-                            tempSdv.value_array.set.add(objTo);
+                            DataValue tempSdv = objFrom.valueObject.get(rel.getFromName());
+                            tempSdv.valueArray.set.add(objTo);
                         }
 
                         //从对象属性添加主对象id
                         if (StringUtils.isNotEmpty(rel.getToName())) {
-                            SceneDataValue tempSdv = objTo.value_object.get(rel.getToName());
-                            tempSdv.value_array.set.add(objFrom);
+                            DataValue tempSdv = objTo.valueObject.get(rel.getToName());
+                            tempSdv.valueArray.set.add(objFrom);
                         }
                     });
                 });

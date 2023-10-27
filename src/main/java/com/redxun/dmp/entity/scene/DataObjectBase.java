@@ -8,12 +8,12 @@ import lombok.Data;
  * 场景对象
  */
 @Data
-public class SceneObject {
+public class DataObjectBase {
 
     /**
      * 属性集合，一个包含多个对象 为一个整体
      */
-    public SceneProperty[] propertyList;
-    public String allow_pass = "1";
+    public DataProperty[] propertyList;
+    public String allowPass = "1";
 
 }

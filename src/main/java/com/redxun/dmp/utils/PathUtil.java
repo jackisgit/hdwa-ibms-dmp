@@ -2,10 +2,10 @@ package com.redxun.dmp.utils;
 
 import com.alibaba.fastjson.JSONArray;
 import com.redxun.dmp.entity.repository.RepositoryBase;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.entity.scene.SceneObject;
-import com.redxun.dmp.entity.scene.SceneProperty;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataObjectBase;
+import com.redxun.dmp.entity.scene.DataProperty;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.exception.ExceptionItem;
 
 import java.util.List;
@@ -39,8 +39,8 @@ public class PathUtil {
             }
             tmpList.add(parentData);
             Integer soIndex = null;
-            if (parentData instanceof SceneProperty) {
-                SceneProperty tmpProperty = (SceneProperty) parentData;
+            if (parentData instanceof DataProperty) {
+                DataProperty tmpProperty = (DataProperty) parentData;
                 if (Repository.attachproperty2host.containsKey(tmpProperty)) {
                     parentData = Repository.attachproperty2host.get(tmpProperty);
                 } else if (Repository.property2customobject.containsKey(tmpProperty)) {
@@ -50,12 +50,12 @@ public class PathUtil {
                 } else {
                     throw new ExceptionItem(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
                 }
-            } else if (parentData instanceof SceneObject) {
-                SceneObject tmpObject = (SceneObject) parentData;
+            } else if (parentData instanceof DataObjectBase) {
+                DataObjectBase tmpObject = (DataObjectBase) parentData;
                 if (Repository.staticobject2host.containsKey(tmpObject)) {
                     parentData = Repository.staticobject2host.get(tmpObject);
                     soIndex = Repository.staticobject2index.get(tmpObject);
-                } else if (parentData == Repository.sceneObject) {
+                } else if (parentData == Repository.dataObjectBase) {
                     break;
                 } else {
                     throw new ExceptionItem(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
@@ -67,13 +67,13 @@ public class PathUtil {
         StringBuilder sb = new StringBuilder();
         for (int i = tmpList.size() - 1; i >= 0; i--) {
             Object obj = tmpList.get(i);
-            if (obj instanceof SceneProperty) {
-                SceneProperty ss = (SceneProperty) obj;
+            if (obj instanceof DataProperty) {
+                DataProperty ss = (DataProperty) obj;
                 if (sb.length() > 0) {
                     sb.append("-");
                 }
                 sb.append(ss.propertyName);
-            } else if (obj instanceof SceneObject) {
+            } else if (obj instanceof DataObjectBase) {
                 Integer soIndex = tmpIndexList.get(i);
                 if (soIndex != null) {
                     sb.append("[").append(soIndex).append("]");
@@ -108,11 +108,11 @@ public class PathUtil {
             Object tmp = sv;
             while (tmp != null) {
                 list.add(0, tmp);
-                if (tmp instanceof SceneDataValue) {
-                    SceneDataValue tmpData = (SceneDataValue) tmp;
+                if (tmp instanceof DataValue) {
+                    DataValue tmpData = (DataValue) tmp;
                     tmp = tmpData.parentObjectData;
-                } else if (tmp instanceof SceneDataObject) {
-                    SceneDataObject tmpData = (SceneDataObject) tmp;
+                } else if (tmp instanceof DataObject) {
+                    DataObject tmpData = (DataObject) tmp;
                     tmp = tmpData.parentObjectData != null ? tmpData.parentObjectData : tmpData.parentArrayData;
                 } else {
                     throw new Exception();
@@ -122,14 +122,14 @@ public class PathUtil {
         StringBuilder sb = new StringBuilder();
         for (int i = 1; i < list.size(); i++) {
             Object tmp = list.get(i);
-            if (tmp instanceof SceneDataValue) {
-                SceneDataValue tmpData = (SceneDataValue) tmp;
+            if (tmp instanceof DataValue) {
+                DataValue tmpData = (DataValue) tmp;
                 sb.append(sb.length() > 0 ? "." : "").append(tmpData.myPropertyName);
                 pathArray.add(tmpData.myPropertyName);
-            } else if (tmp instanceof SceneDataObject) {
-                SceneDataObject tmpData = (SceneDataObject) tmp;
+            } else if (tmp instanceof DataObject) {
+                DataObject tmpData = (DataObject) tmp;
                 if (tmpData.myPropertyName == null) {
-                    SceneDataValue sdvInner = null;
+                    DataValue sdvInner = null;
                     for (String keyName : AttributeFilteringUtil.keyProperty) {
                         if (tmpData.get(keyName) != null) {
                             sdvInner = tmpData.get(keyName);
@@ -137,8 +137,8 @@ public class PathUtil {
                         }
                     }
                     if (sdvInner != null) {
-                        sb.append(sb.length() > 0 ? "." : "").append("[").append(sdvInner.value_prim == null ? "null" : sdvInner.value_prim.value).append("]");
-                        pathArray.add(sdvInner.value_prim == null ? "null" : sdvInner.value_prim.value);
+                        sb.append(sb.length() > 0 ? "." : "").append("[").append(sdvInner.valuePrim == null ? "null" : sdvInner.valuePrim.value).append("]");
+                        pathArray.add(sdvInner.valuePrim == null ? "null" : sdvInner.valuePrim.value);
                     }
                 } else {
                     sb.append(sb.length() > 0 ? "." : "").append(tmpData.myPropertyName);
