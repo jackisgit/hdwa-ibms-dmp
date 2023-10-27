@@ -14,23 +14,23 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * @since 2023/7/25
  * 数据集
  */
-public class SceneDataSet {
+public class DataSet {
 
     public boolean isSingleValueSet = false;
-    public List<SceneDataObject> set = new ArrayList<>();
-    public List<SceneDataValue> singleValueSet;
-    public Change change = new Change();
+    public List<DataObject> set = new ArrayList<>();
+    public List<DataValue> singleValueSet;
+    public DataChange dataChange = new DataChange();
     public String path;
 
-    public SceneDataSet(boolean isSingleValueSet) {
+    public DataSet(boolean isSingleValueSet) {
         this.init(isSingleValueSet, false, null);
     }
 
-    public SceneDataSet(boolean isSingleValueSet, String path) {
+    public DataSet(boolean isSingleValueSet, String path) {
         this.init(isSingleValueSet, false, path);
     }
 
-    public SceneDataSet(boolean isSingleValueSet, boolean rowChange) {
+    public DataSet(boolean isSingleValueSet, boolean rowChange) {
         this.init(isSingleValueSet, rowChange, null);
     }
 
@@ -47,29 +47,29 @@ public class SceneDataSet {
     }
 
     public boolean getRowChange() {
-        return this.change.row_change;
+        return this.dataChange.rowChange;
     }
 
     public void setRowChange(boolean value) {
-        this.change.row_change = value;
+        this.dataChange.rowChange = value;
     }
 
     public Map<String, Boolean> getColChange() {
-        return this.change.colChangeMap;
+        return this.dataChange.colChangeMap;
     }
 
     public void setColChange(String col) {
-        this.change.colChangeMap.put(col, true);
+        this.dataChange.colChangeMap.put(col, true);
     }
 
     public void setColChange(Map<String, Boolean> colMap) {
         for (String col : colMap.keySet()) {
-            this.change.colChangeMap.put(col, true);
+            this.dataChange.colChangeMap.put(col, true);
         }
     }
 
     public boolean hasColChange(String col) {
-        return this.change.colChangeMap.containsKey(col);
+        return this.dataChange.colChangeMap.containsKey(col);
     }
 
     public JSONArray toJSON(int depth) {
@@ -82,13 +82,13 @@ public class SceneDataSet {
             result.add(this.getRowChange());
         }
         if (this.isSingleValueSet) {
-            for (SceneDataValue sdv : this.singleValueSet) {
-                result.add(sdv.value_prim.value);
+            for (DataValue sdv : this.singleValueSet) {
+                result.add(sdv.valuePrim.value);
             }
         } else {
-            for (SceneDataObject sod : this.set) {
+            for (DataObject sod : this.set) {
                 // 根据信息点是否显示过滤设备类型
-                if (sod.rel_object != null && sod.rel_object.allow_pass.equals("0")) {
+                if (sod.relObject != null && sod.relObject.allowPass.equals("0")) {
                     continue;
                 }
                 result.add(sod.toJSON(depth, with_change));

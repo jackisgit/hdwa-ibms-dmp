@@ -8,7 +8,7 @@ import lombok.Data;
  * 场景属性对象
  */
 @Data
-public class SceneProperty {
+public class DataProperty {
 
     /**
      * 属性名称
@@ -35,45 +35,45 @@ public class SceneProperty {
     /**
      * 筛选规则
      */
-    public String filter_rule;
+    public String filterRule;
 
     /**
      * 查询层级 0表示递归全部、其他正整数表示层次
      */
-    public String read_level;
+    public String readLevel;
 
     /**
      * 偏移量
      */
-    public String offset_level;
+    public String offsetLevel;
 
     /**
      * 标识 1表示通过，0表示截断
      */
-    public String allow_pass;
+    public String allowPass;
 
     /**
      * 自定义对象
      */
-    public SceneObject custom_object;
+    public DataObjectBase customObject;
 
     /**
      * 静态值
      */
-    public String static_value;
+    public String staticValue;
 
     /**
      * 静态查询
      */
-    public SceneObject[] static_array;
+    public DataObjectBase[] staticArray;
 
     /**
      * 查询语句
      */
-    public String query_sql;
+    public String querySql;
 
     /**
      * 附加查询
      */
-    public SceneProperty[] query_attached;
+    public DataProperty[] queryAttached;
 }

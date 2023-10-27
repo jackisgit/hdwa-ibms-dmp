@@ -7,10 +7,10 @@ import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
-import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.entity.scene.SceneObject;
-import com.redxun.dmp.entity.scene.SceneProperty;
+import com.redxun.dmp.entity.scene.DataObjectBase;
+import com.redxun.dmp.entity.scene.DataProperty;
+import com.redxun.dmp.entity.scene.DataSet;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.utils.FastJsonUtil;
 import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
@@ -100,7 +100,7 @@ public class DynamicInterfaceAndMergeDataService {
             repository.property2SDV_enable = true;
             repository.property2SDV.clear();
             AnalysisApiJsonUtil.analysisMain(repository);
-            List<List<SceneProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
+            List<List<DataProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
             CalculateApiJsonUtil.calculateAll(repository, propertyList);
             repository.property2SDV_enable = false;
             repository.property2SDV.clear();
@@ -124,20 +124,20 @@ public class DynamicInterfaceAndMergeDataService {
         log.warn(repository.projectId + "*****开始-解析config.json");
         try {
             // 将 JSON 对象转换为 Java 实体类
-            SceneObject baseObjectSec = new SceneObject();
+            DataObjectBase baseObjectSec = new DataObjectBase();
             FastJsonUtil.Set_JavaObject(jsonObject, baseObjectSec);
             //基础
-            SceneProperty basePropertySec = BaseApiUtil.getPropertyByName(BaseDecConstant.BASE, baseObjectSec);
+            DataProperty basePropertySec = BaseApiUtil.getPropertyByName(BaseDecConstant.BASE, baseObjectSec);
             //产品模块
-            SceneProperty productModuleSec = BaseApiUtil.getPropertyByName(BaseDecConstant.PRODUCT_MODULE, basePropertySec);
-            for (SceneObject objSec : productModuleSec.getStatic_array()) {
+            DataProperty productModuleSec = BaseApiUtil.getPropertyByName(BaseDecConstant.PRODUCT_MODULE, basePropertySec);
+            for (DataObjectBase objSec : productModuleSec.getStaticArray()) {
                 //管理对象
-                SceneProperty managedObjectSec = BaseApiUtil.getPropertyByName(BaseDecConstant.MANAGED_OBJECT, objSec);
-                for (SceneObject managed : managedObjectSec.getStatic_array()) {
+                DataProperty managedObjectSec = BaseApiUtil.getPropertyByName(BaseDecConstant.MANAGED_OBJECT, objSec);
+                for (DataObjectBase managed : managedObjectSec.getStaticArray()) {
                     //清单
-                    SceneProperty detailSec = BaseApiUtil.getPropertyByName(BaseDecConstant.DETAILED_LIST, managed);
+                    DataProperty detailSec = BaseApiUtil.getPropertyByName(BaseDecConstant.DETAILED_LIST, managed);
                     //清单-查询语句
-                    JSONObject detailSql = JSON.parseObject(detailSec.getQuery_sql());
+                    JSONObject detailSql = JSON.parseObject(detailSec.getQuerySql());
                     //查询条件
                     JSONObject newCriteria = new JSONObject();
                     newCriteria.put(BaseDecConstant.LOGIC_OPERATOR, BaseDecConstant.AND);
@@ -149,11 +149,11 @@ public class DynamicInterfaceAndMergeDataService {
                     }
                     newCriteria.put(BaseDecConstant.CRITERIAS, newCriteriaArray);
                     detailSql.put(BaseDecConstant.CRITERIA, newCriteria);
-                    detailSec.setQuery_sql(BaseApiUtil.jsonObjectToString(detailSql));
+                    detailSec.setQuerySql(BaseApiUtil.jsonObjectToString(detailSql));
                 }
             }
             repository.sceneJSON = jsonObject;
-            repository.sceneObject = baseObjectSec;
+            repository.dataObjectBase = baseObjectSec;
         } catch (Exception e) {
             log.error(repository.projectId + "解析-config.json-出现错误", e);
         }
@@ -168,16 +168,16 @@ public class DynamicInterfaceAndMergeDataService {
      */
     private void analysisInfo(RepositoryImpl repository) {
         Map<String, List<String[]>> infoReplaceMap = new ConcurrentHashMap<>(16);
-        Arrays.stream(repository.sceneObject.propertyList)
+        Arrays.stream(repository.dataObjectBase.propertyList)
                 .filter(property -> property.propertyName.equals(BaseDecConstant.BASE))
-                .forEach(property -> Arrays.stream(property.custom_object.propertyList)
+                .forEach(property -> Arrays.stream(property.customObject.propertyList)
                         .filter(property1 -> property1.propertyName.equals(BaseDecConstant.INFO_REPLACE))
-                        .forEach(property1 -> Arrays.stream(property1.custom_object.propertyList).forEach(property2 -> {
+                        .forEach(property1 -> Arrays.stream(property1.customObject.propertyList).forEach(property2 -> {
                             String objType = property2.propertyName;
                             List<String[]> list = new CopyOnWriteArrayList<>();
-                            Arrays.stream(property2.static_array).forEach(object -> {
-                                AtomicReference<SceneProperty> from = new AtomicReference<>();
-                                AtomicReference<SceneProperty> to = new AtomicReference<>();
+                            Arrays.stream(property2.staticArray).forEach(object -> {
+                                AtomicReference<DataProperty> from = new AtomicReference<>();
+                                AtomicReference<DataProperty> to = new AtomicReference<>();
                                 Arrays.stream(object.propertyList).forEach(property3 -> {
                                     if (property3.propertyName.equals(BaseDecConstant.FROM)) {
                                         from.set(property3);
@@ -189,8 +189,8 @@ public class DynamicInterfaceAndMergeDataService {
 
                                 if (from.get() != null && to.get() != null) {
                                     String[] fromTo = new String[2];
-                                    fromTo[0] = from.get().static_value;
-                                    fromTo[1] = to.get().static_value;
+                                    fromTo[0] = from.get().staticValue;
+                                    fromTo[1] = to.get().staticValue;
                                     list.add(fromTo);
                                 }
                             });
@@ -198,7 +198,7 @@ public class DynamicInterfaceAndMergeDataService {
                         })));
 
         repository.objectArrayDic.keySet().forEach(s -> {
-            SceneDataSet sdv = repository.objectArrayDic.get(s);
+            DataSet sdv = repository.objectArrayDic.get(s);
             if (!repository.objTypeMap.containsKey(s)) {
                 return;
             }
@@ -211,9 +211,9 @@ public class DynamicInterfaceAndMergeDataService {
                     String from = fromTo[0];
                     String to = fromTo[1];
                     if (sdo.containsKey(from)) {
-                        SceneDataValue infoValue1 = sdo.get(from);
-                        SceneDataValue infoValue2 = new SceneDataValue(null, sdo, to, null);
-                        infoValue2.value_prim = infoValue1.value_prim;
+                        DataValue infoValue1 = sdo.get(from);
+                        DataValue infoValue2 = new DataValue(null, sdo, to, null);
+                        infoValue2.valuePrim = infoValue1.valuePrim;
                         sdo.put(to, infoValue2);
                     }
                 }

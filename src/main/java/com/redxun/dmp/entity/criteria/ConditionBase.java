@@ -1,7 +1,7 @@
 package com.redxun.dmp.entity.criteria;
 
 
-import com.redxun.dmp.entity.scene.SceneDataObject;
+import com.redxun.dmp.entity.scene.DataObject;
 
 /**
  * @author abao
@@ -20,5 +20,5 @@ public abstract class ConditionBase {
      * @param item
      * @return
      */
-    public abstract boolean match(SceneDataObject item);
+    public abstract boolean match(DataObject item);
 }

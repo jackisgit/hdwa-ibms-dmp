@@ -6,9 +6,9 @@ import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
-import com.redxun.dmp.entity.scene.SceneDataPrimitive;
-import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataPrimitive;
+import com.redxun.dmp.entity.scene.DataSet;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.utils.QueryAssist;
 import com.redxun.dmp.utils.QueryUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
@@ -106,16 +106,16 @@ public class PathApiService {
             Integer level = (Integer) sqlJson.get(BaseDecConstant.READ_LEVEL);
             level = level == null ? 4 : level;
             Object queryResult = QueryUtil.query(repository, null, sqlJson, new QueryAssist());
-            if (queryResult instanceof SceneDataSet) {
-                SceneDataSet sdvList = (SceneDataSet) queryResult;
-                SceneDataValue sdv = new SceneDataValue(null, null, null, null);
-                sdv.value_array = sdvList;
+            if (queryResult instanceof DataSet) {
+                DataSet sdvList = (DataSet) queryResult;
+                DataValue sdv = new DataValue(null, null, null, null);
+                sdv.valueArray = sdvList;
                 content = sdv.toJSON(true, level == 0 ? -1 : level);
-            } else if (queryResult instanceof SceneDataValue) {
-                SceneDataValue sdv = (SceneDataValue) queryResult;
+            } else if (queryResult instanceof DataValue) {
+                DataValue sdv = (DataValue) queryResult;
                 content = sdv.toJSON(true, level == 0 ? -1 : level);
             } else {
-                content = ((SceneDataPrimitive) queryResult).value;
+                content = ((DataPrimitive) queryResult).value;
             }
             return content;
         } catch (Exception e) {

@@ -27,7 +27,7 @@ public class RepositoryBase {
      * <p>接口数据--全量接口对象</p>
      * <p>数据来源config.json</p>
      */
-    public SceneObject sceneObject = new SceneObject();
+    public DataObjectBase dataObjectBase = new DataObjectBase();
 
     /**
      * <p>接口数据--属性sdv是否启用</p>
@@ -39,79 +39,79 @@ public class RepositoryBase {
      * <p>sp--list-sdv</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneProperty, CopyOnWriteArrayList<SceneDataValue>> property2SDV = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, CopyOnWriteArrayList<DataValue>> property2SDV = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--自定义--上级属性</p>
      * <p>自定义custom_object包含的对象-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneObject, SceneProperty> customobject2host = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, DataProperty> customobject2host = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--静态--同级属性</p>
      * <p>静态static_array包含的对象-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneObject, SceneProperty> staticobject2host = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, DataProperty> staticobject2host = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--静态--所在下标</p>
      * <p>静态static_array包含的对象-->下标值0开始</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneObject, Integer> staticobject2index = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, Integer> staticobject2index = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--static_array下的属性--静态对象列表</p>
      * <p>静态static_array下的单个属性-->同级所有静态对象元素</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneProperty, SceneObject> property2staticobject = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataObjectBase> property2staticobject = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--custom_object下的属性--同级对象列表</p>
      * <p>custom_object下的单个属性-->同级所有元素对象</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneProperty, SceneObject> property2customobject = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataObjectBase> property2customobject = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--单个附加查询属性--上级属性</p>
      * <p>单个附加查询属性-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneProperty, SceneProperty> attachproperty2host = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataProperty> attachproperty2host = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--属性--属性列表</p>
      * <p>属性-->属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<SceneProperty, List<SceneProperty>> beforeDic = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, List<DataProperty>> beforeDic = new ConcurrentHashMap<>(16);
 
     /**
      * <p>查询后的结果数据</p>
      */
-    public SceneDataObject objectData;
+    public DataObject objectData;
 
     // TODO: 2023/8/2 无用后期考虑删除 
-    public Map<SceneDataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<>(16);
-    public Map<SceneProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
-    public Map<SceneProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);
-    public Map<SceneProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<>(16);
-    public Map<String, SceneDataValue> base_value = new ConcurrentHashMap<>(16);
+    public Map<DataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<>(16);
+    public Map<String, DataValue> base_value = new ConcurrentHashMap<>(16);
     public RepositoryDependency dependency = new RepositoryDependency();
 
 
     public RepositoryBase() {
     }
 
-    public ConcurrentHashMap<SceneDataPrimitive, String> sdv2point() {
+    public ConcurrentHashMap<DataPrimitive, String> sdv2point() {
         return new ConcurrentHashMap<>(16);
     }
 
-    public SceneDataSet parseSource(JSONObject descSet, String source) {
+    public DataSet parseSource(JSONObject descSet, String source) {
         return null;
     }
 }

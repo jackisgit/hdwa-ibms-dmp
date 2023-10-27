@@ -1,8 +1,8 @@
 package com.redxun.dmp.utils;
 
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataSet;
+import com.redxun.dmp.entity.scene.DataValue;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,49 +13,49 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class RepositoryDependency {
 
-    public Map<SceneDataValue, Map<SceneDataValue, Boolean>> sdv2sdv = new ConcurrentHashMap<>(16);
-    public Map<SceneDataValue, Map<SceneDataSet, Map<String, Boolean>>> sdv2SetColumn = new ConcurrentHashMap<>(16);
-    public Map<SceneDataSet, Map<SceneDataValue, Boolean>> SetRow2sdv = new ConcurrentHashMap<>(16);
-    public Map<SceneDataSet, Map<String, Map<SceneDataValue, Boolean>>> SetColumn2sdv = new ConcurrentHashMap<>(16);
+    public Map<DataValue, Map<DataValue, Boolean>> sdv2sdv = new ConcurrentHashMap<>(16);
+    public Map<DataValue, Map<DataSet, Map<String, Boolean>>> sdv2SetColumn = new ConcurrentHashMap<>(16);
+    public Map<DataSet, Map<DataValue, Boolean>> SetRow2sdv = new ConcurrentHashMap<>(16);
+    public Map<DataSet, Map<String, Map<DataValue, Boolean>>> SetColumn2sdv = new ConcurrentHashMap<>(16);
 
-    private Map<SceneDataObject, Map<SceneDataObject, Boolean>> sdv2Children = new ConcurrentHashMap<>(16);
-    private Map<SceneDataObject, SceneDataObject> sdv2Father = new ConcurrentHashMap<>(16);
+    private Map<DataObject, Map<DataObject, Boolean>> sdv2Children = new ConcurrentHashMap<>(16);
+    private Map<DataObject, DataObject> sdv2Father = new ConcurrentHashMap<>(16);
 
 
-    public void add_compute(SceneDataValue sdv) {
+    public void add_compute(DataValue sdv) {
         InfluenceFactor other = sdv.rowFactor;
-        for (SceneDataSet key : other.rowChange.keySet()) {
+        for (DataSet key : other.rowChange.keySet()) {
             SetRow2sdv.putIfAbsent(key, new ConcurrentHashMap<>());
             SetRow2sdv.get(key).putIfAbsent(sdv, true);
         }
-        for (SceneDataSet key : other.colChange.keySet()) {
+        for (DataSet key : other.colChange.keySet()) {
             SetColumn2sdv.putIfAbsent(key, new ConcurrentHashMap<>());
             for (String col : other.colChange.get(key).keySet()) {
                 SetColumn2sdv.get(key).putIfAbsent(col, new ConcurrentHashMap<>());
                 SetColumn2sdv.get(key).get(col).putIfAbsent(sdv, true);
             }
         }
-        for (SceneDataValue key : other.valueChange.keySet()) {
+        for (DataValue key : other.valueChange.keySet()) {
             sdv2sdv.putIfAbsent(key, new ConcurrentHashMap<>());
             sdv2sdv.get(key).putIfAbsent(sdv, true);
         }
         // 考虑附加属性
-        if (sdv.parentObjectData.parentArrayData != null && sdv.parentObjectData.parentArrayData.rel_property.propertyValueType.equals("query")) {
+        if (sdv.parentObjectData.parentArrayData != null && sdv.parentObjectData.parentArrayData.relProperty.propertyValueType.equals("query")) {
             sdv2SetColumn.putIfAbsent(sdv, new ConcurrentHashMap<>());
-            sdv2SetColumn.get(sdv).putIfAbsent(sdv.parentObjectData.parentArrayData.value_array, new ConcurrentHashMap<>());
-            sdv2SetColumn.get(sdv).get(sdv.parentObjectData.parentArrayData.value_array).putIfAbsent(sdv.myPropertyName, true);
+            sdv2SetColumn.get(sdv).putIfAbsent(sdv.parentObjectData.parentArrayData.valueArray, new ConcurrentHashMap<>());
+            sdv2SetColumn.get(sdv).get(sdv.parentObjectData.parentArrayData.valueArray).putIfAbsent(sdv.myPropertyName, true);
         }
     }
 
-    public void membership_add(SceneDataObject arrayItemTmp, SceneDataObject sod) {
+    public void membership_add(DataObject arrayItemTmp, DataObject sod) {
         this.sdv2Children.putIfAbsent(arrayItemTmp, new ConcurrentHashMap<>());
         this.sdv2Children.get(arrayItemTmp).put(sod, true);
         this.sdv2Father.put(sod, arrayItemTmp);
     }
 
-    public void membership_delete(SceneDataObject sod) {
-        SceneDataObject arrayItemTmp = this.sdv2Father.get(sod);
-        Map<SceneDataObject, Boolean> children = this.sdv2Children.get(arrayItemTmp);
+    public void membership_delete(DataObject sod) {
+        DataObject arrayItemTmp = this.sdv2Father.get(sod);
+        Map<DataObject, Boolean> children = this.sdv2Children.get(arrayItemTmp);
         children.remove(sod);
         this.sdv2Father.remove(sod);
     }
