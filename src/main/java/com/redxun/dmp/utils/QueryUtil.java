@@ -43,24 +43,25 @@ public class QueryUtil {
     /**
      * 解析静态属性
      *
-     * @param PropertyValueSchema
-     * @param static_value
+     * @param propertyValueSchema
+     * @param staticValue
      * @return
      */
-    public static Object parseStatic(String PropertyValueSchema, String static_value) {
-        if (static_value == null || static_value.length() == 0) {
+    public static Object parseStatic(String propertyValueSchema, String staticValue) {
+        if (staticValue == null || staticValue.length() == 0) {
             return null;
         }
 
-        switch (PropertyValueSchema) {
+        switch (propertyValueSchema) {
             case "string":
-                return static_value;
+                return staticValue;
             case "double":
-                return Double.parseDouble(static_value);
+                return Double.parseDouble(staticValue);
             case "int":
-                return Integer.parseInt(static_value);
+                return Integer.parseInt(staticValue);
             case "boolean":
-                return Boolean.parseBoolean(static_value);
+                return Boolean.parseBoolean(staticValue);
+            default:
         }
         return null;
     }
@@ -68,34 +69,35 @@ public class QueryUtil {
     /**
      * 查询
      *
-     * @param Repository
+     * @param repository
      * @param sv
-     * @param sql_json
+     * @param sqlJson
      * @param queryAssist
      * @return
      * @throws Exception
      */
-    public static Object query(RepositoryBase Repository, DataValue sv, JSONObject sql_json, QueryAssist queryAssist) throws Exception {
-        if (sql_json.get("QueryType") != null) {
-            String QueryType = (String) sql_json.get("QueryType");
-            JSONObject CriteriaObject = (JSONObject) sql_json.get("Criteria");
+    public static Object query(RepositoryBase repository, DataValue sv, JSONObject sqlJson, QueryAssist queryAssist) throws Exception {
+        if (sqlJson.get("QueryType") != null) {
+            String queryType = (String) sqlJson.get("QueryType");
+            JSONObject CriteriaObject = (JSONObject) sqlJson.get("Criteria");
             Object result;
-            if (QueryType.equals("expression")) {
+            if ("expression".equals(queryType)) {
                 Map<String, Boolean> varDict;
                 Map<String, Boolean> varStringDict;
                 AdvancedExpressionWalker walker;
-                ReentrantLock lock;
+                ReentrantLock lock = null;
+
                 if (sv != null && sv.relProperty != null) {
-                    varDict = Repository.p2varDict.get(sv.relProperty);
-                    varStringDict = Repository.p2varStringDict.get(sv.relProperty);
+                    varDict = repository.p2varDict.get(sv.relProperty);
+                    varStringDict = repository.p2varStringDict.get(sv.relProperty);
                     {
-                        WalkerWrapper WalkerWrapper = Repository.p2walker1.get(sv.relProperty);
+                        WalkerWrapper WalkerWrapper = repository.p2walker1.get(sv.relProperty);
                         walker = WalkerWrapper.walker;
                         lock = WalkerWrapper.lock;
                     }
                 } else {
                     // TODO: 2023/8/4 要修改
-                    ANTLRInputStream input = new ANTLRInputStream(new ByteArrayInputStream((sql_json.get("expression") + "$").getBytes()));
+                    ANTLRInputStream input = new ANTLRInputStream(new ByteArrayInputStream((sqlJson.get("expression") + "$").getBytes()));
                     AdvancedExpressionLexer lexer = new AdvancedExpressionLexer(input);
                     CommonTokenStream tokens = new CommonTokenStream(lexer);
                     AdvancedExpressionParser parser = new AdvancedExpressionParser(tokens);
@@ -133,7 +135,7 @@ public class QueryUtil {
                     walker.reset();
                     DataPrimitive SceneValuePrimitive = new DataPrimitive();
                     result = SceneValuePrimitive;
-                    ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
+                    ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
                     Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                     for (String var : varDict.keySet()) {
                         Match.MatchE me = (Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
@@ -185,11 +187,11 @@ public class QueryUtil {
                 } finally {
                     lock.unlock();
                 }
-            } else if (QueryType.equals("quote")) {
-                ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
+            } else if ("quote".equals(queryType)) {
+                ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
                 Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                 MatchBase MatchBase = CriteriaDefault.column2MatchList.get("quote").get(0);
-                if (sv != null && sv.relProperty != null && sv.relProperty.propertyValueSchema.equals("JSONArray")) {
+                if (sv != null && sv.relProperty != null && "JSONArray".equals(sv.relProperty.propertyValueSchema)) {
                     DataSet resultTmp = new DataSet(true);
                     result = resultTmp;
                     resultTmp.singleValueSet = new CopyOnWriteArrayList<DataValue>();
@@ -235,34 +237,34 @@ public class QueryUtil {
             } else {
                 // 构造返回列
                 List<String> ReturnColumns = null;
-                if (sql_json.get("ReturnColumns") != null) {
-                    DataSet ReturnColumns_ori = parseSet(Repository, sv, sql_json.get("ReturnColumns"), new QueryAssist(), true);
+                if (sqlJson.get("ReturnColumns") != null) {
+                    DataSet ReturnColumns_ori = parseSet(repository, sv, sqlJson.get("ReturnColumns"), new QueryAssist(), true);
                     ReturnColumns = new CopyOnWriteArrayList<String>();
                     for (DataValue sdv : ReturnColumns_ori.singleValueSet) {
                         ReturnColumns.add((String) sdv.valuePrim.value);
                     }
                 }
                 String UniqueReturnColumn = null;
-                if (sql_json.get("UniqueReturnColumn") != null) {
-                    UniqueReturnColumn = (sql_json.get("UniqueReturnColumn")).toString();
+                if (sqlJson.get("UniqueReturnColumn") != null) {
+                    UniqueReturnColumn = (sqlJson.get("UniqueReturnColumn")).toString();
                 }
 
                 // 处理聚合函数和GroupBy
                 Object Aggregation = null;
-                if (sql_json.get("Aggregation") != null) {
-                    Aggregation = sql_json.get("Aggregation");
+                if (sqlJson.get("Aggregation") != null) {
+                    Aggregation = sqlJson.get("Aggregation");
                 }
                 JSONArray GroupBy = null;
-                if (sql_json.get("GroupBy") != null) {
-                    GroupBy = (JSONArray) sql_json.get("GroupBy");
+                if (sqlJson.get("GroupBy") != null) {
+                    GroupBy = (JSONArray) sqlJson.get("GroupBy");
                 }
                 JSONArray OrderBy = null;
-                if (sql_json.get("OrderBy") != null) {
-                    OrderBy = (JSONArray) sql_json.get("OrderBy");
+                if (sqlJson.get("OrderBy") != null) {
+                    OrderBy = (JSONArray) sqlJson.get("OrderBy");
                 }
                 JSONObject Limit = null;
-                if (sql_json.get("Limit") != null) {
-                    Limit = (JSONObject) sql_json.get("Limit");
+                if (sqlJson.get("Limit") != null) {
+                    Limit = (JSONObject) sqlJson.get("Limit");
                 }
 
                 // 构建影响因素需求
@@ -317,7 +319,7 @@ public class QueryUtil {
                                 String Column = (String) Item.get("Column");
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
-                                if (!Function.equals("count")) {
+                                if (!"count".equals(Function)) {
                                     if (QueryAssist_before.colChangeNeed.containsKey(Name)) {
                                         QueryAssist_3.colChangeNeed.put(Column, true);
                                     }
@@ -333,7 +335,7 @@ public class QueryUtil {
                                 String Column = (String) Item.get("Column");
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
-                                if (!Function.equals("count")) {
+                                if (!"count".equals(Function)) {
                                     if (QueryAssist_before.colChangeNeed.containsKey(Name)) {
                                         QueryAssist_3.colChangeNeed.put(Column, true);
                                     }
@@ -359,7 +361,7 @@ public class QueryUtil {
                 QueryAssist QueryAssist2Criteria = new QueryAssist();
                 QueryAssist2Criteria.rowChangeNeed = QueryAssist_before.rowChangeNeed;
                 Map<String, Boolean> CriteriaColumns = new ConcurrentHashMap<>();
-                ConditionBase criteria = parseCriteria(Repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
+                ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
 
                 // 构造备选集合
                 QueryAssist QueryAssist2Target = new QueryAssist();
@@ -374,8 +376,8 @@ public class QueryUtil {
                 }
 
                 // 开始解析查询目标
-                Object Target = sql_json.get("Target");
-                DataSet targetSet = parseSet(Repository, sv, Target, QueryAssist2Target, false);
+                Object Target = sqlJson.get("Target");
+                DataSet targetSet = parseSet(repository, sv, Target, QueryAssist2Target, false);
                 if (QueryAssist2Criteria.rowChangeNeed) {
                     QueryAssist2Criteria.rowFactor.merge(QueryAssist2Target.rowFactor);
                     for (String key : QueryAssist_before.colChangeNeed.keySet()) {
@@ -515,8 +517,8 @@ public class QueryUtil {
                 }
             }
             return result;
-        } else if (sql_json.get("SetOperator") != null) {
-            return parseSet(Repository, sv, sql_json, queryAssist, false);
+        } else if (sqlJson.get("SetOperator") != null) {
+            return parseSet(repository, sv, sqlJson, queryAssist, false);
         } else {
             return null;
         }
@@ -540,7 +542,7 @@ public class QueryUtil {
         Object LogicOperator = CriteriaObject.get("LogicOperator");
         if (LogicOperator != null) {
             String LogicOperatorString = (LogicOperator).toString();
-            if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
+            if ("and".equals(LogicOperatorString) || "or".equals(LogicOperatorString)) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
                 List<ConditionBase> criteriaList = new CopyOnWriteArrayList<ConditionBase>();
                 for (Object o : Criterias) {
@@ -548,7 +550,7 @@ public class QueryUtil {
                     ConditionBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
                     criteriaList.add(criteriaInner);
                 }
-                if (LogicOperatorString.equals("and")) {
+                if ("and".equals(LogicOperatorString)) {
                     Condition.ConditionAnd Criteria_and = new Condition.ConditionAnd();
                     Criteria_and.criteriaList = criteriaList;
                     criteria = Criteria_and;
