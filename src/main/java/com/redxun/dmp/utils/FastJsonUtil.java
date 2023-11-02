@@ -22,8 +22,9 @@ public class FastJsonUtil {
     }
 
     private static String toStringInner(Object value, boolean has_enter) {
-        if (value == null)
+        if (value == null) {
             return "null";
+        }
 
         if (value instanceof String) {
             StringBuffer sb = new StringBuffer();
@@ -32,24 +33,28 @@ public class FastJsonUtil {
         }
 
         if (value instanceof Double) {
-            if (((Double) value).isInfinite() || ((Double) value).isNaN())
+            if (((Double) value).isInfinite() || ((Double) value).isNaN()) {
                 return "null";
-            else
+            } else {
                 return value.toString();
+            }
         }
 
         if (value instanceof Float) {
-            if (((Float) value).isInfinite() || ((Float) value).isNaN())
+            if (((Float) value).isInfinite() || ((Float) value).isNaN()) {
                 return "null";
-            else
+            } else {
                 return value.toString();
+            }
         }
 
-        if (value instanceof Number)
+        if (value instanceof Number) {
             return value.toString();
+        }
 
-        if (value instanceof Boolean)
+        if (value instanceof Boolean) {
             return value.toString();
+        }
 
         if (value instanceof JSONObject) {
             JSONObject valueJSON = (JSONObject) value;
@@ -58,10 +63,11 @@ public class FastJsonUtil {
 
             sb.append('{');
             for (String key : valueJSON.keySet()) {
-                if (first)
+                if (first) {
                     first = false;
-                else
+                } else {
                     sb.append(',');
+                }
 
                 if (has_enter) {
                     sb.append("\r\n\t");
@@ -87,10 +93,11 @@ public class FastJsonUtil {
 
             sb.append('[');
             for (Object o : valueJSON) {
-                if (first)
+                if (first) {
                     first = false;
-                else
+                } else {
                     sb.append(',');
+                }
 
                 if (has_enter) {
                     sb.append("\r\n\t");
@@ -262,7 +269,7 @@ public class FastJsonUtil {
         } else if (json instanceof String && targetClassName.equals("java.util.Date")) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
             return sdf.parse((String) json);
-        } else if (targetClassName.equals("java.lang.Long") || targetClassName.equals("long")) {
+        } else if ("java.lang.Long".equals(targetClassName) || targetClassName.equals("long")) {
             if (json instanceof String) {
                 return Long.parseLong((String) json);
             } else if (json instanceof Integer) {
@@ -274,7 +281,7 @@ public class FastJsonUtil {
             } else {
                 return null;
             }
-        } else if (targetClassName.equals("java.lang.Double") || targetClassName.equals("double")) {
+        } else if ("java.lang.Double".equals(targetClassName) || targetClassName.equals("double")) {
             if (json instanceof String) {
                 return Double.parseDouble((String) json);
             } else if (json instanceof Integer) {
@@ -292,9 +299,9 @@ public class FastJsonUtil {
             } else {
                 return null;
             }
-        } else if (targetClassName.equals("java.lang.Boolean") || targetClassName.equals("boolean")) {
+        } else if ("java.lang.Boolean".equals(targetClassName) || targetClassName.equals("boolean")) {
             if (json instanceof String) {
-                return ((String) json).equalsIgnoreCase("true");
+                return "true".equalsIgnoreCase((String) json);
             } else if (json instanceof Boolean) {
                 return (Boolean) json;
             } else {
