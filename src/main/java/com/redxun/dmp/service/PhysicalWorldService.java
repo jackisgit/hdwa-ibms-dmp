@@ -174,6 +174,9 @@ public class PhysicalWorldService {
                 if (repository.objTypeMap.containsKey(code) && repository.objTypeMap.get(code)) {
                     continue;
                 }
+                if (code.equals(BaseDecConstant.SYSTEM)) {
+                    continue;
+                }
                 //保存对象数据
                 for (Object tempObj : objArray) {
                     repository.id2object.put(((JSONObject) tempObj).get(BaseDecConstant.ID).toString(), (JSONObject) tempObj);
@@ -513,13 +516,17 @@ public class PhysicalWorldService {
                         //主对象属性添加从对象id
                         if (StringUtils.isNotEmpty(rel.getFromName())) {
                             DataValue tempSdv = objFrom.valueObject.get(rel.getFromName());
-                            tempSdv.valueArray.set.add(objTo);
+                            if (tempSdv != null) {
+                                tempSdv.valueArray.set.add(objTo);
+                            }
                         }
 
                         //从对象属性添加主对象id
                         if (StringUtils.isNotEmpty(rel.getToName())) {
                             DataValue tempSdv = objTo.valueObject.get(rel.getToName());
-                            tempSdv.valueArray.set.add(objFrom);
+                            if (tempSdv != null) {
+                                tempSdv.valueArray.set.add(objFrom);
+                            }
                         }
                     });
                 });
