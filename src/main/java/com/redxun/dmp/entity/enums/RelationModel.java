@@ -54,7 +54,20 @@ public enum RelationModel {
     /**
      *
      */
-    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment", "给设备供电", "被设备供电", "", "");
+    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment", "给设备供电", "被设备供电", "", ""),
+    /**
+     *
+     */
+    EQ2CA("Eq2Ca", "设备关联摄像头", "Camera", "equipment", "equipment", "关联摄像头", "", "", ""),
+    /**
+     *
+     */
+    SP2CA("Sp2Ca", "空间关联摄像头", "Camera", "space", "equipment", "关联摄像头", "", "", ""),
+    /**
+     *
+     */
+    SY2CA("Sy2Ca", "系统关联摄像头", "Camera", "system", "equipment", "关联摄像头", "", "", "");
+
 
     /**
      * 关系编码

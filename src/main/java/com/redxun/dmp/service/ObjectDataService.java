@@ -133,13 +133,13 @@ public class ObjectDataService {
                 for (int i = 0; i < buildingArray.size(); i++) {
                     //给建筑排序
                     JSONObject building = (JSONObject) buildingArray.get(i);
-                    building.put(BaseDecConstant.sort + "1", i + 1);
+                    building.put(BaseDecConstant.sort + "1", Integer.valueOf(i + 1 + "000"));
 
                     //楼层排序属性SN加上建筑的排序值
                     for (Object o : floorArray) {
                         JSONObject floor = (JSONObject) o;
                         if (building.getString(BaseDecConstant.ID).equals(floor.getString(BaseDecConstant.BUILDING_ID))) {
-                            floor.put(BaseDecConstant.SN, Integer.valueOf(i + 1 + "" + floor.getIntValue(BaseDecConstant.SN)));
+                            floor.put(BaseDecConstant.SN, Integer.parseInt(i + 1 + "000") + floor.getIntValue(BaseDecConstant.SN));
                         }
                     }
                 }
@@ -186,7 +186,7 @@ public class ObjectDataService {
             }
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
             log.warn(param.getProjectId() + "*****结束查询-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return classToObjectMap;
+            return "ok";
         } catch (Exception e) {
             log.error(param.getProjectId() + "***查询对象数据异常", e);
             throw e;
