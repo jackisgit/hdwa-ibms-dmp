@@ -70,7 +70,7 @@ public enum RelationModel {
     /**
      *
      */
-    SWS2SWP("Sws2Swp", "集水井关联污水泵", "Drainage", "equipment", "equipment", "associatedSewagePump", new String[]{"SWS"}, "", new String[]{}, "", "");
+    SWS2SWP("Sws2Swp", "集水井关联污水泵", "Drainage", "equipment", "equipment", "", new String[]{}, "", new String[]{}, "", "");
 
 
     /**
