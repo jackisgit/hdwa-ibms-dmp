@@ -20,10 +20,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -455,6 +452,18 @@ public class PhysicalWorldService {
             Map<String, DataObject> toObjectMap = repository.objType2id2Value.get(rel.getObjTo());
             //主对象角度有数据，添加属性名称
             if (StringUtils.isNotEmpty(rel.getFromName())) {
+
+                //如果主对象限定了设备类型，只在此类型上加入关系
+                if (rel.getFromClassCode().length > 0) {
+                    Map<String, DataObject> fromObjectMapTemp = new HashMap<>(16);
+                    fromObjectMap.forEach((s, sdo) -> {
+                        if (Arrays.binarySearch(rel.getFromClassCode(), sdo.valueObject.get(BaseDecConstant.CLASS_CODE).valuePrim.value) >= 0) {
+                            fromObjectMapTemp.put(s, sdo);
+                        }
+                    });
+                    fromObjectMap = fromObjectMapTemp;
+                }
+
                 fromObjectMap.forEach((s, sdo) -> {
                     //加入属性
                     if (!sdo.valueObject.containsKey(rel.getFromName())) {
