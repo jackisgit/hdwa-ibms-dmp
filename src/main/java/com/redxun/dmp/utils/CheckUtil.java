@@ -4,65 +4,24 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.entity.repository.RepositoryBase;
-import com.redxun.dmp.entity.scene.SceneObject;
-import com.redxun.dmp.entity.scene.SceneProperty;
-import com.redxun.dmp.exception.ExceptionItem;
-import com.redxun.dmp.utils.fresh.AnalysisApiJsonUtil;
-import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
+import com.redxun.dmp.entity.scene.DataObjectBase;
+import com.redxun.dmp.entity.scene.DataProperty;
 
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+/**
+ * @author abao
+ * @since 2023/7/24
+ */
 public class CheckUtil {
 
-    // 检查整个配置文件
-    @SuppressWarnings("unused")
-    public static JSONObject check(JSONObject sceneJSON_ori) {
-        JSONObject result = new JSONObject();
-        try {
-            RepositoryBase Repository = new RepositoryBase();
-            SceneObject sceneObject = new SceneObject();
-            {
-                JSONArray PropertyList_ori = sceneJSON_ori.getJSONArray("PropertyList");
-                JSONObject sceneJSON = new JSONObject();
-                JSONArray PropertyList = new JSONArray();
-                for (int i = 0; i < PropertyList_ori.size(); i++) {
-                    JSONObject Property = PropertyList_ori.getJSONObject(i);
-                    String PropertyName = Property.getString("PropertyName");
-                    if (PropertyName.equals("general_query")) {
-                    } else {
-                        PropertyList.add(Property);
-                    }
-                }
-                sceneJSON.put("PropertyList", PropertyList);
-                FastJsonUtil.Set_JavaObject(sceneJSON, sceneObject);
-                Repository.sceneJSON = sceneJSON;
-            }
-            Repository.sceneObject = sceneObject;
-            AnalysisApiJsonUtil.analysisMain(Repository);
-            List<List<SceneProperty>> spListList = CalculateApiJsonUtil.calculateProperty(Repository);
-            result.put("Result", "success");
-            return result;
-        } catch (ExceptionWrapper e) {
-            result.put("Result", "failure");
-            result.put("ErrorCode", "1");
-            result.put("Message", e.getMessageArray());
-            return result;
-        } catch (Exception e) {
-            String message = LogUtil.GetExceptionStackTrace(e);
-            result.put("Result", "failure");
-            result.put("ErrorCode", "2");
-            result.put("Message", message);
-            return result;
-        }
-    }
-
     // 确保将item加入result中
-    private static void add(List<SceneProperty> result, SceneProperty item) {
+    private static void add(List<DataProperty> result, DataProperty item) {
         boolean exist = false;
-        for (SceneProperty sp : result) {
+        for (DataProperty sp : result) {
             if (sp.equals(item)) {
                 exist = true;
                 break;
@@ -74,16 +33,16 @@ public class CheckUtil {
     }
 
     // 确保将itemList中的所有元素加入result中
-    private static void addAll(List<SceneProperty> result, List<SceneProperty> itemList) {
-        for (SceneProperty sp : itemList) {
+    private static void addAll(List<DataProperty> result, List<DataProperty> itemList) {
+        for (DataProperty sp : itemList) {
             add(result, sp);
         }
     }
 
-    public static List<SceneProperty> getPropertyBefore(RepositoryBase Repository, SceneProperty sceneProperty) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+    public static List<DataProperty> getPropertyBefore(RepositoryBase Repository, DataProperty dataProperty) throws Exception {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
         // 往上追溯到根节点，其中query类型的都加入result中
-        SceneProperty parentTmp = sceneProperty;
+        DataProperty parentTmp = dataProperty;
         while (true) {
             if (Repository.attachproperty2host.containsKey(parentTmp)) {
                 parentTmp = Repository.attachproperty2host.get(parentTmp);
@@ -105,39 +64,26 @@ public class CheckUtil {
             }
         }
 
-        if (sceneProperty.propertyValueType.equals("static")) {
-            if (sceneProperty.propertyValueSchema.equals("JSONArray")) {
+        if (dataProperty.propertyValueType.equals("static")) {
+            if (dataProperty.propertyValueSchema.equals("JSONArray")) {
             } else {
                 // 静态附加属性依赖于宿主
-                if (Repository.attachproperty2host.containsKey(sceneProperty)) {
-                    add(result, Repository.attachproperty2host.get(sceneProperty));
+                if (Repository.attachproperty2host.containsKey(dataProperty)) {
+                    add(result, Repository.attachproperty2host.get(dataProperty));
                 }
             }
-            return result;
         } else {
             // query和deamon类型
-            getPropertyBefore_query(Repository, sceneProperty, result);
-            return result;
+            getPropertyBefore_query(Repository, dataProperty, result);
         }
+        return result;
     }
 
     // propertyValueType是query、deamon
-    private static void getPropertyBefore_query(RepositoryBase Repository, SceneProperty sceneProperty, List<SceneProperty> result) throws Exception {
-        JSONObject sql_json = JSON.parseObject(sceneProperty.query_sql);
-        // Map存储引用项涉及哪些列
-        String requireSchema = null;
-        boolean requireSingleValueSet = false;
-        if (sceneProperty.propertyValueType.equals("query")) {
-            requireSchema = sceneProperty.propertyValueSchema;
-        }
-        List<ExceptionItem> errorList = new CopyOnWriteArrayList<ExceptionItem>();
-        ExamineUtil.check_sql(Repository, sceneProperty, sceneProperty.propertyValueType, requireSchema, requireSingleValueSet, false, false,
-                sql_json, errorList);
-        if (errorList.size() > 0) {
-            throw new ExceptionWrapper(errorList);
-        }
+    private static void getPropertyBefore_query(RepositoryBase Repository, DataProperty dataProperty, List<DataProperty> result) throws Exception {
+        JSONObject sql_json = JSON.parseObject(dataProperty.querySql);
 
-        Map<String, Map<String, Boolean>> refList = new ConcurrentHashMap<String, Map<String, Boolean>>();
+        Map<String, Map<String, Boolean>> refList = new ConcurrentHashMap<>();
         query(sql_json, refList);
         // 查询目标中的引用为true，其他引用为false
         for (String refString : refList.keySet()) {
@@ -146,10 +92,10 @@ public class CheckUtil {
             Object parentData;
             if (splits[0].startsWith("ancestor_")) {
                 int generate = Integer.parseInt(splits[0].substring("ancestor_".length()));
-                parentData = sceneProperty;
+                parentData = dataProperty;
                 while (generate > 0) {
-                    if (parentData instanceof SceneProperty) {
-                        SceneProperty tmpProperty = (SceneProperty) parentData;
+                    if (parentData instanceof DataProperty) {
+                        DataProperty tmpProperty = (DataProperty) parentData;
                         if (Repository.attachproperty2host.containsKey(tmpProperty)) {
                             parentData = Repository.attachproperty2host.get(tmpProperty);
                             generate = generate - 2;
@@ -163,7 +109,7 @@ public class CheckUtil {
                             throw new Exception("refString ancestor error: " + refString);
                         }
                     } else {
-                        SceneObject tmpObject = (SceneObject) parentData;
+                        DataObjectBase tmpObject = (DataObjectBase) parentData;
                         if (Repository.staticobject2host.containsKey(tmpObject)) {
                             parentData = Repository.staticobject2host.get(tmpObject);
                             generate--;
@@ -173,45 +119,43 @@ public class CheckUtil {
                     }
                 }
             } else {
-                SceneProperty equalSP = null;
-                for (SceneProperty SceneProperty : Repository.sceneObject.propertyList) {
-                    if (SceneProperty.propertyName.equals(splits[0])) {
-                        equalSP = SceneProperty;
+                DataProperty equalSP = null;
+                for (DataProperty DataProperty : Repository.dataObjectBase.propertyList) {
+                    if (DataProperty.propertyName.equals(splits[0])) {
+                        equalSP = DataProperty;
                         break;
                     }
                 }
                 parentData = equalSP;
             }
 
-            List<SceneProperty> spList;
-            if (parentData instanceof SceneProperty) {
-                SceneProperty tmpProperty = (SceneProperty) parentData;
+            List<DataProperty> spList;
+            if (parentData instanceof DataProperty) {
+                DataProperty tmpProperty = (DataProperty) parentData;
                 spList = getProperty(Repository, tmpProperty, splits, 1);
             } else {
-                SceneObject tmpObject = (SceneObject) parentData;
+                DataObjectBase tmpObject = (DataObjectBase) parentData;
                 spList = getProperty(Repository, tmpObject, splits, 1);
             }
             addAll(result, spList);
             // 查询中引用集合的关联依赖属性
             if (columns != null) {
-                List<SceneProperty> tmpList = new CopyOnWriteArrayList<SceneProperty>();
+                List<DataProperty> tmpList = new CopyOnWriteArrayList<>();
                 for (String column : columns.keySet()) {
-                    List<SceneProperty> attachedInner = get_attached(Repository, spList, column);
+                    List<DataProperty> attachedInner = get_attached(Repository, spList, column);
                     tmpList.addAll(attachedInner);
                 }
-                for (SceneProperty spTmp : tmpList) {
-                    result.add(spTmp);
-                }
+                result.addAll(tmpList);
             }
         }
     }
 
     // 沿著引用集合往下找
-    private static List<SceneProperty> getProperty(RepositoryBase Repository, SceneObject parentData, String[] splits, int splits_index)
+    private static List<DataProperty> getProperty(RepositoryBase Repository, DataObjectBase parentData, String[] splits, int splits_index)
             throws Exception {
         String name = splits[splits_index];
-        SceneProperty findSP = null;
-        for (SceneProperty spInner : parentData.propertyList) {
+        DataProperty findSP = null;
+        for (DataProperty spInner : parentData.propertyList) {
             if (spInner.propertyName.equals(name)) {
                 findSP = spInner;
                 break;
@@ -226,9 +170,9 @@ public class CheckUtil {
     }
 
     // 根据当前所处parent级别获取依赖属性
-    private static List<SceneProperty> getProperty(RepositoryBase Repository, SceneProperty parentData, String[] splits, int splits_index)
+    private static List<DataProperty> getProperty(RepositoryBase Repository, DataProperty parentData, String[] splits, int splits_index)
             throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
         if (parentData.propertyValueType.equals("deamon")) {
             throw new Exception("ref path cant be deamon");
         }
@@ -241,42 +185,42 @@ public class CheckUtil {
             if (index_ != -1) {
                 String propertyName = split.substring(0, index_);
                 String propertyValue = split.substring(index_ + 1);
-                for (SceneObject soInner : parentData.static_array) {
+                for (DataObjectBase soInner : parentData.staticArray) {
                     boolean matchInner = false;
-                    for (SceneProperty spInner : soInner.propertyList) {
+                    for (DataProperty spInner : soInner.propertyList) {
                         if (spInner.propertyName.equals(propertyName)) {
                             if (spInner.propertyValueType.equals("static")) {
-                                matchInner = propertyValue.equals(spInner.static_value);
+                                matchInner = propertyValue.equals(spInner.staticValue);
                             } else {
                                 matchInner = true;
                             }
                         }
                     }
                     if (matchInner) {
-                        List<SceneProperty> resultInner = getProperty(Repository, soInner, splits, splits_index + 1);
+                        List<DataProperty> resultInner = getProperty(Repository, soInner, splits, splits_index + 1);
                         result.addAll(resultInner);
                     }
                 }
             } else {
-                for (SceneObject soInner : parentData.static_array) {
-                    SceneProperty sp_attach = null;
-                    for (SceneProperty spInner : soInner.propertyList) {
+                for (DataObjectBase soInner : parentData.staticArray) {
+                    DataProperty sp_attach = null;
+                    for (DataProperty spInner : soInner.propertyList) {
                         if (spInner.propertyName.equals(splits[splits_index])) {
                             sp_attach = spInner;
                             break;
                         }
                     }
                     if (sp_attach != null) {
-                        List<SceneProperty> resultInner = getProperty(Repository, soInner, splits, splits_index);
+                        List<DataProperty> resultInner = getProperty(Repository, soInner, splits, splits_index);
                         result.addAll(resultInner);
                     }
                 }
             }
         } else {
             String name = splits[splits_index];
-            SceneProperty sp_attach = null;
-            if (parentData.query_attached != null) {
-                for (SceneProperty spInner : parentData.query_attached) {
+            DataProperty sp_attach = null;
+            if (parentData.queryAttached != null) {
+                for (DataProperty spInner : parentData.queryAttached) {
                     if (spInner.propertyName.equals(name)) {
                         sp_attach = spInner;
                         break;
@@ -286,9 +230,9 @@ public class CheckUtil {
             if (sp_attach != null) {
                 result = getProperty(Repository, sp_attach, splits, splits_index + 1);
             } else {
-                SceneProperty sp_custom = null;
-                if (parentData.custom_object != null) {
-                    for (SceneProperty spInner : parentData.custom_object.propertyList) {
+                DataProperty sp_custom = null;
+                if (parentData.customObject != null) {
+                    for (DataProperty spInner : parentData.customObject.propertyList) {
                         if (spInner.propertyName.equals(name)) {
                             sp_custom = spInner;
                             break;
@@ -306,12 +250,12 @@ public class CheckUtil {
     }
 
     // 根据关联column寻找依赖的属性，递归往前找
-    private static List<SceneProperty> get_attached(RepositoryBase Repository, List<SceneProperty> startList, String column) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
-        for (SceneProperty spTmp : startList) {
-            SceneProperty attach_column = null;
-            if (spTmp.query_attached != null) {
-                for (SceneProperty spTmp2 : spTmp.query_attached) {
+    private static List<DataProperty> get_attached(RepositoryBase Repository, List<DataProperty> startList, String column) throws Exception {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
+        for (DataProperty spTmp : startList) {
+            DataProperty attach_column = null;
+            if (spTmp.queryAttached != null) {
+                for (DataProperty spTmp2 : spTmp.queryAttached) {
                     if (column.equals(spTmp2.propertyName)) {
                         if (spTmp2.propertyValueType.equals("query")
                                 && (!spTmp2.propertyValueSchema.equals("JSONObject") && !spTmp2.propertyValueSchema.equals("JSONArray"))) {
@@ -331,8 +275,8 @@ public class CheckUtil {
                 result.add(attach_column);
             } else {
                 // 往前递归
-                List<SceneProperty> parent_ref_Set = get_parent_ref_Set(Repository, spTmp);
-                List<SceneProperty> resultInner = get_attached(Repository, parent_ref_Set, column);
+                List<DataProperty> parent_ref_Set = get_parent_ref_Set(Repository, spTmp);
+                List<DataProperty> resultInner = get_attached(Repository, parent_ref_Set, column);
                 result.addAll(resultInner);
             }
         }
@@ -340,23 +284,23 @@ public class CheckUtil {
     }
 
     // 寻找集合依赖的集合
-    private static List<SceneProperty> get_parent_ref_Set(RepositoryBase Repository, SceneProperty sceneProperty) throws Exception {
-        List<SceneProperty> result = new CopyOnWriteArrayList<SceneProperty>();
-        if (!sceneProperty.propertyValueType.equals("query")) {
+    private static List<DataProperty> get_parent_ref_Set(RepositoryBase Repository, DataProperty dataProperty) throws Exception {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
+        if (!dataProperty.propertyValueType.equals("query")) {
             return result;
         }
 
-        JSONObject sql_json = JSON.parseObject(sceneProperty.query_sql);
+        JSONObject sql_json = JSON.parseObject(dataProperty.querySql);
         Map<String, Boolean> refMap = get_parent_ref(sql_json);
         for (String refString : refMap.keySet()) {
             String[] splits = refString.split("'");
             Object parentData;
             if (splits[0].startsWith("ancestor_")) {
                 int generate = Integer.parseInt(splits[0].substring("ancestor_".length()));
-                parentData = sceneProperty;
+                parentData = dataProperty;
                 while (generate > 0) {
-                    if (parentData instanceof SceneProperty) {
-                        SceneProperty tmpProperty = (SceneProperty) parentData;
+                    if (parentData instanceof DataProperty) {
+                        DataProperty tmpProperty = (DataProperty) parentData;
                         if (Repository.attachproperty2host.containsKey(tmpProperty)) {
                             parentData = Repository.attachproperty2host.get(tmpProperty);
                             generate = generate - 2;
@@ -370,7 +314,7 @@ public class CheckUtil {
                             throw new Exception("refString error: " + refString);
                         }
                     } else {
-                        SceneObject tmpObject = (SceneObject) parentData;
+                        DataObjectBase tmpObject = (DataObjectBase) parentData;
                         if (Repository.staticobject2host.containsKey(tmpObject)) {
                             parentData = Repository.staticobject2host.get(tmpObject);
                             generate--;
@@ -380,10 +324,10 @@ public class CheckUtil {
                     }
                 }
             } else {
-                SceneProperty equalSP = null;
-                for (SceneProperty SceneProperty : Repository.sceneObject.propertyList) {
-                    if (SceneProperty.propertyName.equals(splits[0])) {
-                        equalSP = SceneProperty;
+                DataProperty equalSP = null;
+                for (DataProperty DataProperty : Repository.dataObjectBase.propertyList) {
+                    if (DataProperty.propertyName.equals(splits[0])) {
+                        equalSP = DataProperty;
                         break;
                     }
                 }
@@ -391,24 +335,24 @@ public class CheckUtil {
             }
 
             int splits_index = 1;
-            List<Object> tmpList = new CopyOnWriteArrayList<Object>();
+            List<Object> tmpList = new CopyOnWriteArrayList<>();
             tmpList.add(parentData);
             for (int i = splits_index; i < splits.length; i++) {
-                List<Object> tmpListInner = new CopyOnWriteArrayList<Object>();
+                List<Object> tmpListInner = new CopyOnWriteArrayList<>();
                 String split = splits[i];
                 int index_ = split.indexOf('=');
                 if (index_ != -1) {
                     for (Object tmpObj : tmpList) {
-                        SceneProperty tmpSP = (SceneProperty) tmpObj;
+                        DataProperty tmpSP = (DataProperty) tmpObj;
                         if (tmpSP.propertyValueType.equals("static") && tmpSP.propertyValueSchema.equals("JSONArray")) {
                             String propertyName = split.substring(0, index_);
                             String propertyValue = split.substring(index_ + 1);
-                            for (SceneObject soInner : tmpSP.static_array) {
+                            for (DataObjectBase soInner : tmpSP.staticArray) {
                                 boolean matchInner = false;
-                                for (SceneProperty spInner : soInner.propertyList) {
+                                for (DataProperty spInner : soInner.propertyList) {
                                     if (spInner.propertyName.equals(propertyName)) {
                                         if (spInner.propertyValueType.equals("static")) {
-                                            matchInner = propertyValue.equals(spInner.static_value);
+                                            matchInner = propertyValue.equals(spInner.staticValue);
                                         } else {
                                             matchInner = true;
                                         }
@@ -428,31 +372,31 @@ public class CheckUtil {
                     }
                 } else {
                     for (Object tmpObj : tmpList) {
-                        if (tmpObj instanceof SceneProperty) {
-                            SceneProperty tmpProperty = (SceneProperty) tmpObj;
+                        if (tmpObj instanceof DataProperty) {
+                            DataProperty tmpProperty = (DataProperty) tmpObj;
                             if (tmpProperty.propertyValueType.equals("custom")) {
-                                for (SceneProperty spInner : tmpProperty.custom_object.propertyList) {
+                                for (DataProperty spInner : tmpProperty.customObject.propertyList) {
                                     if (spInner.propertyName.equals(split)) {
                                         tmpListInner.add(spInner);
                                     }
                                 }
                             } else if (tmpProperty.propertyValueType.equals("query") && (tmpProperty.propertyValueSchema.equals("JSONObject")
                                     || tmpProperty.propertyValueSchema.equals("JSONArray"))) {
-                                for (SceneProperty spInner : tmpProperty.query_attached) {
+                                for (DataProperty spInner : tmpProperty.queryAttached) {
                                     if (spInner.propertyName.equals(split)) {
                                         tmpListInner.add(spInner);
                                     }
                                 }
                             } else if (tmpProperty.propertyValueType.equals("static") && tmpProperty.propertyValueSchema.equals("JSONArray")) {
-                                if (tmpProperty.query_attached != null) {
-                                    for (SceneProperty spInner : tmpProperty.query_attached) {
+                                if (tmpProperty.queryAttached != null) {
+                                    for (DataProperty spInner : tmpProperty.queryAttached) {
                                         if (spInner.propertyName.equals(split)) {
                                             tmpListInner.add(spInner);
                                         }
                                     }
                                 }
-                                for (SceneObject soInner : tmpProperty.static_array) {
-                                    for (SceneProperty spInner : soInner.propertyList) {
+                                for (DataObjectBase soInner : tmpProperty.staticArray) {
+                                    for (DataProperty spInner : soInner.propertyList) {
                                         if (spInner.propertyName.equals(split)) {
                                             tmpListInner.add(spInner);
                                         }
@@ -463,8 +407,8 @@ public class CheckUtil {
                                         + "propertyValueSchema: " + tmpProperty.propertyValueSchema);
                             }
                         } else {
-                            SceneObject tmpObject = (SceneObject) tmpObj;
-                            for (SceneProperty spInner : tmpObject.propertyList) {
+                            DataObjectBase tmpObject = (DataObjectBase) tmpObj;
+                            for (DataProperty spInner : tmpObject.propertyList) {
                                 if (spInner.propertyName.equals(split)) {
                                     tmpListInner.add(spInner);
                                 }
@@ -475,7 +419,7 @@ public class CheckUtil {
                 tmpList = tmpListInner;
             }
             for (Object objInner : tmpList) {
-                SceneProperty spInner = (SceneProperty) objInner;
+                DataProperty spInner = (DataProperty) objInner;
                 result.add(spInner);
             }
         }
@@ -484,7 +428,7 @@ public class CheckUtil {
 
     // 根据语句寻找依赖集合
     private static Map<String, Boolean> get_parent_ref(Object obj) throws Exception {
-        Map<String, Boolean> columnMap = new ConcurrentHashMap<String, Boolean>();
+        Map<String, Boolean> columnMap = new ConcurrentHashMap<>();
         if (!(obj instanceof JSONObject)) {
             return columnMap;
         }
@@ -551,8 +495,8 @@ public class CheckUtil {
                         Object ReturnColumns = sql_json.get("ReturnColumns");
                         {
                             JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                            for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                                String column = (String) ReturnColumnsArray.get(i);
+                            for (Object o : ReturnColumnsArray) {
+                                String column = (String) o;
                                 columnMap.put(column, true);
                             }
                         }
@@ -562,8 +506,8 @@ public class CheckUtil {
                     Object ReturnColumns = sql_json.get("GroupBy");
                     {
                         JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                        for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                            String column = (String) ReturnColumnsArray.get(i);
+                        for (Object o : ReturnColumnsArray) {
+                            String column = (String) o;
                             columnMap.put(column, true);
                         }
                     }
@@ -572,8 +516,8 @@ public class CheckUtil {
                     Object ReturnColumns = sql_json.get("OrderBy");
                     {
                         JSONArray ReturnColumnsArray = (JSONArray) ReturnColumns;
-                        for (int i = 0; i < ReturnColumnsArray.size(); i++) {
-                            JSONObject columnWrapper = (JSONObject) ReturnColumnsArray.get(i);
+                        for (Object o : ReturnColumnsArray) {
+                            JSONObject columnWrapper = (JSONObject) o;
                             Object ColumnObject = columnWrapper.get("Column");
                             String column = (String) ColumnObject;
                             columnMap.put(column, true);
@@ -611,14 +555,14 @@ public class CheckUtil {
         }
     }
 
-    private static void parseCriteriaColumn(JSONObject CriteriaObject, Map<String, Boolean> columnMap) throws Exception {
+    private static void parseCriteriaColumn(JSONObject CriteriaObject, Map<String, Boolean> columnMap) {
         Object LogicOperator = CriteriaObject.get("LogicOperator");
         if (LogicOperator != null) {
             String LogicOperatorString = (LogicOperator).toString();
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
-                for (int i = 0; i < Criterias.size(); i++) {
-                    JSONObject CriteriaObjectInner = (JSONObject) Criterias.get(i);
+                for (Object criteria : Criterias) {
+                    JSONObject CriteriaObjectInner = (JSONObject) criteria;
                     parseCriteriaColumn(CriteriaObjectInner, columnMap);
                 }
             } else if (LogicOperatorString.equals("not")) {
@@ -638,8 +582,8 @@ public class CheckUtil {
             String LogicOperatorString = (LogicOperator).toString();
             if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
-                for (int i = 0; i < Criterias.size(); i++) {
-                    JSONObject CriteriaObjectInner = (JSONObject) Criterias.get(i);
+                for (Object criteria : Criterias) {
+                    JSONObject CriteriaObjectInner = (JSONObject) criteria;
                     parseCriteria(CriteriaObjectInner, result);
                 }
             } else if (LogicOperatorString.equals("not")) {
@@ -694,14 +638,12 @@ public class CheckUtil {
     }
 
     private static Map<String, Map<String, Boolean>> parseTarget(JSONObject SetDesc, Map<String, Boolean> columnMap) throws Exception {
-        Map<String, Map<String, Boolean>> result = new ConcurrentHashMap<String, Map<String, Boolean>>();
+        Map<String, Map<String, Boolean>> result = new ConcurrentHashMap<>();
         if (SetDesc.containsKey("Source")) {
             String Source = SetDesc.getString("Source");
             if (Source.equals("ref")) {
                 String refString = (SetDesc.get("ref")).toString();
-                if (!result.containsKey(refString)) {
-                    result.put(refString, new ConcurrentHashMap<String, Boolean>());
-                }
+                result.put(refString, new ConcurrentHashMap<String, Boolean>());
                 Map<String, Boolean> columnMapTmp = result.get(refString);
                 for (String tmp : columnMap.keySet()) {
                     columnMapTmp.put(tmp, true);
@@ -727,14 +669,13 @@ public class CheckUtil {
                 children.add(Set1);
                 children.add(Set2);
             }
-            for (int i = 0; i < children.size(); i++) {
-                Object child = children.get(i);
+            for (Object child : children) {
                 if (child instanceof JSONObject) {
                     JSONObject TargetInner = (JSONObject) child;
                     Map<String, Map<String, Boolean>> resultInner = parseTarget(TargetInner, columnMap);
                     for (String refString : resultInner.keySet()) {
                         if (!result.containsKey(refString)) {
-                            result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                            result.put(refString, new ConcurrentHashMap<>());
                         }
                         Map<String, Boolean> columnMapTmp = result.get(refString);
                         Map<String, Boolean> columnMapInner = resultInner.get(refString);

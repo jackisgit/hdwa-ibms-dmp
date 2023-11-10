@@ -1,10 +1,10 @@
 package com.redxun.dmp.entity.criteria;
 
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneDataValue;
-import com.redxun.dmp.utils.DataUtil;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.utils.MatchUtil;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 
 import java.util.HashSet;
 import java.util.List;
@@ -27,20 +27,20 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                for (DataValue sdvInner : sdvList) {
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.valuePrim.value));
                 }
             }
 
@@ -70,15 +70,15 @@ public class Match {
 
     public static class MatchArrayElemMatchAll extends MatchBase {
         public boolean pass;
-        public CriteriaBase value;
+        public ConditionBase value;
         private boolean change = false;
 
-        public MatchArrayElemMatchAll(CriteriaBase value, boolean change) {
+        public MatchArrayElemMatchAll(ConditionBase value, boolean change) {
             this.value = value;
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
@@ -86,13 +86,13 @@ public class Match {
             if (item == null) {
                 return false;
             }
-            if (item.value_object != null) {
-                SceneDataObject sdo = item.value_object;
+            if (item.valueObject != null) {
+                DataObject sdo = item.valueObject;
                 boolean match_result = this.value.match(sdo);
                 return match_result;
             } else {
                 boolean result = false;
-                for (SceneDataObject sdo : item.value_array.set) {
+                for (DataObject sdo : item.valueArray.set) {
                     boolean match_result = this.value.match(sdo);
                     if (match_result) {
                         result = true;
@@ -110,15 +110,15 @@ public class Match {
 
     public static class MatchArrayElemMatchExist extends MatchBase {
         public boolean pass;
-        public CriteriaBase value;
+        public ConditionBase value;
         private boolean change = false;
 
-        public MatchArrayElemMatchExist(CriteriaBase value, boolean change) {
+        public MatchArrayElemMatchExist(ConditionBase value, boolean change) {
             this.value = value;
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
@@ -126,13 +126,13 @@ public class Match {
             if (item == null) {
                 return false;
             }
-            if (item.value_object != null) {
-                SceneDataObject sdo = item.value_object;
+            if (item.valueObject != null) {
+                DataObject sdo = item.valueObject;
                 boolean match_result = this.value.match(sdo);
                 return match_result;
             } else {
                 boolean result = true;
-                for (SceneDataObject sdo : item.value_array.set) {
+                for (DataObject sdo : item.valueArray.set) {
                     boolean match_result = this.value.match(sdo);
                     if (!match_result) {
                         result = false;
@@ -158,21 +158,21 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             boolean result = true;
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                for (DataValue sdvInner : sdvList) {
+                    Object itemValue = sdvInner.valuePrim.value;
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (this.value.contains(itemValue)) {
                         result = false;
                         break;
@@ -197,20 +197,20 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                for (DataValue sdvInner : sdvList) {
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.valuePrim.value));
                 }
             }
 
@@ -239,21 +239,21 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             boolean result = true;
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                for (DataValue sdvInner : sdvList) {
+                    Object itemValue = sdvInner.valuePrim.value;
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (!this.value.contains(itemValue)) {
                         result = false;
                         break;
@@ -278,21 +278,21 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             boolean result = false;
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    Object itemValue = sdvInner.value_prim.value;
-                    itemValue = DataUtil.primitive_normalize(itemValue);
+                for (DataValue sdvInner : sdvList) {
+                    Object itemValue = sdvInner.valuePrim.value;
+                    itemValue = BaseApiUtil.primitiveNormalize(itemValue);
                     if (this.value.contains(itemValue)) {
                         result = true;
                         break;
@@ -317,20 +317,20 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
-            List<SceneDataValue> sdvList = null;
-            if (item != null && item.value_array != null) {
-                sdvList = (item.value_array.singleValueSet);
+            List<DataValue> sdvList = null;
+            if (item != null && item.valueArray != null) {
+                sdvList = (item.valueArray.singleValueSet);
             }
 
             HashSet<Object> setInner = new HashSet<Object>();
             if (sdvList != null) {
-                for (SceneDataValue sdvInner : sdvList) {
-                    setInner.add(DataUtil.primitive_normalize(sdvInner.value_prim.value));
+                for (DataValue sdvInner : sdvList) {
+                    setInner.add(BaseApiUtil.primitiveNormalize(sdvInner.valuePrim.value));
                 }
             }
 
@@ -376,17 +376,17 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             int itemValue = 0;
             if (item != null) {
-                if (item.value_array.isSingleValueSet) {
-                    itemValue = item.value_array.singleValueSet.size();
+                if (item.valueArray.isSingleValueSet) {
+                    itemValue = item.valueArray.singleValueSet.size();
                 } else {
-                    itemValue = item.value_array.set.size();
+                    itemValue = item.valueArray.set.size();
                 }
             }
 
@@ -432,14 +432,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             String itemValue = null;
             if (item != null) {
-                itemValue = (String) (item.value_prim.value);
+                itemValue = (String) (item.valuePrim.value);
             }
 
             if (itemValue == null) {
@@ -472,14 +472,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -518,14 +518,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -564,14 +564,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -603,14 +603,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
             // TODO: 2023/7/25 报错
             //itemValue = DataUtil.primitive_normalize(itemValue);
@@ -643,14 +643,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -690,14 +690,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -737,14 +737,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null && value == null) {
@@ -776,14 +776,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
             // TODO: 2023/7/25 报错
             //itemValue = DataUtil.primitive_normalize(itemValue);
@@ -818,14 +818,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             Object itemValue = null;
             if (item != null) {
-                itemValue = (item.value_prim.value);
+                itemValue = (item.valuePrim.value);
             }
 
             if (itemValue == null) {
@@ -859,14 +859,14 @@ public class Match {
             this.change = change;
         }
 
-        public boolean match(SceneDataValue item) {
+        public boolean match(DataValue item) {
             if (this.pass) {
                 return true;
             }
 
             String itemValue = null;
             if (item != null) {
-                itemValue = (String) (item.value_prim.value);
+                itemValue = (String) (item.valuePrim.value);
             }
 
             if (itemValue == null) {

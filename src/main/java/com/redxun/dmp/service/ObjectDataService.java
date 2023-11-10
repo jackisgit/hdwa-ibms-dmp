@@ -3,24 +3,26 @@ package com.redxun.dmp.service;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
-import com.redxun.dmp.utils.QueryJSONConvert;
+import com.redxun.dmp.entity.param.RelationParam;
+import com.redxun.dmp.feign.DonstructionClient;
+import com.redxun.dmp.utils.QueryConvert;
+import com.redxun.dmp.utils.fresh.BaseApiUtil;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigInteger;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * @author abao
@@ -40,13 +42,167 @@ public class ObjectDataService {
     @Autowired
     private PathApiService pathApiService;
 
+    @Autowired
+    private DonstructionClient donstructionClient;
+
+    @Autowired
+    private RelationService relationService;
+
     /**
      * 加载对象数据
      *
      * @param param
      * @return
      */
-    public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+    public Object loadObjectData(ObjectParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始查询-对象数据");
+        try {
+            //先读取类型定义数据
+            if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
+                classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
+            }
+            JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
+            //存放点位集合，key为class类型---value为该类型下的对象数据
+            Map<String, JSONArray> classToObjectMap = new HashMap<>(16);
+            //存放对象类型集合
+            Map<String, Boolean> objTypeMap = new HashMap<>(16);
+
+            //查询项目构建机电对象列表
+            JsonResult jsonResult = donstructionClient.getObjectListByProjectId(param.getProjectId());
+
+            JSONArray objectArray;
+            if (jsonResult.isSuccess()) {
+                objectArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
+                if (objectArray.size() < 1) {
+                    log.error(param.getProjectId() + "：构建平台未查询到数据");
+                    return null;
+                }
+            } else {
+                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+            }
+
+            //需要过滤的对象
+            JSONArray deleteArray = new JSONArray();
+            JSONArray floorArray = new JSONArray();
+            JSONArray buildingArray = new JSONArray();
+
+            //添加属性
+            for (Object o : objectArray) {
+                JSONObject jsonObject = (JSONObject) o;
+                //classCode为空就是大类型
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null) {
+                    jsonObject.put(BaseDecConstant.CLASS_CODE, jsonObject.getString(BaseDecConstant.OBJ_TYPE));
+                } else {
+                    jsonObject.put(BaseDecConstant.WD_CODE, jsonObject.getString(BaseDecConstant.CLASS_CODE));
+                }
+                jsonObject.put(BaseDecConstant.VALID, BigInteger.ONE);
+                jsonObject.put(BaseDecConstant.GROUPING, BigInteger.ONE);
+                //jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIBIANMA, jsonObject.getString(BaseDecConstant.LOCAL_ID));
+                //jsonObject.put(BaseDecConstant.WD_HUIYUNBENDIMINGCHENG, jsonObject.getString(BaseDecConstant.LOCAL_NAME));
+
+                String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
+                if (jsonObject.get(BaseDecConstant.CLASS_CODE).equals(objType)) {
+                    objTypeMap.put(objType, false);
+                } else {
+                    objTypeMap.put(objType, true);
+                }
+
+                //GeneralZone 生成的多余一个空间对象数据
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE)) {
+                    if (jsonObject.getString(BaseDecConstant.IS_SPECIAL).equals("1")) {
+                        deleteArray.add(o);
+                    }
+                }
+
+                //楼层数据
+                if (objType.equals(BaseDecConstant.FLOOR)) {
+                    floorArray.add(o);
+                }
+                //建筑数据
+                else if (objType.equals(BaseDecConstant.BUILDING)) {
+                    buildingArray.add(o);
+                }
+            }
+
+            //建筑和楼层的排序处理
+            if (buildingArray.size() > 1) {
+                //按localId 排序
+                buildingArray = BaseApiUtil.jsonArraySort(buildingArray, BaseDecConstant.LOCAL_ID);
+
+                for (int i = 0; i < buildingArray.size(); i++) {
+                    //给建筑排序
+                    JSONObject building = (JSONObject) buildingArray.get(i);
+                    building.put(BaseDecConstant.sort + "1", Integer.valueOf(i + 1 + "000"));
+
+                    //楼层排序属性SN加上建筑的排序值
+                    for (Object o : floorArray) {
+                        JSONObject floor = (JSONObject) o;
+                        if (building.getString(BaseDecConstant.ID).equals(floor.getString(BaseDecConstant.BUILDING_ID))) {
+                            floor.put(BaseDecConstant.SN, Integer.parseInt(i + 1 + "000") + floor.getIntValue(BaseDecConstant.SN));
+                        }
+                    }
+                }
+            }
+
+            //设备的排序处理
+            for (Object o : objectArray) {
+                JSONObject jsonObject = (JSONObject) o;
+                String objType = jsonObject.getString(BaseDecConstant.OBJ_TYPE);
+                //解析排序字段localId，只拆解设备类，按-拆分，拆分为多个排序字段 需要最后一个元素
+                if (objType.equals(BaseDecConstant.EQUIPMENT)) {
+                    //取出楼层排序字段SN
+                    JSONArray any = floorArray.stream().filter(o1 -> jsonObject.getString(BaseDecConstant.FLOOR_ID).equals(((JSONObject) o1).getString(BaseDecConstant.ID))).collect(Collectors.toCollection(JSONArray::new));
+
+                    String[] s = jsonObject.getString(BaseDecConstant.LOCAL_ID).split("-");
+                    jsonObject.put(BaseDecConstant.sort + "1", ((JSONObject) any.get(0)).getIntValue(BaseDecConstant.SN));
+                    jsonObject.put(BaseDecConstant.sort + "2", Integer.valueOf(s[s.length - 1]));
+                }
+            }
+
+            //过滤数据
+            objectArray.removeAll(deleteArray);
+
+            //筛选对象类型集合
+            for (Object object : classArray) {
+                JSONObject temp = (JSONObject) object;
+                String code = temp.getString(BaseDecConstant.CODE);
+
+                //筛选类型
+                //if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
+                //    continue;
+                //}
+                JSONArray newJSONArray = objectArray.stream().filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.CLASS_CODE))).collect(Collectors.toCollection(JSONArray::new));
+
+                //增加类型
+                if (code.equals(BaseDecConstant.SYSTEM)) {
+                    newJSONArray.addAll(objectArray.stream().filter(item -> code.equals(JSONObject.parseObject(item.toString()).getString(BaseDecConstant.OBJ_TYPE))).collect(Collectors.toCollection(JSONArray::new)));
+                }
+
+                if (newJSONArray.size() < 1) {
+                    continue;
+                }
+                classToObjectMap.put(code, newJSONArray);
+            }
+            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
+            log.warn(param.getProjectId() + "*****结束查询-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return "ok";
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "***查询对象数据异常", e);
+            throw e;
+        }
+    }
+
+
+    /**
+     * 加载对象数据（老接口）
+     *
+     * @param param
+     * @return
+     */
+    /*public Map<String, JSONArray> loadObjectData(ObjectParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始查询-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
@@ -57,8 +213,6 @@ public class ObjectDataService {
             //根据类型定义数据查询出可使用的点位定义数据
             JSONObject requestBody;
             OkHttpClient httpClient = new OkHttpClient();
-            // 步骤开始时间
-            long startTime = System.currentTimeMillis();
 
             //存放点位集合，key为class类型---value为该类型下的对象数据
             Map<String, JSONArray> classToObjectMap = new HashMap<>(16);
@@ -69,8 +223,8 @@ public class ObjectDataService {
             //筛选对象类型集合
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
                 if (code.equals(objType)) {
                     objTypeMap.put(objType, false);
                 } else {
@@ -80,8 +234,8 @@ public class ObjectDataService {
 
             for (Object object : classArray) {
                 JSONObject temp = (JSONObject) object;
-                String code = temp.getString(TestRwdApi.CODE);
-                String objType = temp.getString(TestRwdApi.OBJ_TYPE);
+                String code = temp.getString(BaseDecConstant.CODE);
+                String objType = temp.getString(BaseDecConstant.OBJ_TYPE);
 
                 //筛选类型
                 if (objTypeMap.containsKey(code) && objTypeMap.get(code)) {
@@ -89,19 +243,19 @@ public class ObjectDataService {
                 }
 
                 JSONObject paramTemp = new JSONObject();
-                paramTemp.put(TestRwdApi.CLASS_CODE, code);
-                paramTemp.put(TestRwdApi.OBJ_TYPE, objType);
-                paramTemp.put(TestRwdApi.VALID, BigInteger.ONE);
+                paramTemp.put(BaseDecConstant.CLASS_CODE, code);
+                paramTemp.put(BaseDecConstant.OBJ_TYPE, objType);
+                paramTemp.put(BaseDecConstant.VALID, BigInteger.ONE);
                 requestBody = new JSONObject();
-                requestBody.put(TestRwdApi.CRITERIA, paramTemp);
+                requestBody.put(BaseDecConstant.CRITERIA, paramTemp);
                 //url的拼接参数
                 String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
                 RequestBody res = RequestBody.create(okhttp3.MediaType.parse(com.alibaba.nacos.common.http.param.MediaType.APPLICATION_JSON), requestBody.toJSONString());
                 // 创建 POST 请求
                 Request request = new Request.Builder()
-                        .url(TestRwdApi.LOAD_OBJECT_URL + urlParam)
+                        .url(BaseDecConstant.LOAD_OBJECT_URL + urlParam)
                         .post(res)
-                        .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                        .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                         .build();
                 // 执行 POST 请求并接收响应
                 Response response = httpClient.newCall(request).execute();
@@ -122,16 +276,172 @@ public class ObjectDataService {
             }
 
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
-            // 输出步骤所用的时间
-            log.warn("步骤所用时间：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
 
+            log.warn(param.getProjectId() + "*****结束加载-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return classToObjectMap;
         } catch (Exception e) {
-            log.error("加载对象数据异常", e);
+            log.error(param.getProjectId() + "加载对象数据异常", e);
+        }
+        return null;
+    }*/
+
+
+    /**
+     * 根据id查询对象数据Feign
+     *
+     * @param param
+     * @return
+     */
+    public JSONObject getObjectDataByIdFeign(ObjectParam param) {
+        //参数
+        JSONObject criteria = new JSONObject();
+        criteria.put(BaseDecConstant.ID, param.getId());
+        param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+        return getObjectData(param);
+    }
+
+    /**
+     * 根据id集合查询对象数据
+     *
+     * @param param
+     * @return
+     */
+    public Map<String, Object> listObjectDataByIdsFeign(ObjectParam param) {
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        for (String id : param.getIds()) {
+            criteria.put(BaseDecConstant.ID, id);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONObject data = getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
+            }
+        }
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 根据关系查询对象
+     *
+     * @param param
+     * @param criteriaMap
+     * @return
+     */
+    public Map<String, Object> listObjectDataByRelationFeign(ObjectParam param, Map criteriaMap) {
+        RelationParam relationParam = new RelationParam();
+        BeanUtils.copyProperties(param, relationParam);
+        Map<String, Object> resultMap = relationService.listRelationData(relationParam);
+        //查询对象数据
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        param.setCondition(new JSONObject());
+        for (Object o : (JSONArray) resultMap.get(BaseDecConstant.DATA)) {
+            if (criteriaMap.containsKey(BaseDecConstant.OBJ_FROM)) {
+                criteria.put(BaseDecConstant.ID, ((JSONObject) o).get(BaseDecConstant.OBJ_TO));
+            } else {
+                criteria.put(BaseDecConstant.ID, ((JSONObject) o).get(BaseDecConstant.OBJ_FROM));
+            }
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONObject data = getObjectData(param);
+            if (data != null) {
+                jsonArray.add(data);
+            }
+        }
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 根据类型查询所有照明回路数据
+     *
+     * @param param
+     * @param listClassCode 照明类型
+     * @return
+     */
+    public Map<String, Object> listLightingCircuitByTypeFeign(ObjectParam param, List<String> listClassCode) {
+        JSONArray jsonArray = new JSONArray();
+        listClassCode.forEach(o -> {
+            JSONObject criteria = new JSONObject();
+            criteria.put(BaseDecConstant.CLASS_CODE, o);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            JSONArray data = (JSONArray) listObjectData(param).get(BaseDecConstant.DATA);
+            if (data.size() > 0) {
+                jsonArray.addAll(data);
+            }
+        });
+
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
+    }
+
+    /**
+     * 查询照明回路数据，附加配电箱和照明模块关系数据
+     *
+     * @param param
+     * @return
+     */
+    public Map<String, Object> listLightingCircuitByIdsFeign(ObjectParam param) {
+        JSONObject criteria = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+
+        for (String id : param.getIds()) {
+            criteria.put(BaseDecConstant.ID, id);
+            param.getCondition().put(BaseDecConstant.CRITERIA_2, criteria);
+            //查询对象数据
+            JSONObject lightingCircuit = getObjectData(param);
+            if (lightingCircuit == null) {
+                continue;
+            }
+            //属性都需要有
+            lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, null);
+            lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, null);
+            lightingCircuit.put(BaseDecConstant.OWNING_ELECTRIC_WELL_OBJECT, null);
+
+            //查询控制模块关系、对象
+            RelationParam relationParam = new RelationParam();
+            BeanUtils.copyProperties(param, relationParam);
+            JSONObject temp = new JSONObject();
+            temp.put(BaseDecConstant.OBJ_TO, id);
+            temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_CTRL);
+            relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+            JSONObject moduleRelation = relationService.getRelationData(relationParam);
+            //objFrom为控制模块id
+            if (moduleRelation != null) {
+                param.setId(moduleRelation.getString(BaseDecConstant.OBJ_FROM));
+                JSONObject module = getObjectDataByIdFeign(param);
+                lightingCircuit.put(BaseDecConstant.OWNING_CONTROL_MODULE_OBJECT, module);
+                //根据控制模块查询配电箱对象
+                if (module != null) {
+                    temp.put(BaseDecConstant.OBJ_TO, module.getString(BaseDecConstant.ID));
+                    temp.put(BaseDecConstant.REL_CODE, BaseDecConstant.EQ_NORMAL);
+                    relationParam.getCondition().put(BaseDecConstant.CRITERIA_2, temp);
+                    JSONObject distributionBoxRelation = relationService.getRelationData(relationParam);
+                    if (distributionBoxRelation != null) {
+                        param.setId(distributionBoxRelation.getString(BaseDecConstant.OBJ_FROM));
+                        lightingCircuit.put(BaseDecConstant.OWNING_POWER_DISTRIBUTION_BOX_OBJECTS, getObjectDataByIdFeign(param));
+                    }
+                }
+            }
+            //查询所属电井对象，因为回路和电井绑定了Eq2Sp关系，直接用所属楼层id就可以查
+            if (lightingCircuit.get(BaseDecConstant.LOCATION_SPACE_ID) != null) {
+                param.setId(lightingCircuit.getString(BaseDecConstant.LOCATION_SPACE_ID));
+                lightingCircuit.put(BaseDecConstant.OWNING_ELECTRIC_WELL_OBJECT, getObjectDataByIdFeign(param));
+            }
+
+            jsonArray.add(lightingCircuit);
         }
 
-
-        return null;
+        Map<String, Object> map = new HashMap<>(16);
+        map.put(BaseDecConstant.DATA, jsonArray);
+        map.put(BaseDecConstant.COUNT, jsonArray.size());
+        return map;
     }
 
     /**
@@ -140,14 +450,33 @@ public class ObjectDataService {
      * @param param
      * @return
      */
-    public Object listObjectData(ObjectParam param) {
+    public Map<String, Object> listObjectData(ObjectParam param) {
         try {
             JSONObject sqlJson = new JSONObject();
             sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
-            QueryJSONConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
             return pathApiService.queryRwd(sqlJson);
         } catch (Exception e) {
             log.error("查询对象数据出现异常", e);
+        }
+        return new HashMap<>();
+    }
+
+
+    /**
+     * 查询对象数据，查询一条
+     *
+     * @param param
+     * @return
+     */
+    public JSONObject getObjectData(ObjectParam param) {
+        try {
+            JSONObject sqlJson = new JSONObject();
+            sqlJson.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
+            QueryConvert.parseQuery(param.getCondition(), sqlJson, BaseDecConstant.OBJECT);
+            return pathApiService.getQueryRwdOne(sqlJson);
+        } catch (Exception e) {
+            log.error("查询对象数据出现异常，查询一条", e);
         }
         return null;
     }

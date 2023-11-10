@@ -18,43 +18,60 @@ public enum RelationModel {
     /**
      *
      */
-    BD2FL("Bd2Fl", "建筑下的楼层", "ArchSubset", "building", "floor", "", "所属建筑", "", "one"),
+    BD2FL("Bd2Fl", "建筑下的楼层", "ArchSubset", "building", "floor", "", new String[]{}, "所属建筑", new String[]{}, "", "one"),
     /**
      *
      */
-    BD2SP("Bd2Sp", "建筑下的空间", "ArchSubset", "building", "space", "", "所属建筑", "", "one"),
+    BD2SP("Bd2Sp", "建筑下的空间", "ArchSubset", "building", "space", "", new String[]{}, "所属建筑", new String[]{}, "", "one"),
     /**
      *
      */
-    FL2SP("Fl2Sp", "楼层下的空间", "ArchSubset", "floor", "space", "", "所属楼层", "n", "one"),
+    FL2SP("Fl2Sp", "楼层下的空间", "ArchSubset", "floor", "space", "", new String[]{}, "所属楼层", new String[]{}, "n", "one"),
     /**
      *
      */
-    SY2EQ("Sy2Eq", "系统下的设备", "MechSubset", "system", "equipment", "", "所属系统", "", "one"),
+    SY2EQ("Sy2Eq", "系统下的设备", "MechSubset", "system", "equipment", "", new String[]{}, "所属系统", new String[]{}, "", "one"),
     /**
      *
      */
-    EQ2SP("Eq2Sp", "设备所在空间", "MechInArch", "equipment", "space", "所在空间", "", "one", "n"),
+    EQ2SP("Eq2Sp", "设备所在空间", "MechInArch", "equipment", "space", "所在空间", new String[]{}, "", new String[]{}, "one", "n"),
     /**
      *
      */
-    EQ2BD("Eq2Bd", "设备所在建筑", "MechInArch", "equipment", "building", "所在建筑", "", "one", ""),
+    EQ2BD("Eq2Bd", "设备所在建筑", "MechInArch", "equipment", "building", "所在建筑", new String[]{}, "", new String[]{}, "one", ""),
     /**
      *
      */
-    EQ2FL("Eq2Fl", "设备所在楼层", "MechInArch", "equipment", "floor", "所在楼层", "", "one", ""),
+    EQ2FL("Eq2Fl", "设备所在楼层", "MechInArch", "equipment", "floor", "所在楼层", new String[]{}, "", new String[]{}, "one", ""),
     /**
      *
      */
-    SP2SY("Sp2Sy", "空间所属系统", "MechInArch", "space", "system", "所属系统", "被空间服务", "", ""),
+    SP2SY("Sp2Sy", "空间所属系统", "MechInArch", "space", "system", "所属系统", new String[]{}, "被空间服务", new String[]{}, "", ""),
     /**
      *
      */
-    EQCTRL("EqCtrl", "设备控制设备", "MechCtrl", "equipment", "equipment", "控制设备", "被设备控制", "", ""),
+    EQCTRL("EqCtrl", "设备控制设备", "MechCtrl", "equipment", "equipment", "控制设备", new String[]{}, "被设备控制", new String[]{}, "", ""),
     /**
      *
      */
-    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment", "给设备供电", "被设备供电", "", "");
+    EQNORMAL("EqNormal", "照明配电箱供电照明控制模块", "MechPower", "equipment", "equipment", "", new String[]{}, "给设备供电", new String[]{}, "被设备供电", ""),
+    /**
+     *
+     */
+    EQ2CA("Eq2Ca", "设备关联摄像头", "Camera", "equipment", "equipment", "associatedCamera", new String[]{}, "", new String[]{}, "", ""),
+    /**
+     *
+     */
+    SP2CA("Sp2Ca", "空间关联摄像头", "Camera", "space", "equipment", "associatedCamera", new String[]{}, "", new String[]{}, "", ""),
+    /**
+     *
+     */
+    SY2CA("Sy2Ca", "系统关联摄像头", "Camera", "system", "equipment", "associatedCamera", new String[]{}, "", new String[]{}, "", ""),
+    /**
+     *
+     */
+    SWS2SWP("Sws2Swp", "集水井关联污水泵", "Drainage", "equipment", "equipment", "", new String[]{}, "", new String[]{}, "", "");
+
 
     /**
      * 关系编码
@@ -81,9 +98,17 @@ public enum RelationModel {
      */
     private String fromName;
     /**
+     * 主对象设备类型
+     */
+    private String[] fromClassCode;
+    /**
      * 从对象角度名称
      */
     private String toName;
+    /**
+     * 从对象设备类型
+     */
+    private String[] toClassCode;
     /**
      * 主对象几对几关系
      */
@@ -93,14 +118,16 @@ public enum RelationModel {
      */
     private String toMultiple;
 
-    RelationModel(String relCode, String relName, String graphCode, String objFrom, String objTo, String fromName, String toName, String fromMultiple, String toMultiple) {
+    RelationModel(String relCode, String relName, String graphCode, String objFrom, String objTo, String fromName, String[] fromClassCode, String toName, String[] toClassCode, String fromMultiple, String toMultiple) {
         this.relCode = relCode;
         this.relName = relName;
         this.graphCode = graphCode;
         this.objFrom = objFrom;
         this.objTo = objTo;
         this.fromName = fromName;
+        this.fromClassCode = fromClassCode;
         this.toName = toName;
+        this.toClassCode = toClassCode;
         this.fromMultiple = fromMultiple;
         this.toMultiple = toMultiple;
     }
@@ -183,6 +210,14 @@ public enum RelationModel {
         return graphCode;
     }
 
+    public String[] getToClassCode() {
+        return toClassCode;
+    }
+
+    public void setToClassCode(String[] toClassCode) {
+        this.toClassCode = toClassCode;
+    }
+
     public void setGraphCode(String graphCode) {
         this.graphCode = graphCode;
     }
@@ -209,6 +244,14 @@ public enum RelationModel {
 
     public void setFromName(String fromName) {
         this.fromName = fromName;
+    }
+
+    public String[] getFromClassCode() {
+        return fromClassCode;
+    }
+
+    public void setFromClassCode(String[] fromClassCode) {
+        this.fromClassCode = fromClassCode;
     }
 
     public String getToName() {
@@ -263,9 +306,17 @@ public enum RelationModel {
          */
         private String fromName;
         /**
+         * 主对象设备类型
+         */
+        private String[] fromClassCode;
+        /**
          * 从对象角度名称
          */
         private String toName;
+        /**
+         * 从对象设备类型
+         */
+        private String[] toClassCode;
         /**
          * 主对象几对几关系
          */

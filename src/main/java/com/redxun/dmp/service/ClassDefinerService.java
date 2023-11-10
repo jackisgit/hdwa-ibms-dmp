@@ -1,28 +1,26 @@
 package com.redxun.dmp.service;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.common.http.param.MediaType;
-import com.redxun.dmp.clinet.TestRwdApi;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
+import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.FastJsonCompareUtil;
-import com.redxun.dmp.utils.QueryJSONConvert;
+import com.redxun.dmp.utils.QueryConvert;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.RequestBody;
-import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
-import java.util.Iterator;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author abao
@@ -39,6 +37,9 @@ public class ClassDefinerService {
     @Autowired
     private PathApiService pathApiService;
 
+    @Autowired
+    private DonstructionClient donstructionClient;
+
     /**
      * 加载类型定义数据
      *
@@ -46,18 +47,56 @@ public class ClassDefinerService {
      * @return
      */
     public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
+        try {
+            JsonResult jsonResult = donstructionClient.getAllclassDefiner();
+            if (jsonResult.isSuccess()) {
+                JSONArray jsonArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
+                //添加大类型定义，建筑，项目，楼层，空间
+                jsonArray.addAll(BaseDecConstant.TYPE_DEF);
+
+                //数据处理
+                for (Object o : jsonArray) {
+                    JSONObject jsonObject = (JSONObject) o;
+                    //添加属性
+                    jsonObject.put(BaseDecConstant.CODE, jsonObject.get(BaseDecConstant.CLASS_CODE));
+                    jsonObject.put(BaseDecConstant.OBJ_TYPE, jsonObject.get(BaseDecConstant.TYPE));
+                }
+                //写入缓存
+                redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
+                log.warn(param.getProjectId() + "*****结束查询-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+                return jsonArray;
+            } else {
+                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+            }
+        } catch (Exception e) {
+            log.error(param.getProjectId() + "***加载查询定义数据异常", e);
+            throw e;
+        }
+    }
+
+    /**
+     * 加载类型定义数据（老接口）
+     *
+     * @param param
+     * @return
+     */
+    /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+        long startTime = System.currentTimeMillis();
+        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
         try {
             JSONObject requestBody = new JSONObject();
-            requestBody.put(TestRwdApi.CRITERIA, new JSONObject());
+            requestBody.put(BaseDecConstant.CRITERIA, new JSONObject());
             OkHttpClient httpClient = new OkHttpClient();
             RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
             //url的拼接参数
             String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
             // 创建 POST 请求
             Request request = new Request.Builder()
-                    .url(TestRwdApi.LOAD_CLASS_URL + urlParam)
+                    .url(BaseDecConstant.LOAD_CLASS_URL + urlParam)
                     .post(res)
-                    .header(TestRwdApi.AUTHORIZATION, TestRwdApi.TOKEN)
+                    .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
                     .build();
             // 执行 POST 请求并接收响应
             Response response = httpClient.newCall(request).execute();
@@ -66,13 +105,13 @@ public class ClassDefinerService {
             if (response.body() != null) {
                 responseBody = response.body().string();
             }
-            JSONArray jsonArray = JSONObject.parseObject(responseBody).getJSONArray(TestRwdApi.DATA);
+            JSONArray jsonArray = JSONObject.parseObject(responseBody).getJSONArray(BaseDecConstant.DATA);
 
             //过滤某些无需的类型
             Iterator<Object> iterator = jsonArray.iterator();
             while (iterator.hasNext()) {
                 JSONObject jsonObject = (JSONObject) iterator.next();
-                String code = jsonObject.getString(TestRwdApi.CODE);
+                String code = jsonObject.getString(BaseDecConstant.CODE);
                 if (code.length() == 8 && code.equals(code.toUpperCase())) {
                     iterator.remove();
                 }
@@ -83,12 +122,13 @@ public class ClassDefinerService {
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
 
+            log.warn(param.getProjectId() + "*****结束加载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return jsonArray;
         } catch (Exception e) {
-            log.error("加载类型定义数据异常", e);
+            log.error(param.getProjectId() + "加载类型定义数据异常", e);
         }
         return null;
-    }
+    }*/
 
     /**
      * 查询类型定义数据
@@ -96,7 +136,7 @@ public class ClassDefinerService {
      * @param param
      * @return
      */
-    public Object listClassDefiner(ClassDefinerParam param) {
+    public Map<String, Object> listClassDefiner(ClassDefinerParam param) {
         try {
             //按ibms查询
             if (param.getCondition().containsKey(BaseDecConstant.IBMS) || param.getCondition().containsKey(BaseDecConstant.IBMS_SCENE_CODE) || param.getCondition().containsKey(BaseDecConstant.IBMS_CLASS_CODE)) {
@@ -148,8 +188,7 @@ public class ClassDefinerService {
                     }
                 });
 
-                JSONObject result = new JSONObject();
-                result.put(BaseDecConstant.RESULT, BaseDecConstant.SOURCE);
+                Map<String, Object> result = new HashMap<>(16);
                 result.put(BaseDecConstant.DATA, matchArray);
                 result.put(BaseDecConstant.COUNT, matchArray.size());
                 return result;
@@ -162,14 +201,14 @@ public class ClassDefinerService {
                 target.put(BaseDecConstant.SOURCE, BaseDecConstant.RWD);
                 target.put(BaseDecConstant.RWD, BaseDecConstant.CLASS);
                 querySql.put(BaseDecConstant.TARGET, target);
-                querySql.put(BaseDecConstant.CRITERIA, QueryJSONConvert.Parse_crieria_inner(param.getCondition()));
+                querySql.put(BaseDecConstant.CRITERIA, QueryConvert.parseCriteriaInner(param.getCondition()));
                 querySql.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
                 return pathApiService.queryRwd(querySql);
             }
         } catch (Exception e) {
             log.error("查询类型定义数据异常", e);
+            throw new RuntimeException(e);
         }
-        return null;
     }
 
 }

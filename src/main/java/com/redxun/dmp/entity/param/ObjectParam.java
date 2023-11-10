@@ -23,9 +23,27 @@ public class ObjectParam {
     private String projectId;
 
     /**
+     * id
+     */
+    private String id;
+
+
+    /**
+     * id集合
+     */
+    private String[] ids;
+
+    /**
      * 条件
      */
-    private JSONObject condition;
+    private JSONObject condition = new JSONObject();
+
+    /**
+     * type
+     * 0 ggzm
+     * 1 yjzm
+     */
+    private String type;
 
     public ObjectParam(String groupCode, String projectId) {
         this.groupCode = groupCode;

@@ -6,14 +6,17 @@ import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.param.PathApiParam;
 import com.redxun.dmp.entity.repository.PathDataContainer;
 import com.redxun.dmp.entity.repository.RepositoryImpl;
-import com.redxun.dmp.entity.scene.SceneDataPrimitive;
-import com.redxun.dmp.entity.scene.SceneDataSet;
-import com.redxun.dmp.entity.scene.SceneDataValue;
+import com.redxun.dmp.entity.scene.DataPrimitive;
+import com.redxun.dmp.entity.scene.DataSet;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.utils.QueryAssist;
 import com.redxun.dmp.utils.QueryUtil;
 import com.redxun.dmp.utils.fresh.CalculateApiJsonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author abao
@@ -55,10 +58,9 @@ public class PathApiService {
      * @param queryJson
      * @return
      */
-    public JSONObject queryRwd(JSONObject queryJson) {
+    public Map<String, Object> queryRwd(JSONObject queryJson) throws Exception {
         Object queryResult = query(queryJson);
-        JSONObject result = new JSONObject();
-        result.put(BaseDecConstant.RESULT, BaseDecConstant.SUCCESS);
+        Map<String, Object> result = new HashMap<>(16);
         //只查询数量
         if (queryJson.containsKey(BaseDecConstant.ONLY_COUNT) && queryJson.getBooleanValue(BaseDecConstant.ONLY_COUNT)) {
             result.put(BaseDecConstant.COUNT, queryResult);
@@ -70,6 +72,22 @@ public class PathApiService {
         return result;
     }
 
+    /**
+     * sql查询物理世界，一条数据
+     *
+     * @param queryJson
+     * @return
+     */
+    public JSONObject getQueryRwdOne(JSONObject queryJson) throws Exception {
+        Object queryResult = query(queryJson);
+        JSONArray data = (JSONArray) queryResult;
+        if (data != null && data.size() > 0) {
+            return (JSONObject) data.get(0);
+        } else {
+            return null;
+        }
+    }
+
 
     /**
      * sql查询
@@ -77,30 +95,33 @@ public class PathApiService {
      * @param sqlJson
      * @return
      */
-    private Object query(JSONObject sqlJson) {
+    private Object query(JSONObject sqlJson) throws Exception {
         try {
             Object content;
             String projectId = (String) sqlJson.get(BaseDecConstant.PROJECT_ID);
             RepositoryImpl repository = PathDataContainer.projectMap.get(projectId);
+            if (repository == null) {
+                return new JSONArray();
+            }
             Integer level = (Integer) sqlJson.get(BaseDecConstant.READ_LEVEL);
             level = level == null ? 4 : level;
             Object queryResult = QueryUtil.query(repository, null, sqlJson, new QueryAssist());
-            if (queryResult instanceof SceneDataSet) {
-                SceneDataSet sdvList = (SceneDataSet) queryResult;
-                SceneDataValue sdv = new SceneDataValue(null, null, null, null);
-                sdv.value_array = sdvList;
+            if (queryResult instanceof DataSet) {
+                DataSet sdvList = (DataSet) queryResult;
+                DataValue sdv = new DataValue(null, null, null, null);
+                sdv.valueArray = sdvList;
                 content = sdv.toJSON(true, level == 0 ? -1 : level);
-            } else if (queryResult instanceof SceneDataValue) {
-                SceneDataValue sdv = (SceneDataValue) queryResult;
+            } else if (queryResult instanceof DataValue) {
+                DataValue sdv = (DataValue) queryResult;
                 content = sdv.toJSON(true, level == 0 ? -1 : level);
             } else {
-                content = ((SceneDataPrimitive) queryResult).value;
+                content = ((DataPrimitive) queryResult).value;
             }
             return content;
         } catch (Exception e) {
-            log.error("sql查询出现异常", e);
+            log.error("sql查询出现异常sqlJson：" + sqlJson.toString());
+            throw e;
         }
-        return null;
     }
 
 }

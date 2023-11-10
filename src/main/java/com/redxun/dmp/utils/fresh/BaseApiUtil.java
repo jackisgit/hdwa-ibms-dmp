@@ -3,10 +3,11 @@ package com.redxun.dmp.utils.fresh;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
-import com.redxun.dmp.entity.scene.SceneDataObject;
-import com.redxun.dmp.entity.scene.SceneObject;
-import com.redxun.dmp.entity.scene.SceneProperty;
+import com.redxun.dmp.entity.scene.*;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -17,15 +18,41 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class BaseApiUtil {
 
+
+    /**
+     * jsonArray排序
+     *
+     * @param jsonArray 排序对象
+     * @param sortStr   排序属性
+     * @return 排序后的数据
+     */
+    public static JSONArray jsonArraySort(JSONArray jsonArray, String sortStr) {
+        List<JSONObject> list = new ArrayList<>();
+        for (int i = 0; i < jsonArray.size(); i++) {
+            list.add(jsonArray.getJSONObject(i));
+        }
+        // 自定义排序逻辑，升序排序
+        list.sort((o1, o2) -> {
+            String str1 = o1.getString(sortStr);
+            String str2 = o2.getString(sortStr);
+            return str1.compareTo(str2);
+        });
+        // 清空原JSONArray
+        jsonArray = new JSONArray();
+        // 将排序后的JSONObject对象添加回JSONArray
+        jsonArray.addAll(list);
+        return jsonArray;
+    }
+
     /**
      * 获取下级所有非custom自定义类型的对象
      *
      * @param object
      * @return
      */
-    public static List<SceneProperty> getPropertyListBy(SceneObject object) {
-        List<SceneProperty> result = new CopyOnWriteArrayList<>();
-        for (SceneProperty property : object.propertyList) {
+    public static List<DataProperty> getPropertyListBy(DataObjectBase object) {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
+        for (DataProperty property : object.propertyList) {
             result.addAll(getPropertyListBy(property));
         }
         return result;
@@ -37,20 +64,20 @@ public class BaseApiUtil {
      * @param property
      * @return
      */
-    public static List<SceneProperty> getPropertyListBy(SceneProperty property) {
-        List<SceneProperty> result = new CopyOnWriteArrayList<>();
+    public static List<DataProperty> getPropertyListBy(DataProperty property) {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
         switch (property.propertyValueType) {
             case BaseDecConstant.STATIC:
                 result.add(property);
                 if (property.propertyValueSchema.equals(BaseDecConstant.JSONARRAY)) {
-                    if (property.static_array == null) {
-                        property.static_array = new SceneObject[0];
+                    if (property.staticArray == null) {
+                        property.staticArray = new DataObjectBase[0];
                     }
-                    for (SceneObject object : property.static_array) {
+                    for (DataObjectBase object : property.staticArray) {
                         result.addAll(getPropertyListBy(object));
                     }
-                    if (property.query_attached != null) {
-                        for (SceneProperty spInner : property.query_attached) {
+                    if (property.queryAttached != null) {
+                        for (DataProperty spInner : property.queryAttached) {
                             result.addAll(getPropertyListBy(spInner));
                         }
                     }
@@ -58,17 +85,17 @@ public class BaseApiUtil {
                 break;
             case BaseDecConstant.QUERY:
                 result.add(property);
-                if (property.query_attached != null) {
-                    for (SceneProperty spInner : property.query_attached) {
+                if (property.queryAttached != null) {
+                    for (DataProperty spInner : property.queryAttached) {
                         result.addAll(getPropertyListBy(spInner));
                     }
                 }
                 break;
             case BaseDecConstant.CUSTOM:
-                if (property.custom_object == null) {
-                    property.custom_object = new SceneObject();
+                if (property.customObject == null) {
+                    property.customObject = new DataObjectBase();
                 }
-                result = getPropertyListBy(property.custom_object);
+                result = getPropertyListBy(property.customObject);
                 break;
             case BaseDecConstant.DEAMON:
                 result.add(property);
@@ -85,20 +112,11 @@ public class BaseApiUtil {
      * @param info
      * @return
      */
-    public static int getInfoTypeByTag(SceneDataObject info) {
-        String firstTag = info.get(BaseDecConstant.FIRST_TAG) == null ? null : (String) info.get(BaseDecConstant.FIRST_TAG).value_prim.value;
-        String secondTag = info.get(BaseDecConstant.SECOND_TAG) == null ? null : (String) info.get(BaseDecConstant.SECOND_TAG).value_prim.value;
+    public static int getInfoTypeByTag(DataObject info) {
+        String firstTag = info.get(BaseDecConstant.FIRST_TAG) == null ? null : (String) info.get(BaseDecConstant.FIRST_TAG).valuePrim.value;
         if (firstTag != null) {
-            if (firstTag.contains(BaseDecConstant.RUN_PARAM)) {
+            if (firstTag.contains(BaseDecConstant.RUN_PARAM) || firstTag.contains(BaseDecConstant.EVENT_RECORD) || firstTag.contains(BaseDecConstant.SET_PARAM)) {
                 return 1;
-            } else if (firstTag.contains(BaseDecConstant.EVENT_RECORD)) {
-                return 1;
-            } else if (firstTag.contains(BaseDecConstant.SET_PARAM)) {
-                if (secondTag != null && secondTag.contains(BaseDecConstant.SET_FEEDBACK_VALUE)) {
-                    return 1;
-                } else {
-                    return 2;
-                }
             }
         }
         //其它就是静态参数，技术参数 等等
@@ -112,9 +130,9 @@ public class BaseApiUtil {
      * @param objectSec
      * @return
      */
-    public static SceneProperty getPropertyByName(String name, SceneObject objectSec) {
-        SceneProperty base = new SceneProperty();
-        for (SceneProperty property : objectSec.getPropertyList()) {
+    public static DataProperty getPropertyByName(String name, DataObjectBase objectSec) {
+        DataProperty base = new DataProperty();
+        for (DataProperty property : objectSec.getPropertyList()) {
             if (name.equals(property.getPropertyName())) {
                 base = property;
                 break;
@@ -131,12 +149,12 @@ public class BaseApiUtil {
      * @param propertySec
      * @return
      */
-    public static SceneProperty getPropertyByName(String name, SceneProperty propertySec) {
-        SceneProperty SceneProperty = new SceneProperty();
-        if (propertySec.getCustom_object() != null) {
-            SceneProperty = getPropertyByName(name, propertySec.getCustom_object());
+    public static DataProperty getPropertyByName(String name, DataProperty propertySec) {
+        DataProperty DataProperty = new DataProperty();
+        if (propertySec.getCustomObject() != null) {
+            DataProperty = getPropertyByName(name, propertySec.getCustomObject());
         }
-        return SceneProperty;
+        return DataProperty;
     }
 
     /**
@@ -307,9 +325,9 @@ public class BaseApiUtil {
      * @param baseObjectSec
      * @return
      */
-    private static List<SceneProperty> getPropertySecAll(SceneObject baseObjectSec) {
-        List<SceneProperty> result = new CopyOnWriteArrayList<>();
-        for (SceneProperty sec : baseObjectSec.getPropertyList()) {
+    private static List<DataProperty> getPropertySecAll(DataObjectBase baseObjectSec) {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
+        for (DataProperty sec : baseObjectSec.getPropertyList()) {
             result.addAll(getPropertySecAll(sec));
         }
         return result;
@@ -322,21 +340,21 @@ public class BaseApiUtil {
      * @param propertySec
      * @return
      */
-    private static List<SceneProperty> getPropertySecAll(SceneProperty propertySec) {
-        List<SceneProperty> result = new CopyOnWriteArrayList<>();
+    private static List<DataProperty> getPropertySecAll(DataProperty propertySec) {
+        List<DataProperty> result = new CopyOnWriteArrayList<>();
         switch (propertySec.getPropertyValueType()) {
             //静态类型
             case BaseDecConstant.STATIC:
                 result.add(propertySec);
                 if (propertySec.getPropertyValueSchema().equals(BaseDecConstant.JSONARRAY)) {
-                    if (propertySec.getStatic_array() == null) {
-                        propertySec.setStatic_array(new SceneObject[0]);
+                    if (propertySec.getStaticArray() == null) {
+                        propertySec.setStaticArray(new DataObjectBase[0]);
                     }
-                    for (SceneObject baseObjectSec : propertySec.getStatic_array()) {
+                    for (DataObjectBase baseObjectSec : propertySec.getStaticArray()) {
                         result.addAll(getPropertySecAll(baseObjectSec));
                     }
-                    if (propertySec.getQuery_attached() != null) {
-                        for (SceneProperty sec : propertySec.getQuery_attached()) {
+                    if (propertySec.getQueryAttached() != null) {
+                        for (DataProperty sec : propertySec.getQueryAttached()) {
                             result.addAll(getPropertySecAll(sec));
                         }
                     }
@@ -345,20 +363,83 @@ public class BaseApiUtil {
             //查询类型
             case BaseDecConstant.QUERY:
                 result.add(propertySec);
-                if (propertySec.getQuery_attached() != null) {
-                    for (SceneProperty sec : propertySec.getQuery_attached()) {
+                if (propertySec.getQueryAttached() != null) {
+                    for (DataProperty sec : propertySec.getQueryAttached()) {
                         result.addAll(getPropertySecAll(sec));
                     }
                 }
                 break;
             //自定义类型
             case BaseDecConstant.CUSTOM:
-                if (propertySec.getCustom_object() == null) {
-                    propertySec.setCustom_object(new SceneObject());
+                if (propertySec.getCustomObject() == null) {
+                    propertySec.setCustomObject(new DataObjectBase());
                 }
-                result = getPropertySecAll(propertySec.getCustom_object());
+                result = getPropertySecAll(propertySec.getCustomObject());
                 break;
             default:
+        }
+        return result;
+    }
+
+    public static Object primitiveNormalize(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Integer) {
+            return ((Integer) value).doubleValue();
+        } else if (value instanceof Long) {
+            return ((Long) value).doubleValue();
+        } else if (value instanceof BigInteger) {
+            return ((BigInteger) value).doubleValue();
+        } else if (value instanceof Float) {
+            return ((Float) value).doubleValue();
+        } else if (value instanceof Double) {
+            return value;
+        } else if (value instanceof BigDecimal) {
+            return ((BigDecimal) value).doubleValue();
+        } else {
+            return value;
+        }
+    }
+
+    /**
+     * json数组转list
+     *
+     * @param array
+     * @return
+     */
+    public static List<DataObject> arrayToSdoList(JSONArray array) {
+        List<DataObject> result = new CopyOnWriteArrayList<>();
+        for (Object item : array) {
+            JSONObject arrayItem = (JSONObject) item;
+            DataObject dataObject = new DataObject();
+            for (String kpKey : arrayItem.keySet()) {
+                Object kpValue = arrayItem.get(kpKey);
+                DataValue svInner = new DataValue(null, dataObject, kpKey, null);
+                svInner.finish = true;
+                svInner.valuePrim = new DataPrimitive();
+                svInner.valuePrim.value = kpValue;
+                dataObject.put(kpKey, svInner);
+            }
+            result.add(dataObject);
+        }
+        return result;
+    }
+
+    /**
+     * json数组转list
+     *
+     * @param array
+     * @return
+     */
+    public static List<DataValue> arrayToSdvList(JSONArray array) {
+        List<DataValue> result = new CopyOnWriteArrayList<>();
+        for (Object item : array) {
+            DataValue svInner = new DataValue();
+            svInner.finish = true;
+            svInner.valuePrim = new DataPrimitive();
+            svInner.valuePrim.value = item;
+            result.add(svInner);
         }
         return result;
     }
