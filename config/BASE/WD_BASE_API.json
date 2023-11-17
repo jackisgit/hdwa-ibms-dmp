@@ -6491,7 +6491,7 @@
                           {
                             "propertyName": "清单",
                             "allowPass": "1",
-                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"ACCH\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"ACCH\"  },\"Criteria\": {\"localId\":\"ACCH1\",\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offsetLevel": "0",
                             "queryAttached": [
                               {
@@ -7475,6 +7475,2228 @@
                   {
                     "propertyName": "别名",
                     "staticValue": "热源系统1#",
+                    "allowPass": "1",
+                    "offsetLevel": "0",
+                    "readLevel": "1",
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  }
+                ]
+              },
+              {
+                "propertyList": [
+                  {
+                    "propertyName": "id",
+                    "staticValue": "ryxt2",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                    ],
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "名称",
+                    "staticValue": "热源系统2#",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                    ],
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "管理对象",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                      {
+                        "propertyName": "ibmsSceneCode",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "string",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      },
+                      {
+                        "propertyName": "ibmsClassCode",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_1'id\"}}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "string",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      },
+                      {
+                        "propertyName": "数量",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_1'清单\"},\"Aggregation\": {\"Function\":\"count\"},\"Criteria\":{}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "int",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      }
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrexitong",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "中央供热系统",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"ACCH\"  },\"Criteria\": {\"localId\":\"ACCH2\",\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCH",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "ranqiguolu",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热燃气锅炉",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GSB\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "GSB",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongreshuibeng",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水泵",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"HWP\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "HWP",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrebushuibeng",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热补水泵",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"CFWPWD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "CFWPWD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongreshuixiang",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水箱",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHWT\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHWT",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrehuanre",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热换热器",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"FCHEWD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "FCHEWD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongredingyabushui",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热定压补水装置",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHCF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHCF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrejiayao",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水加药装置",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHCD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHCD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "guolufang",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "锅炉房",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"space\",\"classCode\":\"GeneralZone\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechInArch\",\"relCode\":\"Sy2Sp\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    },\"roomFuncType\":\"03G20\"  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "propertyName": "字典编码",
+                            "staticValue": "GeneralZone",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "reyuantongduanfa",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "热源通断阀",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"RYTDF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "RYTDF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "reyuantiaojiefa",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "热源调节阀",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"RYTJF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "RYTJF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      }
+                    ],
+                    "propertyValueSchema": "JSONArray",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "别名",
+                    "staticValue": "热源系统2#",
+                    "allowPass": "1",
+                    "offsetLevel": "0",
+                    "readLevel": "1",
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  }
+                ]
+              },
+              {
+                "propertyList": [
+                  {
+                    "propertyName": "id",
+                    "staticValue": "ryxt3",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                    ],
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "名称",
+                    "staticValue": "热源系统3#",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                    ],
+                    "propertyValueSchema": "string",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "管理对象",
+                    "allowPass": "1",
+                    "querySql": "",
+                    "offsetLevel": "0",
+                    "queryAttached": [
+                      {
+                        "propertyName": "ibmsSceneCode",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "string",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      },
+                      {
+                        "propertyName": "ibmsClassCode",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_1'id\"}}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "string",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      },
+                      {
+                        "propertyName": "数量",
+                        "allowPass": "1",
+                        "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_1'清单\"},\"Aggregation\": {\"Function\":\"count\"},\"Criteria\":{}}",
+                        "offsetLevel": "0",
+                        "queryAttached": [
+                        ],
+                        "readLevel": "1",
+                        "staticArray": [
+                        ],
+                        "propertyValueSchema": "int",
+                        "propertyVisible": false,
+                        "propertyValueType": "query"
+                      }
+                    ],
+                    "readLevel": "1",
+                    "staticArray": [
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrexitong",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "中央供热系统",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"ACCH\"  },\"Criteria\": {\"localId\":\"ACCH3\",\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCH",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "ranqiguolu",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热燃气锅炉",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GSB\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "GSB",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongreshuibeng",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水泵",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"HWP\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "HWP",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrebushuibeng",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热补水泵",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"CFWPWD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "CFWPWD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongreshuixiang",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水箱",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHWT\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHWT",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrehuanre",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热换热器",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"FCHEWD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "FCHEWD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongredingyabushui",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热定压补水装置",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHCF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHCF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gongrejiayao",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "供热水加药装置",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"ACCHCD\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "ACCHCD",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "guolufang",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "锅炉房",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"space\",\"classCode\":\"GeneralZone\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechInArch\",\"relCode\":\"Sy2Sp\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    },\"roomFuncType\":\"03G20\"  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "propertyName": "字典编码",
+                            "staticValue": "GeneralZone",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "reyuantongduanfa",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "热源通断阀",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"RYTDF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "RYTDF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "reyuantiaojiefa",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "热源调节阀",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"RYTJF\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"        },\"Criteria\": {\"objFrom\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gongrexitong'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "RYTJF",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      }
+                    ],
+                    "propertyValueSchema": "JSONArray",
+                    "propertyVisible": false,
+                    "propertyValueType": "static"
+                  },
+                  {
+                    "propertyName": "别名",
+                    "staticValue": "热源系统3#",
                     "allowPass": "1",
                     "offsetLevel": "0",
                     "readLevel": "1",
