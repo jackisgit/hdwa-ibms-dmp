@@ -19001,7 +19001,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "编解码器",
+                            "staticValue": "编解码器设备",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
