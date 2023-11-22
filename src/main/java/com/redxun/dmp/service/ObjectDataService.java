@@ -110,7 +110,7 @@ public class ObjectDataService {
 
                 //GeneralZone 生成的多余一个空间对象数据
                 if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE)) {
-                    if (jsonObject.getString(BaseDecConstant.IS_SPECIAL).equals("1")) {
+                    if ("1".equals(jsonObject.getString(BaseDecConstant.IS_SPECIAL))) {
                         deleteArray.add(o);
                     }
                 }
@@ -153,10 +153,14 @@ public class ObjectDataService {
                 if (objType.equals(BaseDecConstant.EQUIPMENT)) {
                     //取出楼层排序字段SN
                     JSONArray any = floorArray.stream().filter(o1 -> jsonObject.getString(BaseDecConstant.FLOOR_ID).equals(((JSONObject) o1).getString(BaseDecConstant.ID))).collect(Collectors.toCollection(JSONArray::new));
-
                     String[] s = jsonObject.getString(BaseDecConstant.LOCAL_ID).split("-");
                     jsonObject.put(BaseDecConstant.sort + "1", ((JSONObject) any.get(0)).getIntValue(BaseDecConstant.SN));
-                    jsonObject.put(BaseDecConstant.sort + "2", Integer.valueOf(s[s.length - 1]));
+                    try {
+                        jsonObject.put(BaseDecConstant.sort + "2", Integer.valueOf(s[s.length - 1]));
+                    } catch (NumberFormatException e) {
+                        jsonObject.put(BaseDecConstant.sort + "2", 9999);
+                        log.error("***设备排序字段错误，id：" + jsonObject.getString(BaseDecConstant.ID));
+                    }
                 }
             }
 

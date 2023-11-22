@@ -5,7 +5,7 @@ server:
 
 spring:
   application:
-#    name: hdwa-ibms-dmp-abao
+#    name: hdwa-ibms-dmp-test
     name: hdwa-ibms-dmp
 
 
