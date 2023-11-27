@@ -637,7 +637,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengbushuibeng",
+                            "staticValue": "lengquebushuibeng",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -2849,7 +2849,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengbushuibeng",
+                            "staticValue": "lengquebushuibeng",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -5061,7 +5061,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengbushuibeng",
+                            "staticValue": "lengquebushuibeng",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
