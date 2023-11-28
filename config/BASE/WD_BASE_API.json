@@ -1388,7 +1388,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供冷定压补水装置",
+                            "staticValue": "膨胀水箱",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -3600,7 +3600,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供冷定压补水装置",
+                            "staticValue": "膨胀水箱",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -5812,7 +5812,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供冷定压补水装置",
+                            "staticValue": "膨胀水箱",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
