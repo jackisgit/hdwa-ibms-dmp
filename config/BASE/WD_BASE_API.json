@@ -1373,7 +1373,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengdingyabushui",
+                            "staticValue": "pengzhangshuixiang",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -3585,7 +3585,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengdingyabushui",
+                            "staticValue": "pengzhangshuixiang",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -5797,7 +5797,7 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
-                            "staticValue": "gonglengdingyabushui",
+                            "staticValue": "pengzhangshuixiang",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -6935,7 +6935,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供热水泵",
+                            "staticValue": "热力循环水泵",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -8046,7 +8046,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供热水泵",
+                            "staticValue": "热力循环水泵",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -9157,7 +9157,7 @@
                           },
                           {
                             "propertyName": "名称",
-                            "staticValue": "供热水泵",
+                            "staticValue": "热力循环水泵",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
