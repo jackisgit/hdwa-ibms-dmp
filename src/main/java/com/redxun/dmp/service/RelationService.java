@@ -46,9 +46,9 @@ public class RelationService {
      *
      * @return
      */
-    public Map<String, JSONArray> loadRelationData(RelationParam param) {
+    public boolean loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-关系数据");
+        log.warn(param.getProjectId() + "*****开始下载-关系数据");
         try {
             //存放关系数据集合，key为关系编码---value为此关系的数据
             Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
@@ -59,10 +59,12 @@ public class RelationService {
             if (jsonResult.isSuccess()) {
                 relationArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (relationArray.size() < 1) {
-                    throw new RuntimeException(param.getProjectId() + "：构建平台未查询到数据");
+                    log.error(param.getProjectId() + "：构建平台未查询到数据");
+                    return false;
                 }
             } else {
-                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+                log.error(param.getProjectId() + "：构建平台数据异常：" + jsonResult);
+                return false;
             }
 
             //添加属性
@@ -86,11 +88,11 @@ public class RelationService {
 
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION, JSON.toJSONString(relCodeToRelDataMap));
-            log.warn(param.getProjectId() + "*****结束查询-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return relCodeToRelDataMap;
+            log.warn(param.getProjectId() + "*****结束下载-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return true;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "查询关系数据异常", e);
-            throw e;
+            log.error(param.getProjectId() + "*****下载关系数据异常", e);
+            return false;
         }
     }
 
@@ -101,7 +103,7 @@ public class RelationService {
      */
     /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-关系数据");
+        log.warn(param.getProjectId() + "*****开始下载-关系数据");
         try {
             OkHttpClient httpClient = new OkHttpClient();
             //存放关系数据集合，key为关系编码---value为此关系的数据

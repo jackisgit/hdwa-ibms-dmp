@@ -210,16 +210,16 @@ public enum RelationModel {
         return graphCode;
     }
 
+    public void setGraphCode(String graphCode) {
+        this.graphCode = graphCode;
+    }
+
     public String[] getToClassCode() {
         return toClassCode;
     }
 
     public void setToClassCode(String[] toClassCode) {
         this.toClassCode = toClassCode;
-    }
-
-    public void setGraphCode(String graphCode) {
-        this.graphCode = graphCode;
     }
 
     public String getObjFrom() {

@@ -1,10 +1,10 @@
 package com.redxun.dmp.service;
 
-import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
@@ -22,9 +22,6 @@ import org.springframework.stereotype.Component;
 @Order(0)
 @Component
 public class DataInitializerService implements CommandLineRunner {
-
-    @NacosValue(value = "${projectIds}", autoRefreshed = true)
-    private String projectIds;
 
     @Qualifier("loadDataExecutor")
     @Autowired
@@ -46,6 +43,11 @@ public class DataInitializerService implements CommandLineRunner {
      * 加载项目数据
      */
     private void loadData() {
+        String projectIds = redisTemplate.opsForValue().get(CacheConstant.WD_PROJECT_IDS);
+        if (StringUtils.isEmpty(projectIds)) {
+            log.error("==============项目id配置不存在=============");
+            return;
+        }
         String[] projects = projectIds.split(",");
         for (String project : projects) {
             //先查询缓存没数据就需要走全流程先下载数据在融合
@@ -66,11 +68,21 @@ public class DataInitializerService implements CommandLineRunner {
             Runnable task;
             //有缓存数据就直接融合
             if (flag) {
-                task = () -> fuseDataAndInterfaceService.fuseDataAndApi(new InterfaceParam(BaseDecConstant.WD, project));
+                task = () -> {
+                    boolean flag2 = fuseDataAndInterfaceService.fuseDataAndApi(new InterfaceParam(BaseDecConstant.WD, project));
+                    if (!flag2) {
+                        log.error("==============" + project + "：初始化-融合数据失败=============");
+                    }
+                };
             }
             //先下载后融合
             else {
-                task = () -> fuseDataAndInterfaceService.allMain(new InterfaceParam(BaseDecConstant.WD, project));
+                task = () -> {
+                    boolean flag2 = fuseDataAndInterfaceService.allMain(new InterfaceParam(BaseDecConstant.WD, project));
+                    if (!flag2) {
+                        log.error("==============" + project + "：初始化-全流程失败=============");
+                    }
+                };
             }
             taskExecutor.execute(task);
         }

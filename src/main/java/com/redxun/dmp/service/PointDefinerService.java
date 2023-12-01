@@ -38,15 +38,15 @@ public class PointDefinerService {
     private DonstructionClient donstructionClient;
 
     /**
-     * 加载点位定义数据
+     * 下载点位定义数据
      *
      * @param param
      * @return
      */
-    public Object loadPointDefiner(PointDefinerParam param) {
+    public boolean loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
-            log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
+            log.warn(param.getProjectId() + "*****开始下载-点位定义数据");
             //先读取类型定义数据
             JSONArray classArray = JSONArray.parseArray(redisTemplate.opsForValue().get(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER));
             //存放点位集合，key为class类型---value为该类型可用的point点位数组
@@ -73,18 +73,19 @@ public class PointDefinerService {
                         classToPointMap.put(code, pointArray);
                     }
                 } else {
-                    throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+                    log.error(param.getProjectId() + "*****查询构建平台数据异常：" + jsonResult);
+                    return false;
                 }
             }
             //加入缺少的大类型定义
             classToPointMap.putAll(BaseDecConstant.POINT_DEF);
             //写入缓存
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.POINT_DEFINER, JSON.toJSONString(classToPointMap));
-            log.warn(param.getProjectId() + "*****结束查询-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return "ok";
+            log.warn(param.getProjectId() + "*****结束下载-点位定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return true;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "查询点位定义数据异常", e);
-            throw e;
+            log.error(param.getProjectId() + "*****下载点位定义数据异常", e);
+            return false;
         }
     }
 
@@ -97,7 +98,7 @@ public class PointDefinerService {
     /*public Map<String, JSONArray> loadPointDefiner(PointDefinerParam param) {
         try {
             long startTime = System.currentTimeMillis();
-            log.warn(param.getProjectId() + "*****开始查询-点位定义数据");
+            log.warn(param.getProjectId() + "*****开始下载-点位定义数据");
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
                 classDefinerService.loadClassDefinerData(new ClassDefinerParam(param.getGroupCode(), param.getProjectId()));
@@ -196,7 +197,7 @@ public class PointDefinerService {
             querySql.put(BaseDecConstant.PROJECT_ID, param.getProjectId());
             return pathApiService.queryRwd(querySql);
         } catch (Exception e) {
-            log.error("查询点位定义数据出现异常" + e);
+            log.error("*****查询点位定义数据出现异常" + e);
             throw new RuntimeException(e);
         }
     }

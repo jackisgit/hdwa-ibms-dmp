@@ -8,6 +8,7 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -35,7 +36,7 @@ public class KafkaConsumer {
     private KafkaProducer kafkaProducer;
 
     @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
-    private String dmpTodmpTopic;
+    private String dmpToDmpTopic;
 
     @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
     private String dmpToSdkTopic;
@@ -45,9 +46,6 @@ public class KafkaConsumer {
 
     @NacosValue(value = "${kafka.cache.toSdkLockTimOut}", autoRefreshed = true)
     private Integer cacheKafkaToSdkLockTimeOut;
-
-    @NacosValue(value = "${projectIds}", autoRefreshed = true)
-    private String projectIds;
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
@@ -60,6 +58,11 @@ public class KafkaConsumer {
         log.warn("=======开始消费实施端消息：{}", record.value());
         MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
         //验证广场id是否在配置中
+        String projectIds = redisTemplate.opsForValue().get(CacheConstant.WD_PROJECT_IDS);
+        if (StringUtils.isEmpty(projectIds)) {
+            log.warn("=======项目id配置不存在=======");
+            return;
+        }
         if (!projectIds.contains(msg.getProjectId())) {
             log.warn(msg.getProjectId() + "=======此次同步不执行，项目id未配置");
             return;
@@ -75,15 +78,17 @@ public class KafkaConsumer {
         Runnable task = () -> {
             //下载数据到redis
             boolean flag = fuseDataAndInterfaceService.downLoadData(new InterfaceParam(BaseDecConstant.WD, msg.getProjectId()));
-            //下载操作没有异常才进行重新计算
+            //下载操作没有异常才进行计算
             if (flag) {
-                log.warn(msg.getProjectId() + "=======通知所有节点刷新数据");
+                log.warn(msg.getProjectId() + "=======通知所有dmp节点刷新数据");
                 MessageDto messageDto = new MessageDto();
-                messageDto.setTopic(dmpTodmpTopic);
+                messageDto.setTopic(dmpToDmpTopic);
                 messageDto.setProjectId(msg.getProjectId());
                 messageDto.setGroupCode(BaseDecConstant.WD);
                 messageDto.setMessage("重新计算接口数据");
                 kafkaProducer.sendMessage(messageDto);
+            } else {
+                log.error("=======" + msg.getProjectId() + "：下载数据库数据到redis失败=======");
             }
         };
         //执行异步任务
@@ -91,7 +96,7 @@ public class KafkaConsumer {
     }
 
     /**
-     * 监听自己消息，所有节点需要重新计算接口数据
+     * 监听自己消息，所有节点需要重新计算数据
      */
     @KafkaListener(topics = {"${kafka.topic.dmpToDmp}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
     public void receiveSsMsg(ConsumerRecord<String, String> record) {
@@ -103,19 +108,17 @@ public class KafkaConsumer {
             if (flag) {
                 //使用分布式锁实现只有一个节点给边端发消息
                 String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
-                try {
-                    if (RedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
-                        log.warn(msg.getProjectId() + "=======通知业务接口服务拉取数据");
-                        MessageDto messageDto = new MessageDto();
-                        messageDto.setTopic(dmpToSdkTopic);
-                        messageDto.setProjectId(msg.getProjectId());
-                        messageDto.setGroupCode(msg.getGroupCode());
-                        messageDto.setMessage("下载最新数据");
-                        kafkaProducer.sendMessage(messageDto);
-                    }
-                } catch (Exception e) {
-                    log.error("****通知业务接口服务拉取数据失败");
+                if (RedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
+                    log.warn(msg.getProjectId() + "=======通知sdk拉取数据");
+                    MessageDto messageDto = new MessageDto();
+                    messageDto.setTopic(dmpToSdkTopic);
+                    messageDto.setProjectId(msg.getProjectId());
+                    messageDto.setGroupCode(msg.getGroupCode());
+                    messageDto.setMessage("下载最新数据");
+                    kafkaProducer.sendMessage(messageDto);
                 }
+            } else {
+                log.error("=======" + msg.getProjectId() + "：重新计算数据失败=======");
             }
         };
         //执行异步任务

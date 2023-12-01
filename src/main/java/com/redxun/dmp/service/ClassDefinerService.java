@@ -41,14 +41,14 @@ public class ClassDefinerService {
     private DonstructionClient donstructionClient;
 
     /**
-     * 加载类型定义数据
+     * 下载类型定义数据
      *
      * @param param
      * @return
      */
-    public JSONArray loadClassDefinerData(ClassDefinerParam param) {
+    public boolean loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
+        log.warn(param.getProjectId() + "*****开始下载-类型定义数据");
         try {
             JsonResult jsonResult = donstructionClient.getAllclassDefiner();
             if (jsonResult.isSuccess()) {
@@ -65,14 +65,15 @@ public class ClassDefinerService {
                 }
                 //写入缓存
                 redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
-                log.warn(param.getProjectId() + "*****结束查询-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-                return jsonArray;
+                log.warn(param.getProjectId() + "*****结束下载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+                return true;
             } else {
-                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+                log.error(param.getProjectId() + "***构建平台接口异常", jsonResult);
+                return false;
             }
         } catch (Exception e) {
-            log.error(param.getProjectId() + "***加载查询定义数据异常", e);
-            throw e;
+            log.error(param.getProjectId() + "***下载查询定义数据异常", e);
+            return false;
         }
     }
 
@@ -84,7 +85,7 @@ public class ClassDefinerService {
      */
     /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-类型定义数据");
+        log.warn(param.getProjectId() + "*****开始下载-类型定义数据");
         try {
             JSONObject requestBody = new JSONObject();
             requestBody.put(BaseDecConstant.CRITERIA, new JSONObject());

@@ -54,9 +54,9 @@ public class ObjectDataService {
      * @param param
      * @return
      */
-    public Object loadObjectData(ObjectParam param) {
+    public boolean loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-对象数据");
+        log.warn(param.getProjectId() + "*****开始下载-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
@@ -76,16 +76,19 @@ public class ObjectDataService {
                 objectArray = JSONArray.parseArray(JSON.toJSONString(jsonResult.getData()));
                 if (objectArray.size() < 1) {
                     log.error(param.getProjectId() + "：构建平台未查询到数据");
-                    return null;
+                    return false;
                 }
             } else {
-                throw new RuntimeException("查询构建平台数据异常：" + jsonResult);
+                log.error(param.getProjectId() + "：查询构建平台数据异常：" + jsonResult);
+                return false;
             }
 
             //需要过滤的对象
             JSONArray deleteArray = new JSONArray();
             JSONArray floorArray = new JSONArray();
             JSONArray buildingArray = new JSONArray();
+            JSONArray projectArray = new JSONArray();
+            JSONArray systemArray = new JSONArray();
 
             //添加属性
             for (Object o : objectArray) {
@@ -115,14 +118,29 @@ public class ObjectDataService {
                     }
                 }
 
-                //楼层数据
-                if (objType.equals(BaseDecConstant.FLOOR)) {
-                    floorArray.add(o);
+                switch (objType) {
+                    //楼层数据
+                    case BaseDecConstant.FLOOR:
+                        floorArray.add(o);
+                        break;
+                    //建筑数据
+                    case BaseDecConstant.BUILDING:
+                        buildingArray.add(o);
+                        break;
+                    //项目数据
+                    case BaseDecConstant.PROJECT:
+                        projectArray.add(o);
+                        break;
+                    //子系统数据
+                    case BaseDecConstant.SYSTEM:
+                        systemArray.add(o);
+                        break;
                 }
-                //建筑数据
-                else if (objType.equals(BaseDecConstant.BUILDING)) {
-                    buildingArray.add(o);
-                }
+            }
+
+            if (projectArray.size() == 0 || systemArray.size() == 0 || buildingArray.size() == 0 || floorArray.size() == 0) {
+                log.error(param.getProjectId() + "================基础数据缺失，本次同步程序不执行===============");
+                return false;
             }
 
             //建筑和楼层的排序处理
@@ -189,10 +207,10 @@ public class ObjectDataService {
                 classToObjectMap.put(code, newJSONArray);
             }
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
-            log.warn(param.getProjectId() + "*****结束查询-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return "ok";
+            log.warn(param.getProjectId() + "*****结束下载-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return true;
         } catch (Exception e) {
-            log.error(param.getProjectId() + "***查询对象数据异常", e);
+            log.error(param.getProjectId() + "***下载对象数据异常", e);
             throw e;
         }
     }
@@ -206,7 +224,7 @@ public class ObjectDataService {
      */
     /*public Map<String, JSONArray> loadObjectData(ObjectParam param) {
         long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始查询-对象数据");
+        log.warn(param.getProjectId() + "*****开始下载-对象数据");
         try {
             //先读取类型定义数据
             if (Boolean.FALSE.equals(redisTemplate.hasKey(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER))) {
