@@ -156,6 +156,17 @@ public class BaseDecConstant {
     public static final String BUILDING = "building";
 
     /**
+     * project
+     */
+    public static final String PROJECT = "project";
+
+
+    /**
+     * system
+     */
+    public static final String SYSTEM = "system";
+
+    /**
      * floorId
      */
     public static final String FLOOR_ID = "floorId";
@@ -553,11 +564,6 @@ public class BaseDecConstant {
      * sort String
      */
     public static final String sort = "sort";
-
-    /**
-     * system String
-     */
-    public static final String SYSTEM = "system";
 
     /**
      * space String

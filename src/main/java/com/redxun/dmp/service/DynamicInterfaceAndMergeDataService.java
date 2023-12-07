@@ -42,23 +42,23 @@ public class DynamicInterfaceAndMergeDataService {
     /**
      * 加载动态接口融合数据
      */
-    public Object loadInterfaceAndMergeData(InterfaceParam param) {
-        try {
-            //加载配置数据
-            JSONObject jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.BASE_API_JSON));
-            //加载接口数据
-            analysisConfig(param.getRepository(), jsonObject);
-            //融合接口和数据
-            boolean flag = analysisData(param.getRepository());
-            //保存到数据容器
-            if (flag) {
-                PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
-            }
-            return "ok";
-        } catch (Exception e) {
-            log.error("***加载动态接口融合数据异常", e);
-            throw e;
+    public boolean loadInterfaceAndMergeData(InterfaceParam param) {
+        //加载配置数据
+        JSONObject jsonObject = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + BaseDecConstant.BASE_API_JSON));
+        boolean flag;
+        //加载接口数据
+        flag = analysisConfig(param.getRepository(), jsonObject);
+        if (!flag) {
+            return false;
         }
+        //融合接口和数据
+        flag = analysisData(param.getRepository());
+        if (!flag) {
+            return false;
+        }
+        //保存到数据容器
+        PathDataContainer.projectMap.put(param.getProjectId(), param.getRepository());
+        return true;
     }
 
 
@@ -119,7 +119,7 @@ public class DynamicInterfaceAndMergeDataService {
      * @param repository
      * @param jsonObject
      */
-    private void analysisConfig(RepositoryImpl repository, JSONObject jsonObject) {
+    private boolean analysisConfig(RepositoryImpl repository, JSONObject jsonObject) {
         long startTime = System.currentTimeMillis();
         log.warn(repository.projectId + "*****开始-解析config.json");
         try {
@@ -154,10 +154,12 @@ public class DynamicInterfaceAndMergeDataService {
             }
             repository.sceneJSON = jsonObject;
             repository.dataObjectBase = baseObjectSec;
+            log.warn(repository.projectId + "*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
+            return true;
         } catch (Exception e) {
             log.error(repository.projectId + "解析-config.json-出现错误", e);
+            return false;
         }
-        log.warn(repository.projectId + "*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
     }
 
 

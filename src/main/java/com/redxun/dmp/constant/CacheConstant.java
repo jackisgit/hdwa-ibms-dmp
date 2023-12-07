@@ -12,6 +12,12 @@ public class CacheConstant {
      */
     public static final String WD = "WD";
 
+
+    /**
+     * WD_PROJECT_IDS String
+     */
+    public static final String WD_PROJECT_IDS = "WD_PROJECT_IDS";
+
     /**
      * 类型定义 String
      */

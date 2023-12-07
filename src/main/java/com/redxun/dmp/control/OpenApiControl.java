@@ -1,16 +1,19 @@
 package com.redxun.dmp.control;
 
 import com.alibaba.fastjson.JSONObject;
+import com.alibaba.nacos.api.config.annotation.NacosValue;
+import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.constant.BaseDecConstant;
+import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.*;
 import com.redxun.dmp.kafka.KafkaProducer;
 import com.redxun.dmp.kafka.MessageDto;
 import com.redxun.dmp.service.*;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -19,6 +22,7 @@ import java.util.Map;
  * @since 2023/9/11
  * 边端程序调用白名单
  */
+@Slf4j
 @RestController
 @RequestMapping("/openApi")
 public class OpenApiControl {
@@ -43,6 +47,15 @@ public class OpenApiControl {
 
     @Autowired
     private FuseDataAndInterfaceService fuseDataAndInterfaceService;
+
+    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
+    private String dmpToSdkTopic;
+
+    @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
+    private String dmpToDmpTopic;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
     /**
      * 查询类型定义数据
@@ -136,6 +149,82 @@ public class OpenApiControl {
     public Object allMain(@RequestBody Map<String, String> map) {
         InterfaceParam param = new InterfaceParam(map.get(BaseDecConstant.GROUP_CODE), map.get(BaseDecConstant.PROJECT_ID));
         return fuseDataAndInterfaceService.allMain(param);
+    }
+
+
+    /**
+     * 通知云端所有广场所有节点重新加载数据，主要是加载新的接口数据，同时边端接口也会下载最新数据
+     *
+     * @return
+     */
+    @GetMapping("/sendDmpApiMgsAll")
+    public Object sendDmpApiMgsAll() {
+        log.warn("=======DMP重新加载数据-通知所有DMP节点服务计算所有广场数据");
+        String[] isd = getProjectIds().split(",");
+        for (String s : isd) {
+            MessageDto messageDto = new MessageDto();
+            messageDto.setTopic(dmpToDmpTopic);
+            messageDto.setProjectId(s);
+            messageDto.setGroupCode(BaseDecConstant.WD);
+            messageDto.setMessage("DMP重新计算接口数据");
+            kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
+
+
+    /**
+     * 通知边端所有广场下载接口数据
+     *
+     * @return
+     */
+    @GetMapping("/sendSdkApiMgsAll")
+    public Object sendSdkApiMgsAll() {
+        log.warn("=======SDK接口数据更新-通知所有广场sdk拉取数据");
+        String[] isd = getProjectIds().split(",");
+        for (String s : isd) {
+            MessageDto messageDto = new MessageDto();
+            messageDto.setTopic(dmpToSdkTopic);
+            messageDto.setProjectId(s);
+            messageDto.setMessage("数据更新-下载接口数据");
+            messageDto.setMsgType("2");
+            kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
+
+
+    /**
+     * 通知边端所有广场下载所有数据
+     *
+     * @return
+     */
+    @GetMapping("/sendSdkMgsAll")
+    public Object sendSdkMgsAll() {
+        log.warn("=======SDK所有数据更新-通知所有广场sdk拉取数据");
+        String[] isd = getProjectIds().split(",");
+        for (String s : isd) {
+            MessageDto messageDto = new MessageDto();
+            messageDto.setTopic(dmpToSdkTopic);
+            messageDto.setProjectId(s);
+            messageDto.setMessage("数据更新-下载所有数据");
+            messageDto.setMsgType("0");
+            kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
+
+    /**
+     * 获取项目ids
+     *
+     * @return
+     */
+    public String getProjectIds() {
+        String s = redisTemplate.opsForValue().get(CacheConstant.WD_PROJECT_IDS);
+        if (StringUtils.isEmpty(s)) {
+            return "";
+        }
+        return s;
     }
 
 }
