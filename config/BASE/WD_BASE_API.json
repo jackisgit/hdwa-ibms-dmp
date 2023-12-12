@@ -17179,7 +17179,7 @@
                             "filterRule": "",
                             "propertyName": "清单",
                             "allowPass": "1",
-                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"classCode\":\"NTCU\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechCtrl\",\"relCode\":\"EqCtrl\"        },\"UniqueReturnColumn\":\"objFrom\",\"Criteria\": {\"objTo\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=zhaominghuilu'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"classCode\":\"NTCU\",\"objType\":\"equipment\",  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offsetLevel": "0",
                             "queryAttached": [
                               {
@@ -18692,7 +18692,7 @@
                             "filterRule": "",
                             "propertyName": "清单",
                             "allowPass": "1",
-                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"classCode\":\"PLCU\"  },\"Criteria\": {\"id\": {\"in\": {\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechCtrl\",\"relCode\":\"EqCtrl\"        },\"UniqueReturnColumn\":\"objFrom\",\"Criteria\": {\"objTo\": {\"in\": { \"QueryType\":\"select\", \"UniqueReturnColumn\":\"id\", \"Target\": {\"Source\":\"ref\",\"ref\":\"ancestor_2'id=zhaominghuilu'清单\"              }, \"Criteria\": {}            }          }        }      }    },\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"classCode\":\"PLCU\",\"objType\":\"equipment\",  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
                             "offsetLevel": "0",
                             "queryAttached": [
                               {
