@@ -72,7 +72,7 @@ redxun:
 seata:
   enabled: true
   application-id: ${spring.application.name}
-  tx-service-group: ibms_dmp_tx_group
+  tx-service-group: user_tx_group
   enable-auto-data-source-proxy: false
 
   registry:
