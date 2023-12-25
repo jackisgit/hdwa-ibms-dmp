@@ -57,12 +57,20 @@ public class ClassDefinerService {
                 jsonArray.addAll(BaseDecConstant.TYPE_DEF);
 
                 //数据处理
+                JSONArray remove = new JSONArray();
                 for (Object o : jsonArray) {
                     JSONObject jsonObject = (JSONObject) o;
+                    //系统级设备定义
+                    if (jsonObject.get(BaseDecConstant.CLASS_CODE).equals(jsonObject.get(BaseDecConstant.PARENT_ID))) {
+                        remove.add(o);
+                    }
                     //添加属性
                     jsonObject.put(BaseDecConstant.CODE, jsonObject.get(BaseDecConstant.CLASS_CODE));
                     jsonObject.put(BaseDecConstant.OBJ_TYPE, jsonObject.get(BaseDecConstant.TYPE));
                 }
+                //去除系统级设备定义
+                jsonArray.removeAll(remove);
+
                 //写入缓存
                 redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
                 log.warn(param.getProjectId() + "*****结束下载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
