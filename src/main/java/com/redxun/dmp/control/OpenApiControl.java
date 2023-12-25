@@ -54,6 +54,9 @@ public class OpenApiControl {
     @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
     private String dmpToDmpTopic;
 
+    @NacosValue(value = "${kafka.topic.buildToDmp}", autoRefreshed = true)
+    private String buildToDmp;
+
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
@@ -167,6 +170,26 @@ public class OpenApiControl {
             messageDto.setProjectId(s);
             messageDto.setGroupCode(BaseDecConstant.WD);
             messageDto.setMessage("DMP重新计算接口数据");
+            kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
+
+    /**
+     * 通知云端所有广场下载最新数据，同时边端接口也会下载最新数据
+     *
+     * @return
+     */
+    @GetMapping("/sendDmpMgsAll")
+    public Object sendDmpMgsAll() {
+        log.warn("=======DMP所有广场全流程");
+        String[] isd = getProjectIds().split(",");
+        for (String s : isd) {
+            MessageDto messageDto = new MessageDto();
+            messageDto.setTopic(buildToDmp);
+            messageDto.setProjectId(s);
+            messageDto.setGroupCode(BaseDecConstant.WD);
+            messageDto.setMessage("所有广场全流程");
             kafkaProducer.sendMessage(messageDto);
         }
         return R.ok("ok");
