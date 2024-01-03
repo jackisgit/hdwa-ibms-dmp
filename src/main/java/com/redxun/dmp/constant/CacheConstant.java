@@ -42,4 +42,9 @@ public class CacheConstant {
      * kafka消费标识 String
      */
     public static final String KAFKA_CONSUME_FLAG = "kafka_consume_flag";
+
+    /**
+     * 其它接口路径 String
+     */
+    public static final String BASE_API_JSON = "BASE_SDK_API";
 }

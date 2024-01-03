@@ -2,6 +2,7 @@ package com.redxun.dmp.entity.param;
 
 import com.redxun.dmp.entity.repository.RepositoryImpl;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * @author abao
@@ -9,19 +10,8 @@ import lombok.Data;
  * 接口数据查询入参数
  */
 @Data
-public class InterfaceParam {
-
-    /**
-     * 集团编码
-     */
-    private String groupCode;
-
-
-    /**
-     * 项目id
-     */
-    private String projectId;
-
+@EqualsAndHashCode(callSuper = false)
+public class InterfaceParam extends BaseParam {
 
     /**
      * 数据仓库

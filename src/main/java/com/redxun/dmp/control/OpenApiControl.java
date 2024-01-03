@@ -43,6 +43,9 @@ public class OpenApiControl {
     private RelationService relationService;
 
     @Autowired
+    private ConfigApiService configApiService;
+
+    @Autowired
     private KafkaProducer kafkaProducer;
 
     @Autowired
@@ -90,6 +93,16 @@ public class OpenApiControl {
         return objectDataService.listObjectData(param);
     }
 
+    /**
+     * 查询sdk接口数据
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/getConfigApi")
+    public Object getConfigApi(@RequestBody ConfigApiParam param) {
+        return configApiService.getConfigApi(param);
+    }
 
     /**
      * 查询关系数据

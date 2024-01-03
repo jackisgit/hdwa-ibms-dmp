@@ -5,9 +5,7 @@ server:
 
 spring:
   application:
-#    name: hdwa-ibms-dmp-test
     name: hdwa-ibms-dmp
-
 
 # 配置 prometheus
 management:
