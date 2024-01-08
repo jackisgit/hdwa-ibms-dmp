@@ -90,11 +90,15 @@ public class ObjectDataService {
             JSONArray projectArray = new JSONArray();
             JSONArray systemArray = new JSONArray();
 
+            //JSONObject jsonObject1= OkHttpClientUtil.httpGet("http://10.199.208.69:32050/construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj2102110210","Bearer 041fea68-1e5a-47d3-8f11-15b0467f12b9");
+            //JSONArray objectArray = JSONArray.parseArray(JSON.toJSONString(jsonObject1.getJSONArray("data")));
+
+
             //添加属性
             for (Object o : objectArray) {
                 JSONObject jsonObject = (JSONObject) o;
                 //classCode为空就是大类型
-                if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null) {
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE) == null || jsonObject.getString(BaseDecConstant.CLASS_CODE).equals("null")) {
                     jsonObject.put(BaseDecConstant.CLASS_CODE, jsonObject.getString(BaseDecConstant.OBJ_TYPE));
                 } else {
                     jsonObject.put(BaseDecConstant.WD_CODE, jsonObject.getString(BaseDecConstant.CLASS_CODE));
