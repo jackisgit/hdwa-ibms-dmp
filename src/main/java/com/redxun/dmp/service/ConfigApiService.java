@@ -27,11 +27,8 @@ public class ConfigApiService {
      * @param param
      */
     public Object getConfigApi(ConfigApiParam param) {
-        long startTime = System.currentTimeMillis();
         try {
-            JSONObject api = JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + CacheConstant.BASE_API_JSON));
-            log.warn(param.getProjectId() + "*****读取sdk接口数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return api;
+            return JSONObject.parseObject(redisTemplate.opsForValue().get(BaseDecConstant.WD + "_" + CacheConstant.BASE_API_JSON));
         } catch (Exception e) {
             log.error(param.getProjectId() + "*****读取sdk接口数据-出现错误", e);
             return "";
