@@ -43,9 +43,6 @@ public class OpenApiControl {
     private RelationService relationService;
 
     @Autowired
-    private ConfigApiService configApiService;
-
-    @Autowired
     private KafkaProducer kafkaProducer;
 
     @Autowired
@@ -189,24 +186,25 @@ public class OpenApiControl {
     }
 
     /**
-     * 所有广场全流程
+     * 通知云端所有广场下载最新数据，同时边端接口也会下载最新数据
      *
      * @return
      */
     @GetMapping("/sendDmpMgsAll")
     public Object sendDmpMgsAll() {
-        log.warn("=======DMP加载数据-所有广场全流程");
+        log.warn("=======DMP所有广场全流程");
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
             messageDto.setTopic(buildToDmp);
             messageDto.setProjectId(s);
             messageDto.setGroupCode(BaseDecConstant.WD);
-            messageDto.setMessage("DMP全流程");
+            messageDto.setMessage("所有广场全流程");
             kafkaProducer.sendMessage(messageDto);
         }
         return R.ok("ok");
     }
+
 
     /**
      * 通知边端所有广场下载接口数据
