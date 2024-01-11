@@ -91,8 +91,8 @@ public class ObjectDataService {
             JSONArray systemArray = new JSONArray();
 
             //JSONObject jsonObject1= OkHttpClientUtil.httpGet("http://10.199.208.69:32050/construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj2102110210","Bearer 041fea68-1e5a-47d3-8f11-15b0467f12b9");
+            //JSONObject jsonObject1= OkHttpClientUtil.httpGet("https://wzt.wanda.cn/api/api-construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj2102110210","Bearer 3dff1bf2-3aee-4caa-a57c-5124360afc451");
             //JSONArray objectArray = JSONArray.parseArray(JSON.toJSONString(jsonObject1.getJSONArray("data")));
-
 
             //添加属性
             for (Object o : objectArray) {
@@ -210,12 +210,19 @@ public class ObjectDataService {
                 }
                 classToObjectMap.put(code, newJSONArray);
             }
+
+            //检查最终数据，如果没有 项目 系统 楼层 这些类型 就终止
+            if (!classToObjectMap.containsKey(BaseDecConstant.BUILDING) || !classToObjectMap.containsKey(BaseDecConstant.PROJECT) || !classToObjectMap.containsKey(BaseDecConstant.SYSTEM) || !classToObjectMap.containsKey(BaseDecConstant.FLOOR)) {
+                log.error(param.getProjectId() + "================基础数据缺失，本次同步程序不执行===============");
+                return false;
+            }
+
             redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.OBJECT, JSON.toJSONString(classToObjectMap));
             log.warn(param.getProjectId() + "*****结束下载-对象数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return true;
         } catch (Exception e) {
             log.error(param.getProjectId() + "***下载对象数据异常", e);
-            throw e;
+            return false;
         }
     }
 
