@@ -60,6 +60,9 @@ public class OpenApiControl {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
+    @Autowired
+    private ConfigApiService configApiService;
+
     /**
      * 查询类型定义数据
      *
@@ -93,6 +96,16 @@ public class OpenApiControl {
         return objectDataService.listObjectData(param);
     }
 
+    /**
+     * 查询sdk接口数据
+     *
+     * @param param
+     * @return
+     */
+    @PostMapping("/getConfigApi")
+    public Object getConfigApi(@RequestBody ConfigApiParam param) {
+        return configApiService.getConfigApi(param);
+    }
 
     /**
      * 查询关系数据

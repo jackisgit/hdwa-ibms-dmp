@@ -2,6 +2,7 @@ package com.redxun.dmp.entity.param;
 
 import com.alibaba.fastjson.JSONObject;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * @author abao
@@ -9,19 +10,8 @@ import lombok.Data;
  * 关系查询入参数
  */
 @Data
-public class RelationParam {
-
-    /**
-     * 集团编码
-     */
-    private String groupCode;
-
-
-    /**
-     * 项目id
-     */
-    private String projectId;
-
+@EqualsAndHashCode(callSuper = false)
+public class RelationParam extends BaseParam {
 
     /**
      * 图类型编码

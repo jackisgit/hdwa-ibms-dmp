@@ -2,6 +2,7 @@ package com.redxun.dmp.entity.param;
 
 import com.alibaba.fastjson.JSONArray;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * @author abao
@@ -9,18 +10,8 @@ import lombok.Data;
  * 路径查询接口入参数
  */
 @Data
-public class PathApiParam {
-
-    /**
-     * 集团编码
-     */
-    private String groupCode;
-
-
-    /**
-     * 项目id
-     */
-    private String projectId;
+@EqualsAndHashCode(callSuper = false)
+public class PathApiParam extends BaseParam {
 
     /**
      * 接口路径

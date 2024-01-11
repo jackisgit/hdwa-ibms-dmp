@@ -236,6 +236,15 @@ public class BaseDecConstant {
      */
     public static final String GENERAL_ZONE = "GeneralZone";
 
+    /**
+     * PowerSupplyZone
+     */
+    public static final String POWER_SUPPLY_ZONE = "PowerSupplyZone";
+
+    /**
+     * SecurityZone
+     */
+    public static final String SECURITY_ZONE = "SecurityZone";
 
     /**
      * isSpecial
