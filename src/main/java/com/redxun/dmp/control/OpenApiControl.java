@@ -60,6 +60,9 @@ public class OpenApiControl {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
+    @Autowired
+    private ConfigApiService configApiService;
+
     /**
      * 查询类型定义数据
      *
