@@ -57,6 +57,9 @@ public class OpenApiControl {
     @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
     private String dmpToDmpTopic;
 
+    @NacosValue(value = "${kafka.topic.buildToDmp}", autoRefreshed = true)
+    private String buildToDmp;
+
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
@@ -196,7 +199,7 @@ public class OpenApiControl {
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
-            messageDto.setTopic(dmpToDmpTopic);
+            messageDto.setTopic(buildToDmp);
             messageDto.setProjectId(s);
             messageDto.setGroupCode(BaseDecConstant.WD);
             messageDto.setMessage("DMP全流程");
