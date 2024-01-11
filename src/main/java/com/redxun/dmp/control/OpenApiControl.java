@@ -185,6 +185,25 @@ public class OpenApiControl {
         return R.ok("ok");
     }
 
+    /**
+     * 所有广场全流程
+     *
+     * @return
+     */
+    @GetMapping("/sendDmpMgsAll")
+    public Object sendDmpMgsAll() {
+        log.warn("=======DMP加载数据-所有广场全流程");
+        String[] isd = getProjectIds().split(",");
+        for (String s : isd) {
+            MessageDto messageDto = new MessageDto();
+            messageDto.setTopic(dmpToDmpTopic);
+            messageDto.setProjectId(s);
+            messageDto.setGroupCode(BaseDecConstant.WD);
+            messageDto.setMessage("DMP全流程");
+            kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
 
     /**
      * 通知边端所有广场下载接口数据
