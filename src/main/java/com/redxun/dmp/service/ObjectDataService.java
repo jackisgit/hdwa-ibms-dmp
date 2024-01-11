@@ -115,8 +115,8 @@ public class ObjectDataService {
                     objTypeMap.put(objType, true);
                 }
 
-                //GeneralZone 生成的多余一个空间对象数据
-                if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE)) {
+                //生成的多余一个空间对象数据
+                if (jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.GENERAL_ZONE) || jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.POWER_SUPPLY_ZONE) || jsonObject.getString(BaseDecConstant.CLASS_CODE).equals(BaseDecConstant.SECURITY_ZONE)) {
                     if ("1".equals(jsonObject.getString(BaseDecConstant.IS_SPECIAL))) {
                         deleteArray.add(o);
                     }
