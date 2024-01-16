@@ -16,25 +16,10 @@ import java.util.Map;
 public class BaseDecConstant {
 
     /**
-     * 验证头属性值
-     */
-    public static final String AUTHORIZATION = "Authorization";
-
-    /**
-     * 测试token
-     */
-    public static final String TOKEN = "9be2851574aee0e310b093bff0e115188a3d020255fa57866cd0b8ca2eca140b.DS865SDFGVX5GN8GE8RDV2B4XB5D8B5";
-
-
-    /**
      * 类型编码string
      */
     public static final String CLASS_CODE = "classCode";
 
-    /**
-     * MechCtrl string
-     */
-    public static final String MECH_CTRL = "MechCtrl";
 
     /**
      * EqCtrl string
@@ -96,10 +81,6 @@ public class BaseDecConstant {
      */
     public static final String LOCAL_ID = "localId";
 
-    /**
-     * localName string
-     */
-    public static final String LOCAL_NAME = "localName";
 
     /**
      * wdCode string
@@ -110,17 +91,6 @@ public class BaseDecConstant {
      * grouping string
      */
     public static final String GROUPING = "grouping";
-
-    /**
-     * wD_huiyunbendibianma string
-     */
-    public static final String WD_HUIYUNBENDIBIANMA = "wD_huiyunbendibianma";
-
-
-    /**
-     * wD_huiyunbendimingcheng string
-     */
-    public static final String WD_HUIYUNBENDIMINGCHENG = "wD_huiyunbendimingcheng";
 
 
     /**
@@ -203,29 +173,6 @@ public class BaseDecConstant {
      */
     public static final String DATA_SOURCE = "dataSource";
 
-
-    /**
-     * 测试 查询类型定义接口
-     */
-    public static final String LOAD_CLASS_URL = "http://10.199.87.73:9930/rwd/def/class?";
-
-
-    /**
-     * 测试 查询点位定义接口
-     */
-    public static final String LOAD_POINT_URL = "http://10.199.87.73:9930/rwd/def/funcid?";
-
-    /**
-     * 测试 查询对象数据接口
-     */
-    public static final String LOAD_OBJECT_URL = "http://10.199.87.73:9930/rwd/instance/object/query?";
-
-
-    /**
-     * 测试 查询关系数据接口
-     */
-    public static final String LOAD_RELATION_URL = "http://10.199.87.73:9930/rwd/instance/relation/query?";
-
     /**
      * 基础String
      */
@@ -286,12 +233,6 @@ public class BaseDecConstant {
      * 其它接口路径 String
      */
     public static final String BASE_API_JSON = "BASE_API";
-
-    /**
-     * 接口json路径 String
-     */
-    public static final String JSON_PATH = "config/";
-
 
     /**
      * 产品模块String
@@ -393,11 +334,6 @@ public class BaseDecConstant {
 
 
     /**
-     * secondTag String
-     */
-    public static final String SECOND_TAG = "secondTag";
-
-    /**
      * 运行参数 String
      */
     public static final String RUN_PARAM = "运行参数";
@@ -408,21 +344,12 @@ public class BaseDecConstant {
      */
     public static final String EVENT_RECORD = "事件记录";
 
-    /**
-     * 报警消息 String
-     */
-    public static final String ALARM_MES = "报警消息";
-
 
     /**
      * 设定参数 String
      */
     public static final String SET_PARAM = "设定参数";
 
-    /**
-     * 设定反馈值 String
-     */
-    public static final String SET_FEEDBACK_VALUE = "设定反馈值";
 
     /**
      * 清单String
@@ -508,10 +435,7 @@ public class BaseDecConstant {
      * select String
      */
     public static final String SELECT = "select";
-    /**
-     * expression String
-     */
-    public static final String EXPRESSION = "expression";
+
     /**
      * trend String
      */
@@ -620,20 +544,10 @@ public class BaseDecConstant {
 
 
     /**
-     * result String
-     */
-    public static final String RESULT = "result";
-
-
-    /**
      * count String
      */
     public static final String COUNT = "count";
 
-    /**
-     * config String
-     */
-    public static final String CONFIG = "config";
 
     /**
      * Source String
@@ -645,12 +559,6 @@ public class BaseDecConstant {
      * Target String
      */
     public static final String TARGET = "Target";
-
-
-    /**
-     * success String
-     */
-    public static final String SUCCESS = "success";
 
 
     /**
