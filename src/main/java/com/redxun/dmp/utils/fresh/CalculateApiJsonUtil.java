@@ -123,17 +123,8 @@ public class CalculateApiJsonUtil {
         properties.forEach(property -> {
             try {
                 //全部路径
-                // TODO: 2023/8/1 优化
-                //log.warn(PathUtil.getPropertyPath(repositoryBase, property));
-                // TODO: 2023/8/1 优化
                 List<DataProperty> beforeList = CheckUtil.getPropertyBefore(repositoryBase, property);
                 repositoryBase.beforeDic.put(property, beforeList);
-
-                // TODO: 2023/8/1 打印
-               /* for (SceneProperty temp : beforeList) {
-                    log.warn(PathUtil.getPropertyPath(repositoryBase, temp));
-                }*/
-
             } catch (ExceptionItem e) {
                 exceptionList.add(e);
             } catch (ExceptionWrapper e) {
@@ -187,14 +178,11 @@ public class CalculateApiJsonUtil {
 
         for (List<DataProperty> spInnerList : spListList) {
             for (DataProperty spInner2 : spInnerList) {
-                // TODO: 2023/8/1 打印
-                //log.warn(PathUtil.getPropertyPath(repositoryBase, spInner2));
                 if (!repositoryBase.property2SDV.containsKey(spInner2)) {
                     repositoryBase.property2SDV.put(spInner2, new CopyOnWriteArrayList<>());
                 }
             }
         }
-
         return spListList;
     }
 
@@ -213,33 +201,11 @@ public class CalculateApiJsonUtil {
 
             sceneProperties.forEach(property -> {
                 List<DataValue> sdvList = repositoryBase.property2SDV.get(property);
-
-                // TODO: 2023/8/2 if不进来
-                //if (repositoryBase.use_thread) {
-                //    itemList.addAll(sdvList);
-                //}
-                // TODO: 2023/8/1 打印
-                   /* String path = null;
-                    try {
-                        path = PathUtil.getPropertyPath(repositoryBase, property);
-                    } catch (ExceptionItem e) {
-                        log.error(e.getMessage());
-                    }
-                    log.warn("ComputeOnce:" + path);*/
-
                 for (DataValue sdv : sdvList) {
                     try {
                         calculateProperty(repositoryBase, sdv);
                     } catch (Exception e) {
                         log.error(e.getMessage(), e);
-
-                        // TODO: 2023/8/1 打印
-                            /*try {
-                                String pathInner = PathUtil.getPropertyPath(repositoryBase, sdv.relProperty);
-                                log.warn(pathInner + " ");
-                            } catch (Exception e1) {
-                                log.error(e.getMessage(), e);
-                            }*/
                     }
                 }
 
@@ -257,8 +223,6 @@ public class CalculateApiJsonUtil {
      */
     public static boolean calculateProperty(RepositoryBase repositoryBase, DataValue sv) throws Exception {
         boolean computeValueChanged = false;
-        // TODO: 2023/8/2 打印
-        //log.warn("calculateProperty: " + PathUtil.getDataPath(sv));
         DataObject objectData = sv.parentObjectData;
         DataProperty dataProperty = sv.relProperty;
         switch (dataProperty.propertyValueType) {
@@ -304,7 +268,6 @@ public class CalculateApiJsonUtil {
                     sv.valueObject = new DataObject(repositoryBase, objectData, dataProperty.propertyName, null, dataProperty.customObject, null, null);
                 }
                 break;
-            // TODO: 2023/8/2 云端无处类型可以考虑后续删掉
             case BaseDecConstant.DEAMON:
                 JSONObject sqlJson = (JSONObject) JSON.parse(dataProperty.querySql);
                 String queryType = (String) sqlJson.get(BaseDecConstant.QUERY_TYPE);
@@ -354,10 +317,6 @@ public class CalculateApiJsonUtil {
     private static boolean calculatePropertyQuery(RepositoryBase repositoryBase, DataProperty dataProperty, DataValue sv) throws Exception {
         DataObject objectData = sv.parentObjectData;
         boolean computeValueChanged = false;
-        Object valueBeforeCompute = null;
-        //if (repositoryBase.enable_factor) {
-        //    valueBeforeCompute = sv.toJSON(true, 1);
-        //}
         JSONObject sqlJson = (JSONObject) JSON.parse(dataProperty.querySql);
         QueryAssist queryAssist = new QueryAssist(false);
         Object queryResult = QueryUtil.query(repositoryBase, sv, sqlJson, queryAssist);
@@ -384,21 +343,7 @@ public class CalculateApiJsonUtil {
             if (queryResultObject != null) {
                 DataObject arrayItemTmp = queryResultObject;
                 Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<>(16);
-                while (true) {
-                    if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
-                        break;
-                    }
-                    if (arrayItemTmp.father == null) {
-                        break;
-                    }
-
-                    if (arrayItemTmp.fatherReturnColumnMap != null) {
-                        for (String frc : arrayItemTmp.fatherReturnColumnMap.keySet()) {
-                            fatherReturnColumnMap.put(frc, true);
-                        }
-                    }
-                    arrayItemTmp = arrayItemTmp.father;
-                }
+                arrayItemTmp = getDataObject(arrayItemTmp, fatherReturnColumnMap);
                 DataObject sod = new DataObject(repositoryBase, objectData, dataProperty.propertyName, null, null, dataProperty.queryAttached, arrayItemTmp);
                 if (fatherReturnColumnMap.size() > 0) {
                     sod.fatherReturnColumnMap = fatherReturnColumnMap;
@@ -454,21 +399,7 @@ public class CalculateApiJsonUtil {
                     for (int i = 0; i < array.set.size(); i++) {
                         DataObject arrayItemTmp = array.set.get(i);
                         Map<String, Boolean> fatherReturnColumnMap = new ConcurrentHashMap<String, Boolean>();
-                        while (true) {
-                            if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
-                                break;
-                            }
-                            if (arrayItemTmp.father == null) {
-                                break;
-                            }
-
-                            if (arrayItemTmp.fatherReturnColumnMap != null) {
-                                for (String frc : arrayItemTmp.fatherReturnColumnMap.keySet()) {
-                                    fatherReturnColumnMap.put(frc, true);
-                                }
-                            }
-                            arrayItemTmp = arrayItemTmp.father;
-                        }
+                        arrayItemTmp = getDataObject(arrayItemTmp, fatherReturnColumnMap);
                         DataObject sod = new DataObject(repositoryBase, null, null, sv, null, dataProperty.queryAttached, arrayItemTmp);
                         if (fatherReturnColumnMap.size() > 0) {
                             sod.fatherReturnColumnMap = fatherReturnColumnMap;
@@ -569,14 +500,35 @@ public class CalculateApiJsonUtil {
             }
         }
         sv.finish = true;
-       /* Object valueAfterCompute;
-        if (repositoryBase) {
-            valueAfterCompute = sv.toJSON(true, 1);
-            computeValueChanged = !FastJsonCompareUtil.Instance().CompareObject(valueBeforeCompute, valueAfterCompute, true);
-        }*/
-
         return computeValueChanged;
     }
+
+    /**
+     * 根据给定的fatherReturnColumnMap获取数据对象
+     *
+     * @param arrayItemTmp          数据对象
+     * @param fatherReturnColumnMap 父对象的列映射
+     * @return 数据对象
+     */
+    private static DataObject getDataObject(DataObject arrayItemTmp, Map<String, Boolean> fatherReturnColumnMap) {
+        while (true) {
+            if (arrayItemTmp.parentArrayData != null || arrayItemTmp.parentObjectData != null) {
+                break;
+            }
+            if (arrayItemTmp.father == null) {
+                break;
+            }
+
+            if (arrayItemTmp.fatherReturnColumnMap != null) {
+                for (String frc : arrayItemTmp.fatherReturnColumnMap.keySet()) {
+                    fatherReturnColumnMap.put(frc, true);
+                }
+            }
+            arrayItemTmp = arrayItemTmp.father;
+        }
+        return arrayItemTmp;
+    }
+
 
     /**
      * 获取数据
