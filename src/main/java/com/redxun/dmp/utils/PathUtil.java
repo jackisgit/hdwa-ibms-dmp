@@ -6,7 +6,7 @@ import com.redxun.dmp.entity.scene.DataObject;
 import com.redxun.dmp.entity.scene.DataObjectBase;
 import com.redxun.dmp.entity.scene.DataProperty;
 import com.redxun.dmp.entity.scene.DataValue;
-import com.redxun.dmp.exception.ExceptionItem;
+import com.redxun.dmp.exception.ItemException;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -23,9 +23,9 @@ public class PathUtil {
      * @param Repository
      * @param spInner
      * @return
-     * @throws ExceptionItem
+     * @throws ItemException
      */
-    public static String getPropertyPath(RepositoryBase Repository, Object spInner) throws ExceptionItem {
+    public static String getPropertyPath(RepositoryBase Repository, Object spInner) throws ItemException {
         if (spInner == null) {
             return null;
         }
@@ -48,7 +48,7 @@ public class PathUtil {
                 } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
                     parentData = Repository.property2staticobject.get(tmpProperty);
                 } else {
-                    throw new ExceptionItem(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
+                    throw new ItemException(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
                 }
             } else if (parentData instanceof DataObjectBase) {
                 DataObjectBase tmpObject = (DataObjectBase) parentData;
@@ -58,7 +58,7 @@ public class PathUtil {
                 } else if (parentData == Repository.dataObjectBase) {
                     break;
                 } else {
-                    throw new ExceptionItem(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
+                    throw new ItemException(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
                 }
             }
             tmpIndexList.add(soIndex);

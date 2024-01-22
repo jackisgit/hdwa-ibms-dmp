@@ -11,17 +11,25 @@ import java.math.BigInteger;
  * @since 2023/7/24
  */
 public class FastJsonCompareUtil {
-    private static FastJsonCompareUtil instance = new FastJsonCompareUtil();
+
+    private static final FastJsonCompareUtil INSTANCE = new FastJsonCompareUtil();
 
     private FastJsonCompareUtil() {
 
     }
 
-    public static FastJsonCompareUtil Instance() {
-        return instance;
+    public static FastJsonCompareUtil instance() {
+        return INSTANCE;
     }
 
-    public boolean Contain(JSONObject objectSet, JSONObject object) {
+    /**
+     * 判断一个JSONObject对象是否包含在另一个JSONObject集合中
+     *
+     * @param objectSet JSON对象集合
+     * @param object    JSON对象
+     * @return 如果集合中包含该对象返回true，否则返回false
+     */
+    public boolean contain(JSONObject objectSet, JSONObject object) {
         if (object == null) {
             return true;
         } else {
@@ -37,7 +45,7 @@ public class FastJsonCompareUtil {
                 return false;
             } else {
                 Object valueSet = objectSet.get(key);
-                if (!this.CompareObject(valueSet, value, false)) {
+                if (!this.compareObject(valueSet, value, false)) {
                     return false;
                 }
             }
@@ -49,11 +57,11 @@ public class FastJsonCompareUtil {
     /***
      * 比较两个对象是否相等，对象类型可以是4种简单类型或者JSONObject、JSONArray
      *
-     * @param value1
-     * @param value2
-     * @return
+     * @param value1 第一个对象
+     * @param value2 第二个对象
+     * @return 返回比较结果，true表示相等，false表示不相等
      */
-    public boolean CompareObject(Object value1, Object value2, boolean sequence) {
+    public boolean compareObject(Object value1, Object value2, boolean sequence) {
         if (value1 == null && value2 == null) {
             return true;
         } else if (value1 == null) {
@@ -79,17 +87,25 @@ public class FastJsonCompareUtil {
             } else if (value1 instanceof Boolean && value2 instanceof Boolean) {
                 result = ((Boolean) value1).booleanValue() == ((Boolean) value2).booleanValue();
             } else if (value1 instanceof String && value2 instanceof String) {
-                result = ((String) value1).equals((String) value2);
+                result = value1.equals(value2);
             } else if (value1 instanceof JSONObject && value2 instanceof JSONObject) {
-                result = this.Compare((JSONObject) value1, (JSONObject) value2, sequence);
+                result = this.compare((JSONObject) value1, (JSONObject) value2, sequence);
             } else if (value1 instanceof JSONArray && value2 instanceof JSONArray) {
-                result = this.Compare((JSONArray) value1, (JSONArray) value2, sequence);
+                result = this.compare((JSONArray) value1, (JSONArray) value2, sequence);
             }
         }
         return result;
     }
 
-    public boolean Compare(JSONObject arg1, JSONObject arg2, boolean sequence) {
+    /**
+     * 比较两个JSON对象是否相等
+     *
+     * @param arg1     第一个JSON对象
+     * @param arg2     第二个JSON对象
+     * @param sequence 是否按照顺序比较
+     * @return 如果两个JSON对象相等，则返回true；否则返回false
+     */
+    public boolean compare(JSONObject arg1, JSONObject arg2, boolean sequence) {
         if (arg1 == null && arg2 == null) {
             return true;
         } else if (arg1 == null) {
@@ -107,7 +123,7 @@ public class FastJsonCompareUtil {
                 Object value1 = arg1.get(key);
                 Object value2 = arg2.get(key);
 
-                boolean equal = this.CompareObject(value1, value2, sequence);
+                boolean equal = this.compareObject(value1, value2, sequence);
                 if (!equal) {
                     return false;
                 }
@@ -119,7 +135,15 @@ public class FastJsonCompareUtil {
     }
 
 
-    public boolean Compare(JSONArray arg1, JSONArray arg2, boolean sequence) {
+    /**
+     * 比较两个JSON对象是否相等，如果要求按照顺序比较则需设置sequence为true
+     *
+     * @param arg1     第一个JSON对象
+     * @param arg2     第二个JSON对象
+     * @param sequence 是否按照顺序比较
+     * @return 如果两个JSON对象相等则返回true，否则返回false
+     */
+    public boolean compare(JSONArray arg1, JSONArray arg2, boolean sequence) {
         if (arg1 == null && arg2 == null) {
             return true;
         } else if (arg1 == null) {
@@ -136,7 +160,7 @@ public class FastJsonCompareUtil {
             for (int i = 0; i < arg1.size(); i++) {
                 Object value1 = arg1.get(i);
                 Object value2 = arg2.get(i);
-                boolean equal = this.CompareObject(value1, value2, true);
+                boolean equal = this.compareObject(value1, value2, true);
                 if (!equal) {
                     return false;
                 }
@@ -155,7 +179,7 @@ public class FastJsonCompareUtil {
 
                     Object value2 = arg2.get(ii);
 
-                    boolean equal = this.CompareObject(value1, value2, false);
+                    boolean equal = this.compareObject(value1, value2, false);
                     if (equal) {
                         useArray[ii] = true;
                         find = true;

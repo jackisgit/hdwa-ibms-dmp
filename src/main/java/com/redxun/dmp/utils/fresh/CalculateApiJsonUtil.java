@@ -6,7 +6,8 @@ import com.alibaba.fastjson.JSONObject;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.entity.repository.RepositoryBase;
 import com.redxun.dmp.entity.scene.*;
-import com.redxun.dmp.exception.ExceptionItem;
+import com.redxun.dmp.exception.DefException;
+import com.redxun.dmp.exception.ItemException;
 import com.redxun.dmp.utils.*;
 import lombok.extern.slf4j.Slf4j;
 
@@ -35,7 +36,7 @@ public class CalculateApiJsonUtil {
         // 排序
         List<DataProperty> properties = BaseApiUtil.getPropertyListBy(repositoryBase.dataObjectBase);
         // 声明一个异常集合
-        List<ExceptionItem> exceptionList = new CopyOnWriteArrayList<>();
+        List<ItemException> exceptionList = new CopyOnWriteArrayList<>();
 
         //检查sql
         properties.stream()
@@ -46,13 +47,13 @@ public class CalculateApiJsonUtil {
                     try {
                         sqlJson = JSON.parseObject(property.querySql);
                     } catch (Exception e) {
-                        ExceptionItem exceptionItem = null;
+                        ItemException itemException = null;
                         try {
-                            exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "Json格式错误", property.querySql);
+                            itemException = new ItemException(PathUtil.getPropertyPath(repositoryBase, property), "Json格式错误", property.querySql);
                         } catch (Exception e2) {
                             log.error("检查：" + BaseDecConstant.QUERY + "---出现异常");
                         }
-                        exceptionList.add(exceptionItem);
+                        exceptionList.add(itemException);
                     }
 
                     //检查表达式格式
@@ -63,12 +64,12 @@ public class CalculateApiJsonUtil {
                     //            String expression = (String) sqlJson.get(BaseDecConstant.EXPRESSION);
                     //            JSONObject criteriaObject = (JSONObject) sqlJson.get(BaseDecConstant.CRITERIA);
                     //            try {
-                    //                List<ExceptionItem> exceptionListInner = ExpressionUtil.buildAndPut(repositoryBase, property, expression, criteriaObject);
+                    //                List<ItemException> exceptionListInner = ExpressionUtil.buildAndPut(repositoryBase, property, expression, criteriaObject);
                     //                exceptionList.addAll(exceptionListInner);
                     //            } catch (Exception e) {
-                    //                ExceptionItem exceptionItem = null;
+                    //                ItemException exceptionItem = null;
                     //                try {
-                    //                    exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "表达式格式错误", expression);
+                    //                    exceptionItem = new ItemException(PathUtil.getPropertyPath(repositoryBase, property), "表达式格式错误", expression);
                     //                } catch (Exception e2) {
                     //                    log.error("检查：" + BaseDecConstant.EXPRESSION + "---出现异常");
                     //                }
@@ -87,13 +88,13 @@ public class CalculateApiJsonUtil {
                     try {
                         JSON.parseObject(property.querySql);
                     } catch (Exception e) {
-                        ExceptionItem exceptionItem = null;
+                        ItemException itemException = null;
                         try {
-                            exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "Json格式错误", property.querySql);
+                            itemException = new ItemException(PathUtil.getPropertyPath(repositoryBase, property), "Json格式错误", property.querySql);
                         } catch (Exception e2) {
                             log.error("检查：" + BaseDecConstant.DEAMON + "---出现异常");
                         }
-                        exceptionList.add(exceptionItem);
+                        exceptionList.add(itemException);
                     }
                 });
 
@@ -104,19 +105,19 @@ public class CalculateApiJsonUtil {
                 .filter(property -> !property.propertyValueSchema.equals(BaseDecConstant.JSONARRAY) && !property.propertyValueSchema.equals(BaseDecConstant.JSONOBJECT))
                 .filter(property -> property.staticValue == null || property.staticValue.length() == 0)
                 .forEach(property -> {
-                    ExceptionItem exceptionItem = null;
+                    ItemException itemException = null;
                     try {
-                        exceptionItem = new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), "静态属性错误", property.staticValue);
+                        itemException = new ItemException(PathUtil.getPropertyPath(repositoryBase, property), "静态属性错误", property.staticValue);
                     } catch (Exception e) {
                         log.error("检查：" + BaseDecConstant.STATIC + "---出现异常");
                     }
-                    exceptionList.add(exceptionItem);
+                    exceptionList.add(itemException);
                 });
 
 
         //有异常
         if (exceptionList.size() > 0) {
-            throw new ExceptionWrapper(exceptionList);
+            throw new DefException(exceptionList);
         }
 
         //所有属性
@@ -125,15 +126,15 @@ public class CalculateApiJsonUtil {
                 //全部路径
                 List<DataProperty> beforeList = CheckUtil.getPropertyBefore(repositoryBase, property);
                 repositoryBase.beforeDic.put(property, beforeList);
-            } catch (ExceptionItem e) {
+            } catch (ItemException e) {
                 exceptionList.add(e);
-            } catch (ExceptionWrapper e) {
+            } catch (DefException e) {
                 exceptionList.addAll(e.itemList);
             } catch (Exception e) {
                 log.error(e.getMessage(), e);
                 try {
-                    exceptionList.add(new ExceptionItem(PathUtil.getPropertyPath(repositoryBase, property), e.getMessage(), null));
-                } catch (ExceptionItem ex) {
+                    exceptionList.add(new ItemException(PathUtil.getPropertyPath(repositoryBase, property), e.getMessage(), null));
+                } catch (ItemException ex) {
                     ex.printStackTrace();
                 }
             }
@@ -141,7 +142,7 @@ public class CalculateApiJsonUtil {
 
         //有异常
         if (exceptionList.size() > 0) {
-            throw new ExceptionWrapper(exceptionList);
+            throw new DefException(exceptionList);
         }
 
         Map<DataProperty, Boolean> processedDic = new ConcurrentHashMap<>(16);

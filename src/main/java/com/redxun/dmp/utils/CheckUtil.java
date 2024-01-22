@@ -679,10 +679,10 @@ public class CheckUtil {
      */
     private static void parseCriteria(JSONObject CriteriaObject, Map<String, Map<String, Boolean>> result) throws Exception {
         // 获取逻辑运算符
-        Object LogicOperator = CriteriaObject.get("LogicOperator");
-        if (LogicOperator != null) {
+        Object logicOperator = CriteriaObject.get("LogicOperator");
+        if (logicOperator != null) {
             // 将逻辑运算符转换为字符串
-            String LogicOperatorString = (LogicOperator).toString();
+            String LogicOperatorString = (logicOperator).toString();
             if ("and".equals(LogicOperatorString) || "or".equals(LogicOperatorString)) {
                 // 获取条件列表
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
@@ -778,7 +778,7 @@ public class CheckUtil {
             // 如果Source为"ref"
             if ("ref".equals(source)) {
                 String refString = (SetDesc.get("ref")).toString();
-                result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                result.put(refString, new ConcurrentHashMap<>(16));
                 Map<String, Boolean> columnMapTmp = result.get(refString);
 
                 // 遍历columnMap并设置列映射

@@ -138,7 +138,7 @@ public class ClassDefinerService {
                 //匹配后的数据
                 JSONArray matchArray = new JSONArray();
                 jsonArray.forEach(o -> {
-                    if (FastJsonCompareUtil.Instance().Contain((JSONObject) o, matchObject)) {
+                    if (FastJsonCompareUtil.instance().contain((JSONObject) o, matchObject)) {
                         matchArray.add(o);
                     }
                 });

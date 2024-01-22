@@ -13,33 +13,40 @@ import java.util.Comparator;
  * @since 2023/7/25
  */
 public class ComparatorSceneDataObject implements Comparator<DataObject> {
-    JSONArray OrderBy;
+    JSONArray orderBy;
 
-    public ComparatorSceneDataObject(JSONArray OrderBy) {
-        this.OrderBy = OrderBy;
+    public ComparatorSceneDataObject(JSONArray orderBy) {
+        this.orderBy = orderBy;
     }
 
+    /**
+     * 根据排序条件对DataObject对象进行比较
+     *
+     * @param o1 第一个DataObject对象
+     * @param o2 第二个DataObject对象
+     * @return 返回比较结果，如果o1小于o2，返回负数；如果o1大于o2，返回正数；如果o1等于o2，返回0
+     */
     public int compare(DataObject o1, DataObject o2) {
-        for (Object o : OrderBy) {
+        for (Object o : orderBy) {
             JSONObject item = (JSONObject) o;
-            String Column = (String) item.get("Column");
-            Boolean Asc = (Boolean) item.get("Asc");
+            String column = (String) item.get("Column");
+            Boolean asc = (Boolean) item.get("Asc");
             Object v1 = null;
-            if (o1.get(Column) != null && o1.get(Column).valuePrim != null) {
-                v1 = o1.get(Column).valuePrim.value;
+            if (o1.get(column) != null && o1.get(column).valuePrim != null) {
+                v1 = o1.get(column).valuePrim.value;
             }
             Object v2 = null;
-            if (o2.get(Column) != null && o2.get(Column).valuePrim != null) {
-                v2 = o2.get(Column).valuePrim.value;
+            if (o2.get(column) != null && o2.get(column).valuePrim != null) {
+                v2 = o2.get(column).valuePrim.value;
             }
             if (v1 == null && v2 != null) {
-                if (Asc) {
+                if (asc) {
                     return -1;
                 } else {
                     return 1;
                 }
             } else if (v1 != null && v2 == null) {
-                if (Asc) {
+                if (asc) {
                     return 1;
                 } else {
                     return -1;
@@ -70,7 +77,7 @@ public class ComparatorSceneDataObject implements Comparator<DataObject> {
                 if (cmp == 0) {
                     continue;
                 } else {
-                    if (Asc) {
+                    if (asc) {
                         return cmp;
                     } else {
                         return -cmp;

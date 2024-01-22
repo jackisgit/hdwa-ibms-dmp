@@ -11,17 +11,25 @@ import java.util.List;
  * @since 2023/7/24
  */
 public class CompareUtil {
-    private static CompareUtil instance = new CompareUtil();
+
+    private static final CompareUtil INSTANCE = new CompareUtil();
 
     private CompareUtil() {
 
     }
 
-    public static CompareUtil Instance() {
-        return instance;
+    public static CompareUtil instance() {
+        return INSTANCE;
     }
 
-    public boolean CompareObject(DataValue sdv1, DataValue sdv2) {
+    /**
+     * 比较两个DataValue对象，判断是否相等
+     *
+     * @param sdv1 第一个DataValue对象
+     * @param sdv2 第二个DataValue对象
+     * @return 如果两个对象相等，则返回true；否则返回false
+     */
+    public boolean compareObject(DataValue sdv1, DataValue sdv2) {
         if (sdv1 == null && sdv2 == null) {
             return true;
         } else if (sdv1 == null) {
@@ -51,15 +59,22 @@ public class CompareUtil {
             } else if (value1 instanceof String && value2 instanceof String) {
                 result = value1.equals(value2);
             } else if (value1 instanceof DataObject && value2 instanceof DataObject) {
-                result = this.Compare((DataObject) value1, (DataObject) value2);
+                result = this.compare((DataObject) value1, (DataObject) value2);
             } else if (value1 instanceof List && value2 instanceof List) {
-                result = this.Compare((List<DataObject>) value1, (List<DataObject>) value2);
+                result = this.compare((List<DataObject>) value1, (List<DataObject>) value2);
             }
         }
         return result;
     }
 
-    public boolean Compare(DataObject arg1, DataObject arg2) {
+    /**
+     * 比较两个DataObject对象是否相等
+     *
+     * @param arg1 第一个DataObject对象
+     * @param arg2 第二个DataObject对象
+     * @return 如果两个对象相等，则返回true；否则返回false
+     */
+    public boolean compare(DataObject arg1, DataObject arg2) {
         if (arg1 == null && arg2 == null) {
             return true;
         } else if (arg1 == null) {
@@ -77,7 +92,7 @@ public class CompareUtil {
                 DataValue value1 = arg1.get(key);
                 DataValue value2 = arg2.get(key);
 
-                boolean equal = this.CompareObject(value1, value2);
+                boolean equal = this.compareObject(value1, value2);
                 if (!equal) {
                     return false;
                 }
@@ -88,47 +103,58 @@ public class CompareUtil {
         return true;
     }
 
-    public boolean Compare(List<DataObject> arg1, List<DataObject> arg2) {
+    /**
+     * 比较两个List中的DataObject对象是否相等
+     *
+     * @param arg1 第一个List对象
+     * @param arg2 第二个List对象
+     * @return 如果两个List中的DataObject对象都相等，则返回true；否则返回false
+     */
+    public boolean compare(List<DataObject> arg1, List<DataObject> arg2) {
+        // 如果两个List都为空，则认为相等
         if (arg1 == null && arg2 == null) {
             return true;
+            // 如果第一个List为空，则认为不相等
         } else if (arg1 == null) {
             return false;
+            // 如果第二个List为空，则认为不相等
         } else if (arg2 == null) {
             return false;
         }
 
+        // 如果两个List的大小不相等，则认为不相等
         if (arg1.size() != arg2.size()) {
             return false;
         }
 
-        {
-            boolean[] useArray = new boolean[arg1.size()];
-            for (int i = 0; i < arg1.size(); i++) {
-                DataObject value1 = arg1.get(i);
+        // 遍历第一个List中的DataObject对象
+        boolean[] useArray = new boolean[arg1.size()];
+        for (int i = 0; i < arg1.size(); i++) {
+            DataObject value1 = arg1.get(i);
 
-                // 在arg2中匹配
-                boolean find = false;
-                for (int ii = 0; ii < arg1.size(); ii++) {
-                    if (useArray[ii]) {
-                        continue;
-                    }
-
-                    DataObject value2 = arg2.get(ii);
-
-                    boolean equal = this.Compare(value1, value2);
-                    if (equal) {
-                        useArray[ii] = true;
-                        find = true;
-                        break;
-                    }
+            // 在第二个List中匹配
+            boolean find = false;
+            for (int ii = 0; ii < arg1.size(); ii++) {
+                if (useArray[ii]) {
+                    continue;
                 }
 
-                // 匹配失败，返回
-                if (!find) {
-                    return false;
+                DataObject value2 = arg2.get(ii);
+
+                // 比较两个DataObject对象是否相等
+                boolean equal = this.compare(value1, value2);
+                if (equal) {
+                    useArray[ii] = true;
+                    find = true;
+                    break;
                 }
             }
-            return true;
+
+            // 匹配失败，返回不相等
+            if (!find) {
+                return false;
+            }
         }
+        return true;
     }
 }
