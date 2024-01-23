@@ -1399,14 +1399,14 @@ public class QueryUtil {
         JSONArray AggregationArray = null;
         if (Aggregation instanceof JSONObject) {
             AggregationObject = (JSONObject) Aggregation;
-            JSONObject cloneObject = (JSONObject) FastJsonUtil.Clone_JSON(AggregationObject);
+            JSONObject cloneObject = (JSONObject) FastJsonUtil.cloneJson(AggregationObject);
             cloneObject.put("Name", cloneObject.get("Function"));
             agg_array = new JSONArray();
 
             agg_array.add(AggregationObject);
         } else if (Aggregation instanceof JSONArray) {
             AggregationArray = (JSONArray) Aggregation;
-            agg_array = (JSONArray) FastJsonUtil.Clone_JSON(AggregationArray);
+            agg_array = (JSONArray) FastJsonUtil.cloneJson(AggregationArray);
         }
         Map<String, Boolean> columnDic = new ConcurrentHashMap<String, Boolean>();
         for (Object aggItemObject : agg_array) {

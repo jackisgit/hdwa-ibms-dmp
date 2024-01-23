@@ -125,7 +125,7 @@ public class DynamicInterfaceAndMergeDataService {
         try {
             // 将 JSON 对象转换为 Java 实体类
             DataObjectBase baseObjectSec = new DataObjectBase();
-            FastJsonUtil.Set_JavaObject(jsonObject, baseObjectSec);
+            FastJsonUtil.setJavaObject(jsonObject, baseObjectSec);
             //基础
             DataProperty basePropertySec = BaseApiUtil.getPropertyByName(BaseDecConstant.BASE, baseObjectSec);
             //产品模块
