@@ -171,7 +171,7 @@ public class ObjectDataService {
                         jsonObject.put(BaseDecConstant.sort + "2", Integer.valueOf(s[s.length - 1]));
                     } catch (NumberFormatException e) {
                         jsonObject.put(BaseDecConstant.sort + "2", 9999);
-                        log.error("***设备排序字段错误，id：" + jsonObject.getString(BaseDecConstant.ID));
+                        log.warn("***设备排序字段错误，id：" + jsonObject.getString(BaseDecConstant.ID));
                     }
                 }
             }
