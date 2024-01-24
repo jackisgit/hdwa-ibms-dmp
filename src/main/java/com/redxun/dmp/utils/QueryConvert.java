@@ -29,18 +29,17 @@ public class QueryConvert {
             aggregation.put("Function", "count");
             queryJson.put("Aggregation", aggregation);
         } else {
-            // TODO: 2023/8/7 其它条件不生效 
             if (param.containsKey("orders")) {
-                JSONArray OrderBy = new JSONArray();
+                JSONArray orderBy = new JSONArray();
                 JSONArray orders = param.getJSONArray("orders");
                 for (int i = 0; i < orders.size(); i++) {
                     JSONObject order = orders.getJSONObject(i);
-                    JSONObject OrderByItem = new JSONObject();
-                    OrderByItem.put("Column", order.get("column"));
-                    OrderByItem.put("Asc", order.getOrDefault("asc", true));
-                    OrderBy.add(OrderByItem);
+                    JSONObject orderByItem = new JSONObject();
+                    orderByItem.put("Column", order.get("column"));
+                    orderByItem.put("Asc", order.getOrDefault("asc", true));
+                    orderBy.add(orderByItem);
                 }
-                queryJson.put("OrderBy", OrderBy);
+                queryJson.put("OrderBy", orderBy);
             }
             if (param.containsKey("size")) {
                 JSONObject limit = new JSONObject();
@@ -77,97 +76,97 @@ public class QueryConvert {
      * 解析查询条件
      *
      * @param criteriaFrom
-     * @param sdk_query_json
+     * @param sdkQueryJson
      * @param type
      */
-    public static void parseCriteria(JSONObject criteriaFrom, JSONObject sdk_query_json, String type) {
-        JSONObject Target = new JSONObject();
-        JSONArray Criterias = new JSONArray();
+    public static void parseCriteria(JSONObject criteriaFrom, JSONObject sdkQueryJson, String type) {
+        JSONObject target = new JSONObject();
+        JSONArray criterias = new JSONArray();
         JSONObject criteriaLeft = new JSONObject();
-        if (type.equals("relation_object")) {
+        if ("relation_object".equals(type)) {
             JSONObject relationFrom = (JSONObject) criteriaFrom.get("objectCriteria");
-            JSONObject sdk_query_json1 = new JSONObject();
-            parseCriteria(relationFrom, sdk_query_json1, "object");
+            JSONObject sdkQueryJson1 = new JSONObject();
+            parseCriteria(relationFrom, sdkQueryJson1, "object");
 
             String graphCode = criteriaFrom.getString("graphCode");
             String relCode = criteriaFrom.getString("relCode");
-            Target.put("Source", "rwd");
-            Target.put("rwd", "relation");
+            target.put("Source", "rwd");
+            target.put("rwd", "relation");
             if (graphCode != null) {
-                Target.put("graphCode", graphCode);
+                target.put("graphCode", graphCode);
             }
             if (relCode != null) {
-                Target.put("relCode", relCode);
+                target.put("relCode", relCode);
             }
 
             for (String key : criteriaFrom.keySet()) {
-                if (key.equals("projectId") || key.equals("groupCode") || key.equals("graphCode") || key.equals("relCode")
-                        || key.equals("objectCriteria")) {
+                if ("projectId".equals(key) || "groupCode".equals(key) || "graphCode".equals(key) || "relCode".equals(key)
+                        || "objectCriteria".equals(key)) {
                     continue;
                 }
                 criteriaLeft.put(key, criteriaFrom.get(key));
             }
 
-            JSONObject sdk_query_json_in = new JSONObject();
-            sdk_query_json_in.put("Target", Target);
-            JSONObject OtherCriteria = parseCriteriaInner(criteriaLeft);
+            JSONObject sdkQueryJsonIn = new JSONObject();
+            sdkQueryJsonIn.put("Target", target);
+            JSONObject otherCriteria = parseCriteriaInner(criteriaLeft);
             if (criteriaLeft.containsKey("objFrom")) {
-                sdk_query_json_in.put("UniqueReturnColumn", "objTo");
+                sdkQueryJsonIn.put("UniqueReturnColumn", "objTo");
             } else {
-                sdk_query_json_in.put("UniqueReturnColumn", "objFrom");
+                sdkQueryJsonIn.put("UniqueReturnColumn", "objFrom");
             }
-            sdk_query_json_in.put("Criteria", OtherCriteria);
-            sdk_query_json_in.put("QueryType", "select");
+            sdkQueryJsonIn.put("Criteria", otherCriteria);
+            sdkQueryJsonIn.put("QueryType", "select");
 
-            JSONObject CriteriaInner = sdk_query_json1.getJSONObject("Criteria");
-            JSONObject CriteriaMerge;
+            JSONObject criteriaInner = sdkQueryJson1.getJSONObject("Criteria");
+            JSONObject criteriaMerge;
             JSONObject in = new JSONObject();
-            in.put("in", sdk_query_json_in);
-            JSONObject id_in = new JSONObject();
-            id_in.put("id", in);
-            if (CriteriaInner.containsKey("LogicOperator")) {
-                if (CriteriaInner.getString("LogicOperator").equals("and")) {
-                    JSONArray CriteriasInner = CriteriaInner.getJSONArray("Criterias");
-                    CriteriasInner.add(id_in);
-                    CriteriaMerge = CriteriaInner;
+            in.put("in", sdkQueryJsonIn);
+            JSONObject idIn = new JSONObject();
+            idIn.put("id", in);
+            if (criteriaInner.containsKey("LogicOperator")) {
+                if ("and".equals(criteriaInner.getString("LogicOperator"))) {
+                    JSONArray criteriasInner = criteriaInner.getJSONArray("Criterias");
+                    criteriasInner.add(idIn);
+                    criteriaMerge = criteriaInner;
                 } else {
-                    CriteriaMerge = new JSONObject();
-                    CriteriaMerge.put("LogicOperator", "and");
-                    JSONArray CriteriasInner = new JSONArray();
-                    CriteriasInner.add(CriteriaInner);
-                    CriteriasInner.add(id_in);
-                    CriteriaMerge.put("Criterias", CriteriasInner);
+                    criteriaMerge = new JSONObject();
+                    criteriaMerge.put("LogicOperator", "and");
+                    JSONArray criteriasInner = new JSONArray();
+                    criteriasInner.add(criteriaInner);
+                    criteriasInner.add(idIn);
+                    criteriaMerge.put("Criterias", criteriasInner);
                 }
             } else {
-                CriteriaInner.put("id", in);
-                CriteriaMerge = CriteriaInner;
+                criteriaInner.put("id", in);
+                criteriaMerge = criteriaInner;
             }
-            sdk_query_json.put("Target", sdk_query_json1.get("Target"));
-            sdk_query_json.put("Criteria", CriteriaMerge);
-            sdk_query_json.put("QueryType", "select");
+            sdkQueryJson.put("Target", sdkQueryJson1.get("Target"));
+            sdkQueryJson.put("Criteria", criteriaMerge);
+            sdkQueryJson.put("QueryType", "select");
             return;
         }
 
-        if (type.equals("object")) {
+        if ("object".equals(type)) {
             String sceneCode = criteriaFrom.getString("ibmsSceneCode");
             if (sceneCode != null) {
                 String ibmsClassCode = criteriaFrom.getString("ibmsClassCode");
-                Target.put("Source", "ref");
-                Target.put("ref", "基础'产品模块'id=" + sceneCode + "'管理对象'id=" + ibmsClassCode + "'清单");
+                target.put("Source", "ref");
+                target.put("ref", "基础'产品模块'id=" + sceneCode + "'管理对象'id=" + ibmsClassCode + "'清单");
 
                 for (String key : criteriaFrom.keySet()) {
-                    if (key.equals("projectId") || key.equals("groupCode") || key.equals("objType") || key.equals("classCode")
-                            || key.equals("ibmsSceneCode") || key.equals("ibmsClassCode")) {
+                    if ("projectId".equals(key) || "groupCode".equals(key) || "objType".equals(key) || "classCode".equals(key)
+                            || "ibmsSceneCode".equals(key) || "ibmsClassCode".equals(key)) {
                         continue;
                     }
                     criteriaLeft.put(key, criteriaFrom.get(key));
                 }
             } else {
-                Target.put("Source", "rwd");
-                Target.put("rwd", "object");
+                target.put("Source", "rwd");
+                target.put("rwd", "object");
                 String objType = criteriaFrom.getString("objType");
                 if (objType != null) {
-                    Target.put("objType", objType);
+                    target.put("objType", objType);
                 }
                 if (criteriaFrom.containsKey("classCode")) {
                     Object classCodeOri = criteriaFrom.get("classCode");
@@ -183,101 +182,101 @@ public class QueryConvert {
                     }
                     if (classCodeOne != null) {
                         if (classCodeOne.indexOf('&') == -1) {
-                            Target.put("classCode", classCodeOne);
+                            target.put("classCode", classCodeOne);
                         } else {
                             String[] splits = classCodeOne.split("&");
-                            Target.put("classCode", splits[0]);
-                            JSONObject CriteriaInner = new JSONObject();
+                            target.put("classCode", splits[0]);
+                            JSONObject citeriaInner = new JSONObject();
                             for (int i = 1; i < splits.length; i++) {
                                 String split = splits[i];
-                                int index__ = split.indexOf('=');
-                                String infoCode = split.substring(0, index__);
-                                String infoValue = split.substring(index__ + 1);
-                                CriteriaInner.put(infoCode, infoValue);
+                                int index = split.indexOf('=');
+                                String infoCode = split.substring(0, index);
+                                String infoValue = split.substring(index + 1);
+                                citeriaInner.put(infoCode, infoValue);
                             }
-                            Criterias.add(CriteriaInner);
+                            criterias.add(citeriaInner);
                         }
                     } else {
-                        JSONArray CriteriasInner = new JSONArray();
+                        JSONArray criteriasInner = new JSONArray();
                         if (classCodeArray != null) {
                             for (int ii = 0; ii < classCodeArray.size(); ii++) {
                                 String classCode = classCodeArray.getString(ii);
-                                JSONObject CriteriaInner = new JSONObject();
+                                JSONObject criteriaInner = new JSONObject();
                                 if (classCode.indexOf('&') == -1) {
-                                    CriteriaInner.put("classCode", classCode);
+                                    criteriaInner.put("classCode", classCode);
                                 } else {
                                     String[] splits = classCode.split("&");
-                                    CriteriaInner.put("classCode", splits[0]);
+                                    criteriaInner.put("classCode", splits[0]);
                                     for (int i = 1; i < splits.length; i++) {
                                         String split = splits[i];
-                                        int index__ = split.indexOf('=');
-                                        String infoCode = split.substring(0, index__);
-                                        String infoValue = split.substring(index__ + 1);
-                                        CriteriaInner.put(infoCode, infoValue);
+                                        int index = split.indexOf('=');
+                                        String infoCode = split.substring(0, index);
+                                        String infoValue = split.substring(index + 1);
+                                        criteriaInner.put(infoCode, infoValue);
                                     }
                                 }
-                                CriteriasInner.add(CriteriaInner);
+                                criteriasInner.add(criteriaInner);
                             }
                         }
-                        JSONObject CriteriaOr = new JSONObject();
-                        CriteriaOr.put("LogicOperator", "or");
-                        CriteriaOr.put("Criterias", CriteriasInner);
-                        Criterias.add(CriteriaOr);
+                        JSONObject criteriaOr = new JSONObject();
+                        criteriaOr.put("LogicOperator", "or");
+                        criteriaOr.put("Criterias", criteriasInner);
+                        criterias.add(criteriaOr);
                     }
                 }
                 if (criteriaFrom.containsKey("relationFrom")) {
                     JSONObject relationFrom = (JSONObject) criteriaFrom.get("relationFrom");
-                    JSONObject CriteriaInner = parseRelation(relationFrom, true);
-                    Criterias.add(CriteriaInner);
+                    JSONObject criteriaInner = parseRelation(relationFrom, true);
+                    criterias.add(criteriaInner);
                 }
                 if (criteriaFrom.containsKey("relationTo")) {
                     JSONObject relationFrom = (JSONObject) criteriaFrom.get("relationTo");
-                    JSONObject CriteriaInner = parseRelation(relationFrom, false);
-                    Criterias.add(CriteriaInner);
+                    JSONObject criteriaInner = parseRelation(relationFrom, false);
+                    criterias.add(criteriaInner);
                 }
 
                 for (String key : criteriaFrom.keySet()) {
-                    if (key.equals("projectId") || key.equals("groupCode") || key.equals("objType") || key.equals("classCode")
-                            || key.equals("relationFrom") || key.equals("relationTo")) {
+                    if ("projectId".equals(key) || "groupCode".equals(key) || "objType".equals(key) || "classCode".equals(key)
+                            || "relationFrom".equals(key) || "relationTo".equals(key)) {
                         continue;
                     }
                     criteriaLeft.put(key, criteriaFrom.get(key));
                 }
             }
-        } else if (type.equals("relation")) {
+        } else if ("relation".equals(type)) {
             String graphCode = criteriaFrom.getString("graphCode");
             String relCode = criteriaFrom.getString("relCode");
-            Target.put("Source", "rwd");
-            Target.put("rwd", "relation");
+            target.put("Source", "rwd");
+            target.put("rwd", "relation");
             if (graphCode != null) {
-                Target.put("graphCode", graphCode);
+                target.put("graphCode", graphCode);
             }
             if (relCode != null) {
-                Target.put("relCode", relCode);
+                target.put("relCode", relCode);
             }
 
             for (String key : criteriaFrom.keySet()) {
-                if (key.equals("projectId") || key.equals("groupCode") || key.equals("graphCode") || key.equals("relCode")) {
+                if ("projectId".equals(key) || "groupCode".equals(key) || "graphCode".equals(key) || "relCode".equals(key)) {
                     continue;
                 }
                 criteriaLeft.put(key, criteriaFrom.get(key));
             }
         }
-        sdk_query_json.put("Target", Target);
+        sdkQueryJson.put("Target", target);
 
-        JSONObject OtherCriteria = parseCriteriaInner(criteriaLeft);
+        JSONObject otherCriteria = parseCriteriaInner(criteriaLeft);
 
-        JSONObject Criteria;
-        if (Criterias.size() > 0) {
-            Criterias.add(OtherCriteria);
-            Criteria = new JSONObject();
-            Criteria.put("LogicOperator", "and");
-            Criteria.put("Criterias", Criterias);
+        JSONObject criteria;
+        if (criterias.size() > 0) {
+            criterias.add(otherCriteria);
+            criteria = new JSONObject();
+            criteria.put("LogicOperator", "and");
+            criteria.put("Criterias", criterias);
         } else {
-            Criteria = OtherCriteria;
+            criteria = otherCriteria;
         }
-        sdk_query_json.put("Criteria", Criteria);
-        sdk_query_json.put("QueryType", "select");
+        sdkQueryJson.put("Criteria", criteria);
+        sdkQueryJson.put("QueryType", "select");
     }
 
     /**
@@ -295,24 +294,24 @@ public class QueryConvert {
         } else {
             queryInner.put("UniqueReturnColumn", "objTo");
         }
-        JSONObject TargetInner = new JSONObject();
-        TargetInner.put("Source", "rwd");
-        TargetInner.put("rwd", "relation");
+        JSONObject targetInner = new JSONObject();
+        targetInner.put("Source", "rwd");
+        targetInner.put("rwd", "relation");
         if (relationFrom.containsKey("graphCode")) {
-            TargetInner.put("graphCode", relationFrom.get("graphCode"));
+            targetInner.put("graphCode", relationFrom.get("graphCode"));
         }
         if (relationFrom.containsKey("relCode")) {
-            TargetInner.put("relCode", relationFrom.get("relCode"));
+            targetInner.put("relCode", relationFrom.get("relCode"));
         }
-        queryInner.put("Target", TargetInner);
-        JSONObject Criteria = new JSONObject();
+        queryInner.put("Target", targetInner);
+        JSONObject criteria = new JSONObject();
         for (String key : relationFrom.keySet()) {
-            if (key.equals("graphCode") || key.equals("relCode")) {
+            if ("graphCode".equals(key) || "relCode".equals(key)) {
                 continue;
             }
-            Criteria.put(key, relationFrom.get(key));
+            criteria.put(key, relationFrom.get(key));
         }
-        queryInner.put("Criteria", Criteria);
+        queryInner.put("Criteria", criteria);
         JSONObject in = new JSONObject();
         in.put("in", queryInner);
         JSONObject result = new JSONObject();
@@ -327,28 +326,28 @@ public class QueryConvert {
      * @return
      */
     public static JSONObject parseCriteriaInner(JSONObject criteriaLeft) {
-        JSONObject Criteria = new JSONObject();
+        JSONObject criteria = new JSONObject();
         if (criteriaLeft.containsKey("$andornot")) {
             String setOp = (String) criteriaLeft.get("$andornot");
-            if (setOp.equals("$and") || setOp.equals("$or")) {
-                JSONArray Criterias = new JSONArray();
-                if (setOp.equals("$and")) {
-                    Criteria.put("LogicOperator", "and");
+            if ("$and".equals(setOp) || "$or".equals(setOp)) {
+                JSONArray criterias = new JSONArray();
+                if ("$and".equals(setOp)) {
+                    criteria.put("LogicOperator", "and");
                 } else {
-                    Criteria.put("LogicOperator", "or");
+                    criteria.put("LogicOperator", "or");
                 }
                 JSONArray conditions = (JSONArray) criteriaLeft.get("$criterias");
                 for (int i = 0; i < conditions.size(); i++) {
                     JSONObject condition = conditions.getJSONObject(i);
                     JSONObject resultCriteria = parseCriteriaInner(condition);
-                    Criterias.add(resultCriteria);
+                    criterias.add(resultCriteria);
                 }
-                Criteria.put("Criterias", Criterias);
-            } else if (setOp.equals("$not")) {
-                Criteria.put("LogicOperator", "not");
+                criteria.put("Criterias", criterias);
+            } else if ("$not".equals(setOp)) {
+                criteria.put("LogicOperator", "not");
                 JSONObject condition = (JSONObject) criteriaLeft.get("$criteria");
                 JSONObject resultCriteria = parseCriteriaInner(condition);
-                Criteria.put("Criteria", resultCriteria);
+                criteria.put("Criteria", resultCriteria);
             }
         } else {
             for (String itemKey : criteriaLeft.keySet()) {
@@ -365,15 +364,12 @@ public class QueryConvert {
                             case "$gte":
                             case "$lt":
                             case "$lte":
-                                matchItem.put(itemKeyInner.substring(1), itemValueInner);
-                                break;
                             case "$in":
                             case "$notin":
                                 matchItem.put(itemKeyInner.substring(1), itemValueInner);
                                 break;
                             case "$like":
                             case "$notlike":
-
                                 break;
                             case "$null":
                                 if (itemValueInner.equals(true)) {
@@ -382,18 +378,19 @@ public class QueryConvert {
                                     matchItem.put("ne", null);
                                 }
                                 break;
+                            default:
                         }
                     }
-                    Criteria.put(itemKey, matchItem);
+                    criteria.put(itemKey, matchItem);
                 } else if (itemValue instanceof JSONArray) {
                     JSONObject in = new JSONObject();
                     in.put("in", itemValue);
-                    Criteria.put(itemKey, in);
+                    criteria.put(itemKey, in);
                 } else {
-                    Criteria.put(itemKey, itemValue);
+                    criteria.put(itemKey, itemValue);
                 }
             }
         }
-        return Criteria;
+        return criteria;
     }
 }

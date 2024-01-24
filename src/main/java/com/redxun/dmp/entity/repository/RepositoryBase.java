@@ -95,7 +95,6 @@ public class RepositoryBase {
      */
     public DataObject objectData;
 
-    // TODO: 2023/8/2 无用后期考虑删除 
     public Map<DataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);

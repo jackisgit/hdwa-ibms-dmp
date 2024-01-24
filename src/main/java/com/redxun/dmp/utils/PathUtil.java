@@ -103,7 +103,7 @@ public class PathUtil {
      * @throws Exception
      */
     public static String getDataPath(Object sv, JSONArray pathArray) throws Exception {
-        List<Object> list = new CopyOnWriteArrayList<Object>();
+        List<Object> list = new CopyOnWriteArrayList<>();
         {
             Object tmp = sv;
             while (tmp != null) {
