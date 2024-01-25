@@ -151,7 +151,7 @@ public class ObjectDataService {
                     for (Object o : floorArray) {
                         JSONObject floor = (JSONObject) o;
                         if (building.getString(BaseDecConstant.ID).equals(floor.getString(BaseDecConstant.BUILDING_ID))) {
-                            floor.put(BaseDecConstant.SN, Integer.parseInt(i + 1 + "000") + floor.getIntValue(BaseDecConstant.SN));
+                            floor.put(BaseDecConstant.SN, Integer.parseInt(i + 1 + "000") + floor.getIntValue(BaseDecConstant.SN_MINI));
                         }
                     }
                 }

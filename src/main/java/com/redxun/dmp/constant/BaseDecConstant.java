@@ -149,6 +149,12 @@ public class BaseDecConstant {
 
 
     /**
+     * sn
+     */
+    public static final String SN_MINI = "sn";
+
+
+    /**
      * 名称string
      */
     public static final String NAME = "name";
