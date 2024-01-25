@@ -984,7 +984,7 @@ public class QueryUtil {
                                 for (DataValue resultItemItem : resultItem.singleValueSet) {
                                     boolean exist = false;
                                     for (DataValue existItem : result.singleValueSet) {
-                                        if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
+                                        if (CompareUtil.instance().compareObject(existItem, resultItemItem)) {
                                             exist = true;
                                             break;
                                         }
@@ -1002,7 +1002,7 @@ public class QueryUtil {
                                 for (int i = 1; i < resultList.size(); i++) {
                                     DataSet resultItem = resultList.get(i);
                                     for (DataValue resultItemItem : resultItem.singleValueSet) {
-                                        if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
+                                        if (CompareUtil.instance().compareObject(existItem, resultItemItem)) {
                                             exist++;
                                             break;
                                         }
@@ -1021,7 +1021,7 @@ public class QueryUtil {
                     for (DataValue existItem : Set1.singleValueSet) {
                         boolean exist = false;
                         for (DataValue resultItemItem : Set2.singleValueSet) {
-                            if (CompareUtil.Instance().CompareObject(existItem, resultItemItem)) {
+                            if (CompareUtil.instance().compareObject(existItem, resultItemItem)) {
                                 exist = true;
                                 break;
                             }
@@ -1057,7 +1057,7 @@ public class QueryUtil {
                             for (DataObject resultItemItem : resultItem.set) {
                                 boolean exist = false;
                                 for (DataObject existItem : result.set) {
-                                    if (CompareUtil.Instance().Compare(existItem, resultItemItem)) {
+                                    if (CompareUtil.instance().compare(existItem, resultItemItem)) {
                                         exist = true;
                                         break;
                                     }
@@ -1074,7 +1074,7 @@ public class QueryUtil {
                             for (int i = 1; i < resultList.size(); i++) {
                                 DataSet resultItem = resultList.get(i);
                                 for (DataObject resultItemItem : resultItem.set) {
-                                    if (CompareUtil.Instance().Compare(existItem, resultItemItem)) {
+                                    if (CompareUtil.instance().compare(existItem, resultItemItem)) {
                                         exist++;
                                         break;
                                     }
@@ -1092,7 +1092,7 @@ public class QueryUtil {
                     for (DataObject existItem : Set1.set) {
                         boolean exist = false;
                         for (DataObject resultItemItem : Set2.set) {
-                            if (CompareUtil.Instance().Compare(existItem, resultItemItem)) {
+                            if (CompareUtil.instance().compare(existItem, resultItemItem)) {
                                 exist = true;
                                 break;
                             }
@@ -1399,14 +1399,14 @@ public class QueryUtil {
         JSONArray AggregationArray = null;
         if (Aggregation instanceof JSONObject) {
             AggregationObject = (JSONObject) Aggregation;
-            JSONObject cloneObject = (JSONObject) FastJsonUtil.Clone_JSON(AggregationObject);
+            JSONObject cloneObject = (JSONObject) FastJsonUtil.cloneJson(AggregationObject);
             cloneObject.put("Name", cloneObject.get("Function"));
             agg_array = new JSONArray();
 
             agg_array.add(AggregationObject);
         } else if (Aggregation instanceof JSONArray) {
             AggregationArray = (JSONArray) Aggregation;
-            agg_array = (JSONArray) FastJsonUtil.Clone_JSON(AggregationArray);
+            agg_array = (JSONArray) FastJsonUtil.cloneJson(AggregationArray);
         }
         Map<String, Boolean> columnDic = new ConcurrentHashMap<String, Boolean>();
         for (Object aggItemObject : agg_array) {

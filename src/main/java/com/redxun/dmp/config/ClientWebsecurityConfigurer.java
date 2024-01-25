@@ -36,20 +36,32 @@ public class ClientWebsecurityConfigurer extends WebSecurityConfigurerAdapter {
                 "/error");
     }
 
+    /**
+     * 配置HttpSecurity
+     *
+     * @param http HttpSecurity对象
+     * @throws Exception 异常
+     */
     @Override
     public void configure(HttpSecurity http) throws Exception {
-        http
-                .authorizeRequests()
+        http.authorizeRequests()
                 .antMatchers("/", "/login", "/demo/**", "/restApi/**", "/executor/**",
                         "/actuator/**", "/wxent/**", "/msg/**", "/classDefiner/**", "/pointDefiner/**", "/objectData/**", "/relation/**",
                         "/global/**", "/druid/**", "/v2/api-docs/**", "/interfaceAndMerge/**", "/physicalWorld/**", "/pathApi/**", "/configApi/**", "/feignTest/**", "/openApi/**", "/message/**").permitAll()
+                // 所有其他请求都需要认证
                 .anyRequest().authenticated()
+                // 对请求进行处理
                 .withObjectPostProcessor(urlObjectPostProcessor());
 
-        // 不加会导致退出 不支持GET方式
+        // 不加会导致退出 不支持GET方式, 禁用CSRF保护
         http.csrf().disable();
     }
 
+    /**
+     * 返回一个URL对象后处理器实例
+     *
+     * @return URL对象后处理器实例
+     */
     public ObjectPostProcessor urlObjectPostProcessor() {
         return new ObjectPostProcessor<FilterSecurityInterceptor>() {
             @Override

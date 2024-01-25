@@ -9,13 +9,21 @@ import java.math.BigInteger;
  */
 public class MatchUtil {
 
+    /**
+     * 根据给定的比较符，比较两个值是否匹配
+     *
+     * @param fuhao     比较符，可以是"gt"、"gte"、"lt"、"lte"、"e"或"ne"
+     * @param objValue1 要比较的第一个值
+     * @param objValue2 要比较的第二个值
+     * @return 如果比较结果符合比较符的要求，返回true；否则返回false
+     */
     public static boolean match(String fuhao, Object objValue1, Object objValue2) {
-        if (fuhao.equals("ne") || fuhao.equals("e")) {
+        if ("ne".equals(fuhao) || "e".equals(fuhao)) {
             if (objValue1 == null || objValue2 == null) {
                 if (objValue1 != null || objValue2 != null) {
-                    return fuhao.equals("ne");
+                    return "ne".equals(fuhao);
                 } else {
-                    return fuhao.equals("e");
+                    return "e".equals(fuhao);
                 }
             }
         }

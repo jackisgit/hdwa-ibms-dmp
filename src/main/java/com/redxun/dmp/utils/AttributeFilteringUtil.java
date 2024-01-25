@@ -33,6 +33,12 @@ public class AttributeFilteringUtil {
         keyWordMap.put("关联系统", true);
     }
 
+    /**
+     * 判断给定的key是否存在于keyWordMap中或者以prefixMap中的前缀开头，或者以suffixMap中的后缀结尾
+     *
+     * @param key 待判断的key
+     * @return 如果key存在则返回true，否则返回false
+     */
     public static boolean containsKey(String key) {
         if (keyWordMap.containsKey(key)) {
             return true;
@@ -51,11 +57,17 @@ public class AttributeFilteringUtil {
                 }
             }
         }
-
         return false;
     }
 
+
+    /**
+     * 获取默认的键值
+     *
+     * @return 键值
+     */
     public static String keyDefault() {
         return keyProperty.get(0);
     }
+
 }

@@ -9,17 +9,30 @@ import java.lang.reflect.Method;
  */
 public class FunctionUtil {
 
+    /**
+     * 返回一个常量ValueObject对象
+     *
+     * @param constant 常量名称
+     * @return 生成的常量ValueObject对象
+     */
     public static ValueObject constant(String constant) {
         ValueObject result = new ValueObject();
         result.type = 1;
-        if (constant.equals("PI")) {
+        if ("PI".equals(constant)) {
             result.doubleValue = Math.PI;
-        } else if (constant.equals("E")) {
+        } else if ("E".equals(constant)) {
             result.doubleValue = Math.E;
         }
         return result;
     }
 
+
+    /**
+     * 根据指定的函数名称计算并返回一个ValueObject对象。
+     *
+     * @param function 函数名称
+     * @return 计算结果的ValueObject对象
+     */
     public static ValueObject compute(String function) {
         ValueObject result = new ValueObject();
         result.type = 1;
@@ -33,6 +46,14 @@ public class FunctionUtil {
         return result;
     }
 
+
+    /**
+     * 根据给定的函数和数值计算值对象的值
+     *
+     * @param function 函数名称
+     * @param a        数值对象
+     * @return 计算后的值对象
+     */
     public static ValueObject compute(String function, ValueObject a) {
         if (a.is_null()) {
             return new ValueObject(null);
@@ -56,6 +77,14 @@ public class FunctionUtil {
         return result;
     }
 
+    /**
+     * 计算两个数值对象的值，根据指定的数学函数
+     *
+     * @param function 数学函数名称
+     * @param a        第一个数值对象
+     * @param b        第二个数值对象
+     * @return 计算结果的值对象
+     */
     public static ValueObject compute(String function, ValueObject a, ValueObject b) {
         if (a.is_null() || b.is_null()) {
             return new ValueObject(null);
@@ -63,25 +92,26 @@ public class FunctionUtil {
 
         ValueObject result = new ValueObject();
         result.type = 1;
-        double valuea;
+        double valueA;
         if (a.type == 0) {
-            valuea = a.intValue;
+            valueA = a.intValue;
         } else {
-            valuea = a.doubleValue;
+            valueA = a.doubleValue;
         }
-        double valueb;
+        double valueB;
         if (b.type == 0) {
-            valueb = b.intValue;
+            valueB = b.intValue;
         } else {
-            valueb = b.doubleValue;
+            valueB = b.doubleValue;
         }
         Class<?> mathClass = Math.class;
         try {
             Method method = mathClass.getMethod(function, double.class, double.class);
-            result.doubleValue = (Double) method.invoke(mathClass, new Object[]{valuea, valueb});
+            result.doubleValue = (Double) method.invoke(mathClass, new Object[]{valueA, valueB});
         } catch (Exception e) {
             e.printStackTrace();
         }
         return result;
     }
+
 }

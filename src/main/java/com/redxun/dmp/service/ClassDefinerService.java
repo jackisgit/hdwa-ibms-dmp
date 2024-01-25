@@ -86,60 +86,6 @@ public class ClassDefinerService {
     }
 
     /**
-     * 加载类型定义数据（老接口）
-     *
-     * @param param
-     * @return
-     */
-    /*public JSONArray loadClassDefinerData(ClassDefinerParam param) {
-        long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始下载-类型定义数据");
-        try {
-            JSONObject requestBody = new JSONObject();
-            requestBody.put(BaseDecConstant.CRITERIA, new JSONObject());
-            OkHttpClient httpClient = new OkHttpClient();
-            RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
-            //url的拼接参数
-            String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
-            // 创建 POST 请求
-            Request request = new Request.Builder()
-                    .url(BaseDecConstant.LOAD_CLASS_URL + urlParam)
-                    .post(res)
-                    .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
-                    .build();
-            // 执行 POST 请求并接收响应
-            Response response = httpClient.newCall(request).execute();
-
-            String responseBody = null;
-            if (response.body() != null) {
-                responseBody = response.body().string();
-            }
-            JSONArray jsonArray = JSONObject.parseObject(responseBody).getJSONArray(BaseDecConstant.DATA);
-
-            //过滤某些无需的类型
-            Iterator<Object> iterator = jsonArray.iterator();
-            while (iterator.hasNext()) {
-                JSONObject jsonObject = (JSONObject) iterator.next();
-                String code = jsonObject.getString(BaseDecConstant.CODE);
-                if (code.length() == 8 && code.equals(code.toUpperCase())) {
-                    iterator.remove();
-                }
-            }
-            // 关闭连接
-            response.close();
-
-            //写入缓存
-            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.CLASS_DEFINER, jsonArray.toJSONString());
-
-            log.warn(param.getProjectId() + "*****结束加载-类型定义数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return jsonArray;
-        } catch (Exception e) {
-            log.error(param.getProjectId() + "加载类型定义数据异常", e);
-        }
-        return null;
-    }*/
-
-    /**
      * 查询类型定义数据
      *
      * @param param
@@ -192,7 +138,7 @@ public class ClassDefinerService {
                 //匹配后的数据
                 JSONArray matchArray = new JSONArray();
                 jsonArray.forEach(o -> {
-                    if (FastJsonCompareUtil.Instance().Contain((JSONObject) o, matchObject)) {
+                    if (FastJsonCompareUtil.instance().contain((JSONObject) o, matchObject)) {
                         matchArray.add(o);
                     }
                 });

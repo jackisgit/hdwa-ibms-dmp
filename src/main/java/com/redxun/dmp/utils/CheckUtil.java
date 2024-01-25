@@ -18,7 +18,12 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class CheckUtil {
 
-    // 确保将item加入result中
+    /**
+     * 向结果列表中添加一个数据属性
+     *
+     * @param result 结果列表
+     * @param item   待添加的数据属性
+     */
     private static void add(List<DataProperty> result, DataProperty item) {
         boolean exist = false;
         for (DataProperty sp : result) {
@@ -32,16 +37,32 @@ public class CheckUtil {
         }
     }
 
-    // 确保将itemList中的所有元素加入result中
+
+    /**
+     * 向结果列表中添加所有数据属性
+     *
+     * @param result
+     * @param itemList
+     */
     private static void addAll(List<DataProperty> result, List<DataProperty> itemList) {
+        // 遍历待添加的数据属性列表
         for (DataProperty sp : itemList) {
+            // 调用add方法向结果列表中添加数据属性
             add(result, sp);
         }
     }
 
+
+    /**
+     * 获取指定 Repository 中指定 DataProperty 之前的属性列表
+     *
+     * @param Repository   Repository 对象
+     * @param dataProperty DataProperty 对象
+     * @return 包含指定 DataProperty 之前的所有属性的列表
+     * @throws Exception 如果发生异常
+     */
     public static List<DataProperty> getPropertyBefore(RepositoryBase Repository, DataProperty dataProperty) throws Exception {
         List<DataProperty> result = new CopyOnWriteArrayList<>();
-        // 往上追溯到根节点，其中query类型的都加入result中
         DataProperty parentTmp = dataProperty;
         while (true) {
             if (Repository.attachproperty2host.containsKey(parentTmp)) {
@@ -58,28 +79,33 @@ public class CheckUtil {
                 break;
             }
 
-            if (parentTmp.propertyValueType.equals("query")) {
+            if ("query".equals(parentTmp.propertyValueType)) {
                 add(result, parentTmp);
                 break;
             }
         }
 
-        if (dataProperty.propertyValueType.equals("static")) {
-            if (dataProperty.propertyValueSchema.equals("JSONArray")) {
-            } else {
-                // 静态附加属性依赖于宿主
+        if ("static".equals(dataProperty.propertyValueType)) {
+            if (!"JSONArray".equals(dataProperty.propertyValueSchema)) {
                 if (Repository.attachproperty2host.containsKey(dataProperty)) {
                     add(result, Repository.attachproperty2host.get(dataProperty));
                 }
             }
         } else {
-            // query和deamon类型
             getPropertyBefore_query(Repository, dataProperty, result);
         }
         return result;
     }
 
-    // propertyValueType是query、deamon
+
+    /**
+     * 在查询目标中的引用为true，其他引用为false的情况下，获取属性before_query
+     *
+     * @param Repository   数据库实体
+     * @param dataProperty 数据属性
+     * @param result       结果列表
+     * @throws Exception 异常
+     */
     private static void getPropertyBefore_query(RepositoryBase Repository, DataProperty dataProperty, List<DataProperty> result) throws Exception {
         JSONObject sql_json = JSON.parseObject(dataProperty.querySql);
 
@@ -142,7 +168,7 @@ public class CheckUtil {
             if (columns != null) {
                 List<DataProperty> tmpList = new CopyOnWriteArrayList<>();
                 for (String column : columns.keySet()) {
-                    List<DataProperty> attachedInner = get_attached(Repository, spList, column);
+                    List<DataProperty> attachedInner = getAttached(Repository, spList, column);
                     tmpList.addAll(attachedInner);
                 }
                 result.addAll(tmpList);
@@ -150,35 +176,60 @@ public class CheckUtil {
         }
     }
 
-    // 沿著引用集合往下找
-    private static List<DataProperty> getProperty(RepositoryBase Repository, DataObjectBase parentData, String[] splits, int splits_index)
-            throws Exception {
+    /**
+     * 沿著引用集合往下找
+     *
+     * @param repository
+     * @param parentData
+     * @param splits
+     * @param splits_index
+     * @return
+     * @throws Exception
+     */
+    private static List<DataProperty> getProperty(RepositoryBase repository, DataObjectBase parentData, String[] splits, int splits_index) throws Exception {
+        // 获取要查找的属性名
         String name = splits[splits_index];
+        // 用于保存找到的属性
         DataProperty findSP = null;
+        // 遍历父对象的属性列表
         for (DataProperty spInner : parentData.propertyList) {
+            // 如果属性名与要查找的属性名相等，则将该属性保存到findSP
             if (spInner.propertyName.equals(name)) {
                 findSP = spInner;
                 break;
             }
         }
 
+        // 如果找到了属性
         if (findSP != null) {
-            return getProperty(Repository, findSP, splits, splits_index + 1);
+            // 继续沿着属性的引用集合往下找
+            return getProperty(repository, findSP, splits, splits_index + 1);
         } else {
+            // 如果没有找到属性，则抛出异常
             throw new Exception("don't contain " + name);
         }
     }
 
-    // 根据当前所处parent级别获取依赖属性
+
+    /**
+     * 根据当前所处parent级别获取依赖属性
+     *
+     * @param Repository
+     * @param parentData
+     * @param splits
+     * @param splits_index
+     * @return
+     * @throws Exception
+     */
     private static List<DataProperty> getProperty(RepositoryBase Repository, DataProperty parentData, String[] splits, int splits_index)
             throws Exception {
         List<DataProperty> result = new CopyOnWriteArrayList<>();
-        if (parentData.propertyValueType.equals("deamon")) {
+        if ("deamon".equals(parentData.propertyValueType)) {
             throw new Exception("ref path cant be deamon");
         }
         if (splits_index == splits.length) {
             result.add(parentData);
-        } else if (parentData.propertyValueType.equals("static") && parentData.propertyValueSchema.equals("JSONArray")) {
+        } else if ("static".equals(parentData.propertyValueType) && "JSONArray".equals(parentData.propertyValueSchema)) {
             // 静态数组根据是否有匹配，找下一级Object的对应属性
             String split = splits[splits_index];
             int index_ = split.indexOf('=');
@@ -189,7 +240,7 @@ public class CheckUtil {
                     boolean matchInner = false;
                     for (DataProperty spInner : soInner.propertyList) {
                         if (spInner.propertyName.equals(propertyName)) {
-                            if (spInner.propertyValueType.equals("static")) {
+                            if ("static".equals(spInner.propertyValueType)) {
                                 matchInner = propertyValue.equals(spInner.staticValue);
                             } else {
                                 matchInner = true;
@@ -241,7 +292,7 @@ public class CheckUtil {
                 }
                 if (sp_custom != null) {
                     result = getProperty(Repository, sp_custom, splits, splits_index + 1);
-                } else if (parentData.propertyValueType.equals("query") && splits_index == splits.length - 1) {
+                } else if ("query".equals(parentData.propertyValueType) && splits_index == splits.length - 1) {
                     result.add(parentData);
                 }
             }
@@ -249,22 +300,30 @@ public class CheckUtil {
         return result;
     }
 
-    // 根据关联column寻找依赖的属性，递归往前找
-    private static List<DataProperty> get_attached(RepositoryBase Repository, List<DataProperty> startList, String column) throws Exception {
+    /**
+     * 获取指定列所关联的数据属性
+     *
+     * @param Repository
+     * @param startList
+     * @param column
+     * @return
+     * @throws Exception
+     */
+    private static List<DataProperty> getAttached(RepositoryBase Repository, List<DataProperty> startList, String column) throws Exception {
         List<DataProperty> result = new CopyOnWriteArrayList<>();
         for (DataProperty spTmp : startList) {
             DataProperty attach_column = null;
             if (spTmp.queryAttached != null) {
                 for (DataProperty spTmp2 : spTmp.queryAttached) {
                     if (column.equals(spTmp2.propertyName)) {
-                        if (spTmp2.propertyValueType.equals("query")
-                                && (!spTmp2.propertyValueSchema.equals("JSONObject") && !spTmp2.propertyValueSchema.equals("JSONArray"))) {
+                        if ("query".equals(spTmp2.propertyValueType)
+                                && (!"JSONObject".equals(spTmp2.propertyValueSchema) && !"JSONArray".equals(spTmp2.propertyValueSchema))) {
                             attach_column = spTmp2;
-                        } else if (spTmp2.propertyValueType.equals("static")
-                                && (!spTmp2.propertyValueSchema.equals("JSONObject") && !spTmp2.propertyValueSchema.equals("JSONArray"))) {
+                        } else if ("static".equals(spTmp2.propertyValueType)
+                                && (!"JSONObject".equals(spTmp2.propertyValueSchema) && !"JSONArray".equals(spTmp2.propertyValueSchema))) {
                             attach_column = spTmp2;
                         } else {
-                            throw new Exception("get_attached error: " + "propertyValueType: " + spTmp2.propertyValueType + "\t"
+                            throw new Exception("getAttached error: " + "propertyValueType: " + spTmp2.propertyValueType + "\t"
                                     + "propertyValueSchema: " + spTmp2.propertyValueSchema);
                         }
                         break;
@@ -275,23 +334,30 @@ public class CheckUtil {
                 result.add(attach_column);
             } else {
                 // 往前递归
-                List<DataProperty> parent_ref_Set = get_parent_ref_Set(Repository, spTmp);
-                List<DataProperty> resultInner = get_attached(Repository, parent_ref_Set, column);
+                List<DataProperty> parent_ref_Set = getParentRefSet(Repository, spTmp);
+                List<DataProperty> resultInner = getAttached(Repository, parent_ref_Set, column);
                 result.addAll(resultInner);
             }
         }
         return result;
     }
 
-    // 寻找集合依赖的集合
-    private static List<DataProperty> get_parent_ref_Set(RepositoryBase Repository, DataProperty dataProperty) throws Exception {
+    /**
+     * 寻找集合依赖的集合
+     *
+     * @param Repository
+     * @param dataProperty
+     * @return
+     * @throws Exception
+     */
+    private static List<DataProperty> getParentRefSet(RepositoryBase Repository, DataProperty dataProperty) throws Exception {
         List<DataProperty> result = new CopyOnWriteArrayList<>();
-        if (!dataProperty.propertyValueType.equals("query")) {
+        if (!"query".equals(dataProperty.propertyValueType)) {
             return result;
         }
 
         JSONObject sql_json = JSON.parseObject(dataProperty.querySql);
-        Map<String, Boolean> refMap = get_parent_ref(sql_json);
+        Map<String, Boolean> refMap = getParentRef(sql_json);
         for (String refString : refMap.keySet()) {
             String[] splits = refString.split("'");
             Object parentData;
@@ -324,34 +390,34 @@ public class CheckUtil {
                     }
                 }
             } else {
-                DataProperty equalSP = null;
-                for (DataProperty DataProperty : Repository.dataObjectBase.propertyList) {
-                    if (DataProperty.propertyName.equals(splits[0])) {
-                        equalSP = DataProperty;
+                DataProperty equalSp = null;
+                for (DataProperty dataPropertyTemp : Repository.dataObjectBase.propertyList) {
+                    if (dataPropertyTemp.propertyName.equals(splits[0])) {
+                        equalSp = dataPropertyTemp;
                         break;
                     }
                 }
-                parentData = equalSP;
+                parentData = equalSp;
             }
 
-            int splits_index = 1;
+            int splitsIndex = 1;
             List<Object> tmpList = new CopyOnWriteArrayList<>();
             tmpList.add(parentData);
-            for (int i = splits_index; i < splits.length; i++) {
+            for (int i = splitsIndex; i < splits.length; i++) {
                 List<Object> tmpListInner = new CopyOnWriteArrayList<>();
                 String split = splits[i];
                 int index_ = split.indexOf('=');
                 if (index_ != -1) {
                     for (Object tmpObj : tmpList) {
                         DataProperty tmpSP = (DataProperty) tmpObj;
-                        if (tmpSP.propertyValueType.equals("static") && tmpSP.propertyValueSchema.equals("JSONArray")) {
+                        if ("static".equals(tmpSP.propertyValueType) && "JSONArray".equals(tmpSP.propertyValueSchema)) {
                             String propertyName = split.substring(0, index_);
                             String propertyValue = split.substring(index_ + 1);
                             for (DataObjectBase soInner : tmpSP.staticArray) {
                                 boolean matchInner = false;
                                 for (DataProperty spInner : soInner.propertyList) {
                                     if (spInner.propertyName.equals(propertyName)) {
-                                        if (spInner.propertyValueType.equals("static")) {
+                                        if ("static".equals(spInner.propertyValueType)) {
                                             matchInner = propertyValue.equals(spInner.staticValue);
                                         } else {
                                             matchInner = true;
@@ -363,10 +429,10 @@ public class CheckUtil {
                                 }
                             }
 
-                        } else if (tmpSP.propertyValueType.equals("query") && tmpSP.propertyValueSchema.equals("JSONArray")) {
+                        } else if ("query".equals(tmpSP.propertyValueType) && "JSONArray".equals(tmpSP.propertyValueSchema)) {
                             tmpListInner.add(tmpSP);
                         } else {
-                            throw new Exception("get_parent_ref_Set error: " + "propertyValueType: " + tmpSP.propertyValueType + "\t"
+                            throw new Exception("getParentRefSet error: " + "propertyValueType: " + tmpSP.propertyValueType + "\t"
                                     + "propertyValueSchema: " + tmpSP.propertyValueSchema);
                         }
                     }
@@ -374,20 +440,20 @@ public class CheckUtil {
                     for (Object tmpObj : tmpList) {
                         if (tmpObj instanceof DataProperty) {
                             DataProperty tmpProperty = (DataProperty) tmpObj;
-                            if (tmpProperty.propertyValueType.equals("custom")) {
+                            if ("custom".equals(tmpProperty.propertyValueType)) {
                                 for (DataProperty spInner : tmpProperty.customObject.propertyList) {
                                     if (spInner.propertyName.equals(split)) {
                                         tmpListInner.add(spInner);
                                     }
                                 }
-                            } else if (tmpProperty.propertyValueType.equals("query") && (tmpProperty.propertyValueSchema.equals("JSONObject")
-                                    || tmpProperty.propertyValueSchema.equals("JSONArray"))) {
+                            } else if ("query".equals(tmpProperty.propertyValueType) && ("JSONObject".equals(tmpProperty.propertyValueSchema)
+                                    || "JSONArray".equals(tmpProperty.propertyValueSchema))) {
                                 for (DataProperty spInner : tmpProperty.queryAttached) {
                                     if (spInner.propertyName.equals(split)) {
                                         tmpListInner.add(spInner);
                                     }
                                 }
-                            } else if (tmpProperty.propertyValueType.equals("static") && tmpProperty.propertyValueSchema.equals("JSONArray")) {
+                            } else if ("static".equals(tmpProperty.propertyValueType) && "JSONArray".equals(tmpProperty.propertyValueSchema)) {
                                 if (tmpProperty.queryAttached != null) {
                                     for (DataProperty spInner : tmpProperty.queryAttached) {
                                         if (spInner.propertyName.equals(split)) {
@@ -403,7 +469,7 @@ public class CheckUtil {
                                     }
                                 }
                             } else {
-                                throw new Exception("get_parent_ref_Set error: " + "propertyValueType: " + tmpProperty.propertyValueType + "\t"
+                                throw new Exception("getParentRefSet error: " + "propertyValueType: " + tmpProperty.propertyValueType + "\t"
                                         + "propertyValueSchema: " + tmpProperty.propertyValueSchema);
                             }
                         } else {
@@ -426,49 +492,55 @@ public class CheckUtil {
         return result;
     }
 
-    // 根据语句寻找依赖集合
-    private static Map<String, Boolean> get_parent_ref(Object obj) throws Exception {
-        Map<String, Boolean> columnMap = new ConcurrentHashMap<>();
+    /**
+     * 根据语句寻找依赖集合
+     *
+     * @param obj
+     * @return
+     * @throws Exception
+     */
+    private static Map<String, Boolean> getParentRef(Object obj) throws Exception {
+        Map<String, Boolean> columnMap = new ConcurrentHashMap<>(16);
         if (!(obj instanceof JSONObject)) {
             return columnMap;
         }
 
-        JSONObject sql_json = (JSONObject) obj;
-        String QueryType = (String) sql_json.get("QueryType");
-        if (QueryType != null) {
-            if (QueryType.equals("select")) {
-                JSONObject TargetObject = sql_json.getJSONObject("Target");
-                if (TargetObject.containsKey("Source")) {
-                    String Source = TargetObject.getString("Source");
-                    if (Source.equals("ref")) {
-                        String ref = TargetObject.getString("ref");
+        JSONObject sqlJson = (JSONObject) obj;
+        String queryType = (String) sqlJson.get("QueryType");
+        if (queryType != null) {
+            if ("select".equals(queryType)) {
+                JSONObject targetObject = sqlJson.getJSONObject("Target");
+                if (targetObject.containsKey("Source")) {
+                    String Source = targetObject.getString("Source");
+                    if ("ref".equals(Source)) {
+                        String ref = targetObject.getString("ref");
                         columnMap.put(ref, true);
                     }
-                } else if (TargetObject.get("SetOperator") != null) {
-                    columnMap = get_parent_ref(TargetObject);
+                } else if (targetObject.get("SetOperator") != null) {
+                    columnMap = getParentRef(targetObject);
                 }
             } else {
-                throw new Exception("get_parent_ref QueryType error: " + QueryType);
+                throw new Exception("get_parent_ref QueryType error: " + queryType);
             }
-        } else if (sql_json.get("SetOperator") != null) {
-            String SetOperator = (sql_json.get("SetOperator")).toString();
-            if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
-                JSONArray SetArray = (JSONArray) sql_json.get("SetArray");
+        } else if (sqlJson.get("SetOperator") != null) {
+            String SetOperator = (sqlJson.get("SetOperator")).toString();
+            if ("add".equals(SetOperator) || "merge".equals(SetOperator) || "unite".equals(SetOperator)) {
+                JSONArray SetArray = (JSONArray) sqlJson.get("SetArray");
                 for (Object SetArrayItem : SetArray) {
-                    Map<String, Boolean> tmpMap = get_parent_ref(SetArrayItem);
+                    Map<String, Boolean> tmpMap = getParentRef(SetArrayItem);
                     for (String key : tmpMap.keySet()) {
                         columnMap.put(key, true);
                     }
                 }
-            } else if (SetOperator.equals("sub")) {
+            } else if ("sub".equals(SetOperator)) {
                 {
-                    Map<String, Boolean> tmpMap = get_parent_ref(sql_json.get("Set1"));
+                    Map<String, Boolean> tmpMap = getParentRef(sqlJson.get("Set1"));
                     for (String key : tmpMap.keySet()) {
                         columnMap.put(key, true);
                     }
                 }
                 {
-                    Map<String, Boolean> tmpMap = get_parent_ref(sql_json.get("Set2"));
+                    Map<String, Boolean> tmpMap = getParentRef(sqlJson.get("Set2"));
                     for (String key : tmpMap.keySet()) {
                         columnMap.put(key, true);
                     }
@@ -478,13 +550,19 @@ public class CheckUtil {
         return columnMap;
     }
 
-    // 查询依赖的ref集合，以及依赖哪些列
+    /**
+     * 查询依赖的ref集合，以及依赖哪些列
+     *
+     * @param sql_json
+     * @param result
+     * @throws Exception
+     */
     public static void query(JSONObject sql_json, Map<String, Map<String, Boolean>> result) throws Exception {
         if (sql_json.containsKey("QueryType")) {
             String QueryType = (String) sql_json.get("QueryType");
-            if (QueryType.equals("select")) {
+            if ("select".equals(QueryType)) {
                 // 查询条件和返回值中的所有列
-                Map<String, Boolean> columnMap = new ConcurrentHashMap<String, Boolean>();
+                Map<String, Boolean> columnMap = new ConcurrentHashMap<>(16);
                 if (sql_json.get("UniqueReturnColumn") != null || sql_json.get("ReturnColumns") != null) {
                     if (sql_json.get("UniqueReturnColumn") != null) {
                         Object UniqueReturnColumn = sql_json.get("UniqueReturnColumn");
@@ -534,7 +612,7 @@ public class CheckUtil {
                     Map<String, Map<String, Boolean>> resultInner = parseTarget(Target, columnMap);
                     for (String refString : resultInner.keySet()) {
                         if (!result.containsKey(refString)) {
-                            result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                            result.put(refString, new ConcurrentHashMap<>(16));
                         }
                         Map<String, Boolean> columnMapTmp = result.get(refString);
                         Map<String, Boolean> columnMapInner = resultInner.get(refString);
@@ -546,65 +624,100 @@ public class CheckUtil {
             }
 
             // 扫描查询条件
-            JSONObject CriteriaObject = (JSONObject) sql_json.get("Criteria");
+            JSONObject criteriaObject = (JSONObject) sql_json.get("Criteria");
             {
-                parseCriteria(CriteriaObject, result);
+                parseCriteria(criteriaObject, result);
             }
         } else if (sql_json.get("SetOperator") != null) {
             parseSet(sql_json, result);
         }
     }
 
+    /**
+     * 解析CriteriaObject中的条件，将条件存储到columnMap中
+     *
+     * @param CriteriaObject 包含条件的JSONObject对象
+     * @param columnMap      存储条件的Map对象
+     */
     private static void parseCriteriaColumn(JSONObject CriteriaObject, Map<String, Boolean> columnMap) {
+        // 获取LogicOperator逻辑运算符
         Object LogicOperator = CriteriaObject.get("LogicOperator");
+
         if (LogicOperator != null) {
+            // 将LogicOperator转换为字符串
             String LogicOperatorString = (LogicOperator).toString();
-            if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
+
+            if ("and".equals(LogicOperatorString) || "or".equals(LogicOperatorString)) {
+                // 如果LogicOperator是and或or运算符，则继续解析Criterias条件数组
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
+
                 for (Object criteria : Criterias) {
+                    // 递归解析CriteriaObject中的子条件
                     JSONObject CriteriaObjectInner = (JSONObject) criteria;
                     parseCriteriaColumn(CriteriaObjectInner, columnMap);
                 }
-            } else if (LogicOperatorString.equals("not")) {
+            } else if ("not".equals(LogicOperatorString)) {
+                // 如果LogicOperator是not运算符，则继续解析Criteria条件
                 JSONObject CriteriaObjectInner = (JSONObject) CriteriaObject.get("Criteria");
                 parseCriteriaColumn(CriteriaObjectInner, columnMap);
             }
         } else {
+            // 如果没有LogicOperator，则将CriteriaObject的所有key作为条件存储到columnMap中
             for (String itemKey : CriteriaObject.keySet()) {
                 columnMap.put(itemKey, true);
             }
         }
     }
 
+
+    /**
+     * 解析查询条件
+     *
+     * @param CriteriaObject
+     * @param result
+     * @throws Exception
+     */
     private static void parseCriteria(JSONObject CriteriaObject, Map<String, Map<String, Boolean>> result) throws Exception {
-        Object LogicOperator = CriteriaObject.get("LogicOperator");
-        if (LogicOperator != null) {
-            String LogicOperatorString = (LogicOperator).toString();
-            if (LogicOperatorString.equals("and") || LogicOperatorString.equals("or")) {
+        // 获取逻辑运算符
+        Object logicOperator = CriteriaObject.get("LogicOperator");
+        if (logicOperator != null) {
+            // 将逻辑运算符转换为字符串
+            String LogicOperatorString = (logicOperator).toString();
+            if ("and".equals(LogicOperatorString) || "or".equals(LogicOperatorString)) {
+                // 获取条件列表
                 JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
                 for (Object criteria : Criterias) {
                     JSONObject CriteriaObjectInner = (JSONObject) criteria;
+                    // 递归解析条件
                     parseCriteria(CriteriaObjectInner, result);
                 }
-            } else if (LogicOperatorString.equals("not")) {
+            } else if ("not".equals(LogicOperatorString)) {
+                // 获取单个条件
                 JSONObject CriteriaObjectInner = (JSONObject) CriteriaObject.get("Criteria");
+                // 递归解析条件
                 parseCriteria(CriteriaObjectInner, result);
             }
         } else {
+            // 遍历查询条件的键值对
             for (String itemKey : CriteriaObject.keySet()) {
                 Object itemValue = CriteriaObject.get(itemKey);
                 if (itemValue instanceof JSONObject) {
+                    // 获取子条件
                     JSONObject valueInner = (JSONObject) itemValue;
+                    // 遍历子条件的键值对
                     for (String itemKeyInner : valueInner.keySet()) {
                         Object itemValueInner = valueInner.get(itemKeyInner);
-                        if (itemKeyInner.equals("ref")) {
+                        if ("ref".equals(itemKeyInner)) {
+                            // 获取引用字符串
                             String refString = (itemValueInner).toString();
                             if (!result.containsKey(refString)) {
-                                result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                                // 在结果中添加引用字符串对应的Map
+                                result.put(refString, new ConcurrentHashMap<>(16));
                             }
-                        } else if (itemKeyInner.equals("in") || itemKeyInner.equals("notin") || itemKeyInner.equals("array_e")
-                                || itemKeyInner.equals("array_ne") || itemKeyInner.equals("array_include") || itemKeyInner.equals("array_included")
-                                || itemKeyInner.equals("array_exclude") || itemKeyInner.equals("array_intersect")) {
+                        } else if ("in".equals(itemKeyInner) || "notin".equals(itemKeyInner) || "array_e".equals(itemKeyInner)
+                                || "array_ne".equals(itemKeyInner) || "array_include".equals(itemKeyInner) || "array_included".equals(itemKeyInner)
+                                || "array_exclude".equals(itemKeyInner) || "array_intersect".equals(itemKeyInner)) {
+                            // 解析集合操作
                             parseSet(itemValueInner, result);
                         }
                     }
@@ -613,22 +726,31 @@ public class CheckUtil {
         }
     }
 
+
+    /**
+     * 解析集合操作
+     *
+     * @param setDesc
+     * @param result
+     * @throws Exception
+     */
     private static void parseSet(Object setDesc, Map<String, Map<String, Boolean>> result) throws Exception {
         if (setDesc instanceof JSONArray) {
             return;
         }
-
         JSONObject descSet = (JSONObject) setDesc;
         if (descSet.get("QueryType") != null) {
             query(descSet, result);
         } else if (descSet.get("SetOperator") != null) {
             String SetOperator = (descSet.get("SetOperator")).toString();
-            if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
+            if ("add".equals(SetOperator) || "merge".equals(SetOperator) || "unite".equals(SetOperator)) {
+                // 对于集合的合并、添加、并集操作，遍历集合列表并递归解析每个集合
                 JSONArray SetArray = (JSONArray) descSet.get("SetArray");
                 for (Object SetArrayItem : SetArray) {
                     parseSet(SetArrayItem, result);
                 }
-            } else if (SetOperator.equals("sub")) {
+            } else if ("sub".equals(SetOperator)) {
+                // 对于集合的差集操作，分别解析两个集合并递归解析
                 parseSet(descSet.get("Set1"), result);
                 parseSet(descSet.get("Set2"), result);
             }
@@ -637,48 +759,79 @@ public class CheckUtil {
         }
     }
 
+
+    /**
+     * 解析目标对象，返回包含目标对象引用字符串和对应列映射的Map
+     *
+     * @param SetDesc   目标对象
+     * @param columnMap 列映射的Map
+     * @return 包含目标对象引用字符串和对应列映射的Map
+     * @throws Exception
+     */
     private static Map<String, Map<String, Boolean>> parseTarget(JSONObject SetDesc, Map<String, Boolean> columnMap) throws Exception {
         Map<String, Map<String, Boolean>> result = new ConcurrentHashMap<>();
+
+        // 如果SetDesc中包含"Source"字段
         if (SetDesc.containsKey("Source")) {
-            String Source = SetDesc.getString("Source");
-            if (Source.equals("ref")) {
+            String source = SetDesc.getString("Source");
+
+            // 如果Source为"ref"
+            if ("ref".equals(source)) {
                 String refString = (SetDesc.get("ref")).toString();
-                result.put(refString, new ConcurrentHashMap<String, Boolean>());
+                result.put(refString, new ConcurrentHashMap<>(16));
                 Map<String, Boolean> columnMapTmp = result.get(refString);
+
+                // 遍历columnMap并设置列映射
                 for (String tmp : columnMap.keySet()) {
                     columnMapTmp.put(tmp, true);
                 }
             }
-        } else if (SetDesc.containsKey("QueryType")) {
+        }
+        // 如果SetDesc中包含"QueryType"字段
+        else if (SetDesc.containsKey("QueryType")) {
             query(SetDesc, result);
+
+            // 遍历result并设置列映射
             for (String key : result.keySet()) {
                 Map<String, Boolean> columnMapTmp = result.get(key);
+
                 for (String keyInner : columnMap.keySet()) {
                     columnMapTmp.put(keyInner, true);
                 }
             }
-        } else if (SetDesc.containsKey("SetOperator")) {
+        }
+        // 如果SetDesc中包含"SetOperator"字段
+        else if (SetDesc.containsKey("SetOperator")) {
             String SetOperator = SetDesc.getString("SetOperator");
             JSONArray children = new JSONArray();
-            if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
+
+            // 根据SetOperator设置children
+            if ("add".equals(SetOperator) || "merge".equals(SetOperator) || "unite".equals(SetOperator)) {
                 JSONArray SetArray = (JSONArray) SetDesc.get("SetArray");
                 children.addAll(SetArray);
-            } else if (SetOperator.equals("sub")) {
+            } else if ("sub".equals(SetOperator)) {
                 Object Set1 = SetDesc.get("Set1");
                 Object Set2 = SetDesc.get("Set2");
                 children.add(Set1);
                 children.add(Set2);
             }
+
+            // 遍历children
             for (Object child : children) {
                 if (child instanceof JSONObject) {
                     JSONObject TargetInner = (JSONObject) child;
+
+                    // 递归调用parseTarget方法
                     Map<String, Map<String, Boolean>> resultInner = parseTarget(TargetInner, columnMap);
+
+                    // 遍历resultInner并设置列映射
                     for (String refString : resultInner.keySet()) {
                         if (!result.containsKey(refString)) {
                             result.put(refString, new ConcurrentHashMap<>());
                         }
                         Map<String, Boolean> columnMapTmp = result.get(refString);
                         Map<String, Boolean> columnMapInner = resultInner.get(refString);
+
                         for (String column : columnMapInner.keySet()) {
                             columnMapTmp.put(column, true);
                         }
@@ -686,6 +839,8 @@ public class CheckUtil {
                 }
             }
         }
+
         return result;
     }
+
 }

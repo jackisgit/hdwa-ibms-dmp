@@ -21,18 +21,27 @@ public class FastJsonUtil {
         return toStringInner(value, false);
     }
 
-    private static String toStringInner(Object value, boolean has_enter) {
+    /**
+     * 将对象转换为字符串形式的方法
+     *
+     * @param value    要转换的对象
+     * @param hasEnter 是否在每个嵌套对象的字符串中添加换行符
+     * @return 转换后的字符串
+     */
+    private static String toStringInner(Object value, boolean hasEnter) {
         if (value == null) {
             return "null";
         }
 
         if (value instanceof String) {
+            // 如果对象是字符串类型
             StringBuffer sb = new StringBuffer();
             escape((String) value, sb);
             return "\"" + sb + "\"";
         }
 
         if (value instanceof Double) {
+            // 如果对象是双精度浮点类型
             if (((Double) value).isInfinite() || ((Double) value).isNaN()) {
                 return "null";
             } else {
@@ -41,6 +50,7 @@ public class FastJsonUtil {
         }
 
         if (value instanceof Float) {
+            // 如果对象是单精度浮点类型
             if (((Float) value).isInfinite() || ((Float) value).isNaN()) {
                 return "null";
             } else {
@@ -49,57 +59,62 @@ public class FastJsonUtil {
         }
 
         if (value instanceof Number) {
+            // 如果对象是数字类型
             return value.toString();
         }
 
         if (value instanceof Boolean) {
+            // 如果对象是布尔类型
             return value.toString();
         }
 
         if (value instanceof JSONObject) {
-            JSONObject valueJSON = (JSONObject) value;
+            // 如果对象是JSON对象类型
+            JSONObject valueJson = (JSONObject) value;
             StringBuffer sb = new StringBuffer();
             boolean first = true;
 
             sb.append('{');
-            for (String key : valueJSON.keySet()) {
+            for (String key : valueJson.keySet()) {
                 if (first) {
                     first = false;
                 } else {
                     sb.append(',');
                 }
 
-                if (has_enter) {
+                if (hasEnter) {
                     sb.append("\r\n\t");
                 }
 
                 sb.append('\"');
                 escape(key, sb);
                 sb.append('\"').append(':');
-                String valueString = toStringInner(valueJSON.get(key), has_enter);
+                String valueString = toStringInner(valueJson.get(key), hasEnter);
                 sb.append(valueString.replaceAll("\r\n", "\r\n\t"));
             }
-            if (has_enter) {
+
+            if (hasEnter) {
                 sb.append("\r\n");
             }
+
             sb.append('}');
             return sb.toString();
         }
 
         if (value instanceof JSONArray) {
-            JSONArray valueJSON = (JSONArray) value;
+            JSONArray valueJson = (JSONArray) value;
             boolean first = true;
             StringBuilder sb = new StringBuilder();
 
             sb.append('[');
-            for (Object o : valueJSON) {
+            for (Object o : valueJson) {
                 if (first) {
                     first = false;
                 } else {
                     sb.append(',');
                 }
 
-                if (has_enter) {
+                if (hasEnter) {
                     sb.append("\r\n\t");
                 }
 
@@ -107,20 +122,28 @@ public class FastJsonUtil {
                     sb.append("null");
                     continue;
                 }
-                String valueString = toStringInner(o, has_enter);
+                String valueString = toStringInner(o, hasEnter);
                 sb.append(valueString.replaceAll("\r\n", "\r\n\t"));
             }
-            if (has_enter) {
+
+            if (hasEnter) {
                 sb.append("\r\n");
             }
+
             sb.append(']');
             return sb.toString();
-
         }
 
         return value.toString();
     }
 
+
+    /**
+     * 对字符串进行转义，并将转义后的字符串存入指定的StringBuffer中
+     *
+     * @param s  需要转义的字符串
+     * @param sb 存放转义后字符串的StringBuffer
+     */
     public static void escape(String s, StringBuffer sb) {
         for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
@@ -164,48 +187,88 @@ public class FastJsonUtil {
         }
     }
 
-    public static void Set_JavaObject(JSONObject json, Object entity) throws Exception {
+
+    /**
+     * 设置Java对象的属性值
+     *
+     * @param json   JSON对象
+     * @param entity Java对象
+     * @throws Exception
+     */
+    public static void setJavaObject(JSONObject json, Object entity) throws Exception {
+        // 获取对象的类
         Class<?> targetClass = entity.getClass();
 
+        // 如果JSON对象为空，则直接返回
         if (json == null) {
             return;
         }
 
+        // 获取对象的所有方法
         Method[] targetMethodArray = targetClass.getMethods();
+
+        // 遍历对象的方法
         for (Method method : targetMethodArray) {
+            // 获取方法的修饰符、名称
             int modifiers = method.getModifiers();
             String methodName = method.getName();
+
+            // 判断方法是否为设置方法，即是否有public修饰且以set开头
             if (modifiers == 1 && methodName.startsWith("set")) {
+                // 获取方法的参数类型
                 Class<?>[] parameterTypes = method.getParameterTypes();
+
+                // 如果方法只有一个参数
                 if (parameterTypes.length == 1) {
                     // 自适应大小写
                     {
+                        // 获取属性名
                         String fieldName = methodName.substring(3);
                         fieldName = fieldName.substring(0, 1).toLowerCase() + fieldName.substring(1);
-                        Class<?> paramClass = parameterTypes[0];
-                        if (json.containsKey(fieldName)) {
-                            Object sourceFieldValue = json.get(fieldName);
-                            Object targetFieldValue = To_JavaObject(sourceFieldValue, paramClass);
 
+                        // 获取参数类
+                        Class<?> paramClass = parameterTypes[0];
+
+                        // 如果JSON对象中包含该属性
+                        if (json.containsKey(fieldName)) {
+                            // 获取属性值
+                            Object sourceFieldValue = json.get(fieldName);
+                            // 将JSON对象转换为Java对象
+                            Object targetFieldValue = toJavaObject(sourceFieldValue, paramClass);
+
+                            // 调用方法设置属性值
                             method.invoke(entity, targetFieldValue);
                         }
                     }
-                    {
-                        String fieldName = methodName.substring(3);
-                        Class<?> paramClass = parameterTypes[0];
-                        if (json.containsKey(fieldName)) {
-                            Object sourceFieldValue = json.get(fieldName);
-                            Object targetFieldValue = To_JavaObject(sourceFieldValue, paramClass);
 
-                            method.invoke(entity, targetFieldValue);
-                        }
+                    // 再次获取属性名和参数类，用于其他情况
+                    String fieldName = methodName.substring(3);
+                    Class<?> paramClass = parameterTypes[0];
+
+                    // 如果JSON对象中包含该属性
+                    if (json.containsKey(fieldName)) {
+                        // 获取属性值
+                        Object sourceFieldValue = json.get(fieldName);
+                        // 将JSON对象转换为Java对象
+                        Object targetFieldValue = toJavaObject(sourceFieldValue, paramClass);
+
+                        // 调用方法设置属性值
+                        method.invoke(entity, targetFieldValue);
                     }
                 }
             }
         }
     }
 
-    public static Object To_JavaObject(Object json, Class<?> entityClass) throws Exception {
+    /**
+     * 将JSON对象转换为Java对象
+     *
+     * @param json        JSON对象
+     * @param entityClass Java对象类名
+     * @return 转换后的Java对象
+     * @throws Exception 转换异常
+     */
+    public static Object toJavaObject(Object json, Class<?> entityClass) throws Exception {
         if (json == null) {
             return null;
         }
@@ -221,7 +284,7 @@ public class FastJsonUtil {
             for (int i = 0; i < sourceLength; i++) {
                 Object sourceObject = sourceEntity.get(i);
 
-                Object targetObject = To_JavaObject(sourceObject, targetComponentType);
+                Object targetObject = toJavaObject(sourceObject, targetComponentType);
                 Array.set(targetObjectArray, i, targetObject);
             }
 
@@ -244,7 +307,7 @@ public class FastJsonUtil {
                             Class<?> paramClass = parameterTypes[0];
                             if (sourceEntity.containsKey(fieldName)) {
                                 Object sourceFieldValue = sourceEntity.get(fieldName);
-                                Object targetFieldValue = To_JavaObject(sourceFieldValue, paramClass);
+                                Object targetFieldValue = toJavaObject(sourceFieldValue, paramClass);
 
                                 method.invoke(targetObject, targetFieldValue);
                             }
@@ -254,7 +317,7 @@ public class FastJsonUtil {
                             Class<?> paramClass = parameterTypes[0];
                             if (sourceEntity.containsKey(fieldName)) {
                                 Object sourceFieldValue = sourceEntity.get(fieldName);
-                                Object targetFieldValue = To_JavaObject(sourceFieldValue, paramClass);
+                                Object targetFieldValue = toJavaObject(sourceFieldValue, paramClass);
 
                                 method.invoke(targetObject, targetFieldValue);
                             }
@@ -264,24 +327,24 @@ public class FastJsonUtil {
             }
 
             return targetObject;
-        } else if (json instanceof String && targetClassName.equals("java.lang.String")) {
-            return (String) json;
-        } else if (json instanceof String && targetClassName.equals("java.util.Date")) {
+        } else if (json instanceof String && "java.lang.String".equals(targetClassName)) {
+            return json;
+        } else if (json instanceof String && "java.util.Date".equals(targetClassName)) {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
             return sdf.parse((String) json);
-        } else if ("java.lang.Long".equals(targetClassName) || targetClassName.equals("long")) {
+        } else if ("java.lang.Long".equals(targetClassName) || "long".equals(targetClassName)) {
             if (json instanceof String) {
                 return Long.parseLong((String) json);
             } else if (json instanceof Integer) {
                 return ((Integer) json).longValue();
             } else if (json instanceof Long) {
-                return (Long) json;
+                return json;
             } else if (json instanceof BigInteger) {
                 return ((BigInteger) json).longValue();
             } else {
                 return null;
             }
-        } else if ("java.lang.Double".equals(targetClassName) || targetClassName.equals("double")) {
+        } else if ("java.lang.Double".equals(targetClassName) || "double".equals(targetClassName)) {
             if (json instanceof String) {
                 return Double.parseDouble((String) json);
             } else if (json instanceof Integer) {
@@ -293,7 +356,7 @@ public class FastJsonUtil {
             } else if (json instanceof Float) {
                 return ((Float) json).doubleValue();
             } else if (json instanceof Double) {
-                return (Double) json;
+                return json;
             } else if (json instanceof BigDecimal) {
                 return ((BigDecimal) json).doubleValue();
             } else {
@@ -303,7 +366,7 @@ public class FastJsonUtil {
             if (json instanceof String) {
                 return "true".equalsIgnoreCase((String) json);
             } else if (json instanceof Boolean) {
-                return (Boolean) json;
+                return json;
             } else {
                 return null;
             }
@@ -312,20 +375,32 @@ public class FastJsonUtil {
         }
     }
 
-    public static Object Clone_JSON(Object source) {
+    /**
+     * 复制JSON对象
+     *
+     * @param source JSON对象
+     * @return 复制后的JSON对象
+     */
+    public static Object cloneJson(Object source) {
+        // 判断source是否为JSONObject类型
         if (source instanceof JSONObject) {
             JSONObject result = new JSONObject();
-            JSONObject sourceJSON = (JSONObject) source;
-            for (String key : sourceJSON.keySet()) {
-                Object value = sourceJSON.get(key);
-                result.put(key, Clone_JSON(value));
+            JSONObject sourceJson = (JSONObject) source;
+            // 遍历sourceJson中的所有键值对
+            for (String key : sourceJson.keySet()) {
+                // 获取当前键值对的值
+                Object value = sourceJson.get(key);
+                // 递归调用cloneJson方法复制值，并将结果放入result中
+                result.put(key, cloneJson(value));
             }
             return result;
         } else if (source instanceof JSONArray) {
             JSONArray result = new JSONArray();
-            JSONArray sourceJSON = (JSONArray) source;
-            for (Object o : sourceJSON) {
-                result.add(Clone_JSON(o));
+            JSONArray sourceJson = (JSONArray) source;
+            // 遍历sourceJson中的所有元素
+            for (Object o : sourceJson) {
+                // 递归调用cloneJson方法复制元素，并将结果添加到result中
+                result.add(cloneJson(o));
             }
             return result;
         } else if (source instanceof String) {
@@ -340,4 +415,5 @@ public class FastJsonUtil {
 
         return null;
     }
+
 }
