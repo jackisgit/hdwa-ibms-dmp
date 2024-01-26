@@ -155,6 +155,11 @@ public class ObjectDataService {
                         }
                     }
                 }
+            }else{
+              for (Object o : floorArray) {
+                        JSONObject floor = (JSONObject) o;
+                            floor.put(BaseDecConstant.SN, floor.getIntValue(BaseDecConstant.SN_MINI));
+                    }
             }
 
             //设备的排序处理
