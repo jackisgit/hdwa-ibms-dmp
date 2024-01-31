@@ -55,7 +55,7 @@ public class FunctionUtil {
      * @return 计算后的值对象
      */
     public static ValueObject compute(String function, ValueObject a) {
-        if (a.is_null()) {
+        if (a.isNull()) {
             return new ValueObject(null);
         }
 
@@ -86,7 +86,7 @@ public class FunctionUtil {
      * @return 计算结果的值对象
      */
     public static ValueObject compute(String function, ValueObject a, ValueObject b) {
-        if (a.is_null() || b.is_null()) {
+        if (a.isNull() || b.isNull()) {
             return new ValueObject(null);
         }
 

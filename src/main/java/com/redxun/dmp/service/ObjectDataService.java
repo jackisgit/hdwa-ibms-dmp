@@ -138,11 +138,10 @@ public class ObjectDataService {
                 return false;
             }
 
-            //建筑和楼层的排序处理
+            // //单建筑和多建筑和楼层的排序处理
             if (buildingArray.size() > 1) {
                 //按localId 排序
                 buildingArray = BaseApiUtil.jsonArraySort(buildingArray, BaseDecConstant.LOCAL_ID);
-
                 for (int i = 0; i < buildingArray.size(); i++) {
                     //给建筑排序
                     JSONObject building = (JSONObject) buildingArray.get(i);
@@ -156,11 +155,11 @@ public class ObjectDataService {
                         }
                     }
                 }
-            }else{
-              for (Object o : floorArray) {
-                        JSONObject floor = (JSONObject) o;
-                            floor.put(BaseDecConstant.SN, floor.getIntValue(BaseDecConstant.SN_MINI));
-                    }
+            } else {
+                for (Object o : floorArray) {
+                    JSONObject floor = (JSONObject) o;
+                    floor.put(BaseDecConstant.SN, floor.getIntValue(BaseDecConstant.SN_MINI));
+                }
             }
 
             //设备的排序处理
