@@ -23,23 +23,20 @@ public class QueryAssist {
     }
 
     /**
-     * 合并指定的QueryAssist对象的行因子和列因子。
+     * 合并两个QueryAssist对象
      *
      * @param queryAssistInner 要合并的QueryAssist对象
      */
     public void merge(QueryAssist queryAssistInner) {
-        // 合并行因子
+        // 合并queryAssistInner的rowFactor到当前对象的rowFactor中
         this.rowFactor.merge(queryAssistInner.rowFactor);
-
-        // 遍历指定的QueryAssist对象的列因子Map
+        // 遍历queryAssistInner的colFactorMap，并将其key加入到当前对象的colFactorMap中
         for (String key : queryAssistInner.colFactorMap.keySet()) {
-            // 获取指定Key的列因子
+            // 从queryAssistInner的colFactorMap中获取InfluenceFactor对象
             InfluenceFactor influenceFactor = queryAssistInner.colFactorMap.get(key);
-
-            // 在当前对象的列因子Map中，如果不存在以指定Key为key的元素，则插入一个新的InfluenceFactor对象
+            // 如果当前colFactorMap中不存在该key，则创建一个新的InfluenceFactor对象
             this.colFactorMap.putIfAbsent(key, new InfluenceFactor());
-
-            // 合并列因子
+            // 将influenceFactor合并到当前对象的colFactorMap中
             this.colFactorMap.get(key).merge(influenceFactor);
         }
     }

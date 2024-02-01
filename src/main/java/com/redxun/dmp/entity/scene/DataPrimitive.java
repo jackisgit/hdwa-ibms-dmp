@@ -13,14 +13,4 @@ public class DataPrimitive {
     public String toString() {
         return value.toString();
     }
-
-    @Override
-    public int hashCode() {
-        return super.hashCode();
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
-    }
 }

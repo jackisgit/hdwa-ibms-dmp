@@ -89,7 +89,7 @@ public class ObjectDataService {
             JSONArray systemArray = new JSONArray();
 
             //JSONObject jsonObject1= OkHttpClientUtil.httpGet("http://10.199.208.69:32050/construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj2102110210","Bearer 041fea68-1e5a-47d3-8f11-15b0467f12b9");
-            //JSONObject jsonObject1= OkHttpClientUtil.httpGet("https://wzt.wanda.cn/api/api-construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj2102110210","Bearer 3dff1bf2-3aee-4caa-a57c-5124360afc451");
+            //JSONObject jsonObject1 = OkHttpClientUtil.httpGet("https://wzt.wanda.cn/api/api-construction-jidian/constructionJidian/core/basicObject/listObjectByProjectId?projectId=Pj3505030030", "Bearer 9e990ed4-fdc7-4ced-a040-acbe948a7b13");
             //JSONArray objectArray = JSONArray.parseArray(JSON.toJSONString(jsonObject1.getJSONArray("data")));
 
             //添加属性
@@ -134,14 +134,14 @@ public class ObjectDataService {
 
             if (projectArray.size() == 0 || systemArray.size() == 0 || buildingArray.size() == 0 || floorArray.size() == 0) {
                 log.error(param.getProjectId() + "================基础数据缺失，本次同步程序不执行===============");
+                log.error("***project：" + projectArray.size() + "---system：" + systemArray.size() + "---building：" + buildingArray.size() + "---floor：" + floorArray.size());
                 return false;
             }
 
-            //建筑和楼层的排序处理
+            // //单建筑和多建筑和楼层的排序处理
             if (buildingArray.size() > 1) {
                 //按localId 排序
                 buildingArray = BaseApiUtil.jsonArraySort(buildingArray, BaseDecConstant.LOCAL_ID);
-
                 for (int i = 0; i < buildingArray.size(); i++) {
                     //给建筑排序
                     JSONObject building = (JSONObject) buildingArray.get(i);
@@ -155,11 +155,11 @@ public class ObjectDataService {
                         }
                     }
                 }
-            }else{
-              for (Object o : floorArray) {
-                        JSONObject floor = (JSONObject) o;
-                            floor.put(BaseDecConstant.SN, floor.getIntValue(BaseDecConstant.SN_MINI));
-                    }
+            } else {
+                for (Object o : floorArray) {
+                    JSONObject floor = (JSONObject) o;
+                    floor.put(BaseDecConstant.SN, floor.getIntValue(BaseDecConstant.SN_MINI));
+                }
             }
 
             //设备的排序处理
@@ -170,6 +170,10 @@ public class ObjectDataService {
                 if (objType.equals(BaseDecConstant.EQUIPMENT)) {
                     //取出楼层排序字段SN
                     JSONArray any = floorArray.stream().filter(o1 -> jsonObject.getString(BaseDecConstant.FLOOR_ID).equals(((JSONObject) o1).getString(BaseDecConstant.ID))).collect(Collectors.toCollection(JSONArray::new));
+                    if (any.size() < 1) {
+                        log.warn("***该设备楼层匹配失败，id：" + jsonObject.getString(BaseDecConstant.ID) + "，floorId：" + jsonObject.getString(BaseDecConstant.FLOOR_ID));
+                        continue;
+                    }
                     String[] s = jsonObject.getString(BaseDecConstant.LOCAL_ID).split("-");
                     jsonObject.put(BaseDecConstant.sort + "1", ((JSONObject) any.get(0)).getIntValue(BaseDecConstant.SN));
                     try {

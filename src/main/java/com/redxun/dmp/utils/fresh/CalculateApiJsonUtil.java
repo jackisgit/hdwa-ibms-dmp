@@ -324,12 +324,12 @@ public class CalculateApiJsonUtil {
         if (queryAssist.rowChangeNeed) {
             sv.rowFactor = queryAssist.rowFactor;
             sv.colFactorMap = queryAssist.colFactorMap;
-            repositoryBase.dependency.add_compute(sv);
+            repositoryBase.dependency.addCompute(sv);
         }
         if (dataProperty.propertyValueSchema.equals(BaseDecConstant.JSONOBJECT)) {
             if (sv.valueObject != null) {
                 DataObject sod = sv.valueObject;
-                repositoryBase.dependency.membership_delete(sod);
+                repositoryBase.dependency.membershipDelete(sod);
             }
 
             DataObject queryResultObject = null;
@@ -349,7 +349,7 @@ public class CalculateApiJsonUtil {
                 if (fatherReturnColumnMap.size() > 0) {
                     sod.fatherReturnColumnMap = fatherReturnColumnMap;
                 }
-                repositoryBase.dependency.membership_add(arrayItemTmp, sod);
+                repositoryBase.dependency.membershipAdd(arrayItemTmp, sod);
                 sv.valueObject = sod;
             } else {
                 sv.valueObject = null;
@@ -368,7 +368,7 @@ public class CalculateApiJsonUtil {
             if (sv.valueArray != null && !sv.valueArray.isSingleValueSet && sv.valueArray.set != null) {
                 for (int i = 0; i < sv.valueArray.set.size(); i++) {
                     DataObject sod = sv.valueArray.set.get(i);
-                    repositoryBase.dependency.membership_delete(sod);
+                    repositoryBase.dependency.membershipDelete(sod);
                 }
             }
 
@@ -405,7 +405,7 @@ public class CalculateApiJsonUtil {
                         if (fatherReturnColumnMap.size() > 0) {
                             sod.fatherReturnColumnMap = fatherReturnColumnMap;
                         }
-                        repositoryBase.dependency.membership_add(arrayItemTmp, sod);
+                        repositoryBase.dependency.membershipAdd(arrayItemTmp, sod);
                         boolean existKey = false;
                         for (String keyName : AttributeFilteringUtil.keyProperty) {
                             if (sod.containsKey(keyName)) {

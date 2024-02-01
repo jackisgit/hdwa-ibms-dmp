@@ -20,12 +20,12 @@ public class PathUtil {
     /**
      * 属性路径
      *
-     * @param Repository
+     * @param repository
      * @param spInner
      * @return
      * @throws ItemException
      */
-    public static String getPropertyPath(RepositoryBase Repository, Object spInner) throws ItemException {
+    public static String getPropertyPath(RepositoryBase repository, Object spInner) throws ItemException {
         if (spInner == null) {
             return null;
         }
@@ -41,24 +41,24 @@ public class PathUtil {
             Integer soIndex = null;
             if (parentData instanceof DataProperty) {
                 DataProperty tmpProperty = (DataProperty) parentData;
-                if (Repository.attachproperty2host.containsKey(tmpProperty)) {
-                    parentData = Repository.attachproperty2host.get(tmpProperty);
-                } else if (Repository.property2customobject.containsKey(tmpProperty)) {
-                    parentData = Repository.customobject2host.get(Repository.property2customobject.get(tmpProperty));
-                } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
-                    parentData = Repository.property2staticobject.get(tmpProperty);
+                if (repository.attachproperty2host.containsKey(tmpProperty)) {
+                    parentData = repository.attachproperty2host.get(tmpProperty);
+                } else if (repository.property2customobject.containsKey(tmpProperty)) {
+                    parentData = repository.customobject2host.get(repository.property2customobject.get(tmpProperty));
+                } else if (repository.property2staticobject.containsKey(tmpProperty)) {
+                    parentData = repository.property2staticobject.get(tmpProperty);
                 } else {
-                    throw new ItemException(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
+                    throw new ItemException(PathUtil.getPropertyPath(repository, spInner), "getPropertyPath error", null);
                 }
             } else if (parentData instanceof DataObjectBase) {
                 DataObjectBase tmpObject = (DataObjectBase) parentData;
-                if (Repository.staticobject2host.containsKey(tmpObject)) {
-                    parentData = Repository.staticobject2host.get(tmpObject);
-                    soIndex = Repository.staticobject2index.get(tmpObject);
-                } else if (parentData == Repository.dataObjectBase) {
+                if (repository.staticobject2host.containsKey(tmpObject)) {
+                    parentData = repository.staticobject2host.get(tmpObject);
+                    soIndex = repository.staticobject2index.get(tmpObject);
+                } else if (parentData == repository.dataObjectBase) {
                     break;
                 } else {
-                    throw new ItemException(PathUtil.getPropertyPath(Repository, spInner), "getPropertyPath error", null);
+                    throw new ItemException(PathUtil.getPropertyPath(repository, spInner), "getPropertyPath error", null);
                 }
             }
             tmpIndexList.add(soIndex);
