@@ -859,7 +859,7 @@ public class QueryUtil {
         } else if (splits[0].equals("base_value")) {
             change = true;
             index_split = 2;
-            svInner = Repository.base_value.get(splits[1]);
+            svInner = Repository.baseValue.get(splits[1]);
         } else {
             if (Repository.objectData.hasColChange(splits[0])) {
                 change = true;

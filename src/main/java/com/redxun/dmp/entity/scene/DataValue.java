@@ -44,8 +44,8 @@ public class DataValue {
         if (this.relProperty != null) {
             if (this.relProperty.propertyValueType.equals("query") || this.relProperty.propertyValueType.equals("static")
                     || this.relProperty.propertyValueType.equals("deamon")) {
-                if (repository.property2SDV_enable) {
-                    List<DataValue> sdvList = repository.property2SDV.get(this.relProperty);
+                if (repository.property2SdvEnable) {
+                    List<DataValue> sdvList = repository.property2Sdv.get(this.relProperty);
                     sdvList.add(this);
                 }
             }

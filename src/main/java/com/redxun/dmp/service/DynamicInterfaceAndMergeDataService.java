@@ -97,13 +97,13 @@ public class DynamicInterfaceAndMergeDataService {
         long startTime = System.currentTimeMillis();
         log.warn(repository.projectId + "*****开始-解析计算对象和属性****");
         try {
-            repository.property2SDV_enable = true;
-            repository.property2SDV.clear();
+            repository.property2SdvEnable = true;
+            repository.property2Sdv.clear();
             AnalysisApiJsonUtil.analysisMain(repository);
             List<List<DataProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
             CalculateApiJsonUtil.calculateAll(repository, propertyList);
-            repository.property2SDV_enable = false;
-            repository.property2SDV.clear();
+            repository.property2SdvEnable = false;
+            repository.property2Sdv.clear();
             //analysisInfo(repository);
             log.warn(repository.projectId + "*****结束-解析计算对象和属性****用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return true;
@@ -152,7 +152,7 @@ public class DynamicInterfaceAndMergeDataService {
                     detailSec.setQuerySql(BaseApiUtil.jsonObjectToString(detailSql));
                 }
             }
-            repository.sceneJSON = jsonObject;
+            repository.sceneJson = jsonObject;
             repository.dataObjectBase = baseObjectSec;
             log.warn(repository.projectId + "*****结束-解析config.json-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return true;
