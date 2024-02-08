@@ -81,6 +81,11 @@ public class BaseDecConstant {
      */
     public static final String LOCAL_ID = "localId";
 
+    /**
+     * localName string
+     */
+    public static final String LOCAL_NAME = "localName";
+
 
     /**
      * wdCode string
