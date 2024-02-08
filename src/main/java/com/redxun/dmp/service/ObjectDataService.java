@@ -399,13 +399,12 @@ public class ObjectDataService {
                 String localName = map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString();
                 // 判断本地名称是否包含指定的名称
                 if (localName.contains(param.getLocalName())) {
-                    //JSONObject jsonObject1 = new JSONObject();
-                    //jsonObject1.put(BaseDecConstant.ID, map.get(BaseDecConstant.ID).valuePrim.value.toString());
-                    //jsonObject1.put(BaseDecConstant.LOCAL_ID, map.get(BaseDecConstant.LOCAL_ID).valuePrim.value.toString());
-                    //jsonObject1.put(BaseDecConstant.LOCAL_NAME, map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString());
+                    JSONObject jsonObject1 = new JSONObject();
+                    jsonObject1.put(BaseDecConstant.ID, map.get(BaseDecConstant.ID).valuePrim.value.toString());
+                    jsonObject1.put(BaseDecConstant.LOCAL_ID, map.get(BaseDecConstant.LOCAL_ID).valuePrim.value.toString());
+                    jsonObject1.put(BaseDecConstant.LOCAL_NAME, map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString());
                     //jsonObject1.put(BaseDecConstant.CLASS_CODE, map.get(BaseDecConstant.CLASS_CODE).valuePrim.value.toString());
-                    // 添加设备ID到JSONArray
-                    jsonArray.add(map.get(BaseDecConstant.ID).valuePrim.value.toString());
+                    jsonArray.add(jsonObject1);
                 }
             });
         }

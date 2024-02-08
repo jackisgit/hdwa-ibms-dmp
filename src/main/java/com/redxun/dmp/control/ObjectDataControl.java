@@ -177,7 +177,7 @@ public class ObjectDataControl {
     }
 
     /**
-     * 根据名称（localName）模糊查询设备数据（当前只返回id字段）
+     * 根据名称（localName）模糊查询设备数据
      *
      * @param param 对象参数
      * @return 返回对象数据
