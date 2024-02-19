@@ -421,3 +421,133 @@ from handover_shift;
 #--------------------项目id表
 select *
 from org_project_wd;
+
+#--------------------照明自动下发控制查询
+
+# 公共工照明用到的一级逻辑编组
+SELECT *
+FROM logical_grouping
+where ibms_Class_Code = 'zhaominghuilu'
+  and ibms_Scene_Code = 'yjzm'
+  and parent_Id = '0'
+  and project_Id = 'Pj1101050001';
+
+# 公共工照明用到的二级逻辑编组，根据一级编组查询出二级编组
+SELECT *
+FROM logical_grouping
+where ibms_Class_Code = 'zhaominghuilu'
+  and ibms_Scene_Code = 'yjzm'
+  and parent_Id = '1613701823548428289'
+  and project_Id = 'Pj1101050001';
+
+# 跟据一级编组和模式id查出对应的日程
+SELECT *
+from plan_detail
+where logical_grouping_id = '1613701823548428289'
+  and model_id = '838990c822284af08e6625568cae16a1';
+
+#根据 二级编组 和 日程计划 查询使用的控制点位
+SELECT *
+from equip_plan_detail
+where plan_detail_id = '8fb123874811424a95e18cf40eae13f4'
+  and second_logical_id = '1613702047297769473';
+
+# 根据二级编组查询下属的设备
+SELECT *
+FROM logical_object
+where logical_grouping_id = '1613702047297769473';
+
+#结果查询
+select *
+from command_result
+where object_id in (SELECT object_id FROM logical_object where logical_grouping_id = '1613702047297769473')
+  and project_Id = 'Pj1101050001'
+  and (
+    update_time between '2023-01-13 00:00:00' and '2023-01-13 23:59:59')
+  and ibms_scene_code = 'yjzm';
+
+#查询日历绑定模式
+select *
+from calendar_model
+where model_id = '838990c822284af08e6625568cae16a1'
+  and project_Id = 'Pj1101050001'
+  and valid = 1
+  and date = '20230113';
+
+#--------------------根据模式和模式名称查询下发的计划和设备
+#根据模式id查询场景名称列表，去除重复的
+select DISTINCT name
+from plan_detail
+where model_id = '3523e21e1bf84c85a9772e5be18e0774'
+  and project_id = 'Pj1101050001'
+  and valid = 1
+  and ibms_scene_code = 'ggzm'
+  and ibms_class_code = 'zhaominghuilu';
+# 模式
+select *
+from model
+where project_id = 'Pj1101050001'
+  and id = '3523e21e1bf84c85a9772e5be18e0774';
+# 公共工照明用到的一级逻辑编组
+SELECT *
+FROM logical_grouping
+where ibms_Class_Code = 'zhaominghuilu'
+  and ibms_Scene_Code = 'ggzm'
+  and parent_Id = '0'
+  and project_Id = 'Pj1101050001';
+# 公共工照明用到的二级逻辑编组，根据一级编组查询出二级编组
+SELECT *
+FROM logical_grouping
+where ibms_Class_Code = 'zhaominghuilu'
+  and ibms_Scene_Code = 'ggzm'
+  and parent_Id = '1582330337768247297'
+  and project_Id = 'Pj1101050001';
+# 跟据一级编组和日程名称查出对应的日程，日程名称是前端选择的，一级编组需要遍历
+SELECT *
+from plan_detail
+where logical_grouping_id = '1582330337768247297'
+  and name = '营业前准备';
+#根据 二级编组 和 日程计划 查询使用的控制点位
+SELECT *
+from equip_plan_detail
+where plan_detail_id = '74c793d962a043efa1a3ef03c984bd5d'
+  and second_logical_id = '1585256185823498241';
+# 根据二级编组查询下属的设备
+SELECT *
+FROM logical_object
+where logical_grouping_id = '1585256185823498241';
+
+select *
+from general_dictionary;
+
+select *
+from xjwbwot_data;
+
+select *
+from rwd_system_diagram
+where project_id = 'Pj4419001220';
+
+
+select *
+from group_project_rel;
+
+select *
+from rwd_object_wd_pj1101050001
+where obj_type != 'equipment'
+  and valid = 1;
+
+select *
+from rwd_object_wd_pj1101050001
+where obj_type != 'equipment'
+  and valid = 1;
+
+select *
+from alarm_record
+where project_id = 'Pj1101050001';
+
+
+#update rwd_object_wd_Pj3506811020 set infos=json_set(infos,'$.cameraType','3')    where class_code='SPVSCM' and  infos->'$.cameraType'='半球机';
+#update rwd_object_wd_Pj3506811020 set infos=json_set(infos,'$.cameraType','2')    where class_code='SPVSCM' and  infos->'$.cameraType'='球机';
+#update rwd_object_wd_Pj3506811020 set infos=json_set(infos,'$.cameraType','1')    where class_code='SPVSCM' and  infos->'$.cameraType'='枪机';
+# select id from equipment where project_id='Pj3503020030' and class_code='SELTCC' and infos::json->>'lightLocate'='标识'
+# update rwd_object_wd_Pj3503020030 set infos=json_set(infos,'$.lightLocate','1')   where id in ()
