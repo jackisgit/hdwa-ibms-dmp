@@ -146,6 +146,11 @@ public class BaseDecConstant {
      */
     public static final String FLOOR_ID = "floorId";
 
+    /**
+     * businessUnit
+     */
+    public static final String BUSINESS_UNIT = "businessUnit";
+
 
     /**
      * SN

@@ -204,6 +204,11 @@ public class ObjectDataService {
                 if (newJsonArray.size() < 1) {
                     continue;
                 }
+                //添加场景类型属性
+                newJsonArray.forEach(item -> {
+                    ((JSONObject) item).put(BaseDecConstant.BUSINESS_UNIT, temp.get(BaseDecConstant.BUSINESS_UNIT));
+                });
+
                 classToObjectMap.put(code, newJsonArray);
             }
             //检查最终数据，如果没有 项目 系统 楼层 这些类型 就终止
