@@ -1,11 +1,16 @@
-// $ANTLR 3.1 AdvancedExpression.g 2021-07-30 15:32:47
-
 package com.redxun.dmp.entity.expression;
 
 
 import org.antlr.runtime.*;
 import org.antlr.runtime.tree.*;
 
+
+/**
+ * 高级表达式
+ *
+ * @author abao
+ * @since 2023/8/4
+ */
 public class AdvancedExpressionParser extends Parser {
     public static final String[] tokenNames = new String[]{
             "<invalid>", "<EOR>", "<DOWN>", "<UP>", "IFWRAPPER", "STRINGWRAPPER", "NEWLINE", "NULL", "DOUBLE", "INTEGER", "CONSTANT", "ID", "SUBSTRING", "TAILSTRING", "STRINGVALUE", "STRINGID", "F0", "F1", "F2", "WS", "'+'", "'-'", "'*'", "'/'", "'%'", "'('", "')'", "','", "'['", "']'", "'if'", "'{'", "'}'", "'elseif'", "'else'", "'||'", "'&&'", "'!'", "'=='", "'!='", "'<'", "'<='", "'>'", "'>='", "'contains'", "'match'"
