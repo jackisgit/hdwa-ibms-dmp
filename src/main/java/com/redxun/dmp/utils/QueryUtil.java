@@ -79,23 +79,24 @@ public class QueryUtil {
     public static Object query(RepositoryBase repository, DataValue sv, JSONObject sqlJson, QueryAssist queryAssist) throws Exception {
         if (sqlJson.get("QueryType") != null) {
             String queryType = (String) sqlJson.get("QueryType");
-            JSONObject criteriaObject = (JSONObject) sqlJson.get("Criteria");
+            JSONObject CriteriaObject = (JSONObject) sqlJson.get("Criteria");
             Object result;
             if ("expression".equals(queryType)) {
                 Map<String, Boolean> varDict;
                 Map<String, Boolean> varStringDict;
                 AdvancedExpressionWalker walker;
-                ReentrantLock lock;
+                ReentrantLock lock = null;
 
                 if (sv != null && sv.relProperty != null) {
                     varDict = repository.p2varDict.get(sv.relProperty);
                     varStringDict = repository.p2varStringDict.get(sv.relProperty);
                     {
-                        WalkerWrapper walkerWrapper = repository.p2walker1.get(sv.relProperty);
-                        walker = walkerWrapper.walker;
-                        lock = walkerWrapper.lock;
+                        WalkerWrapper WalkerWrapper = repository.p2walker1.get(sv.relProperty);
+                        walker = WalkerWrapper.walker;
+                        lock = WalkerWrapper.lock;
                     }
                 } else {
+                    // TODO: 2023/8/4 要修改
                     ANTLRInputStream input = new ANTLRInputStream(new ByteArrayInputStream((sqlJson.get("expression") + "$").getBytes()));
                     AdvancedExpressionLexer lexer = new AdvancedExpressionLexer(input);
                     CommonTokenStream tokens = new CommonTokenStream(lexer);
@@ -110,14 +111,14 @@ public class QueryUtil {
                     scanner.prog();
                     {
                         for (String var : scanner.varDict.keySet()) {
-                            if (!criteriaObject.containsKey(var)) {
+                            if (!CriteriaObject.containsKey(var)) {
                                 throw new Exception("var: " + var + " not exist in Criteria");
                             }
                         }
                     }
                     {
                         for (String varString : scanner.varStringDict.keySet()) {
-                            if (!criteriaObject.containsKey(varString)) {
+                            if (!CriteriaObject.containsKey(varString)) {
                                 throw new Exception("varString: " + varString + " not exist in Criteria");
                             }
                         }
@@ -134,7 +135,7 @@ public class QueryUtil {
                     walker.reset();
                     DataPrimitive SceneValuePrimitive = new DataPrimitive();
                     result = SceneValuePrimitive;
-                    ConditionBase criteria = parseCriteria(repository, sv, criteriaObject, queryAssist, new ConcurrentHashMap<>(16));
+                    ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
                     Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                     for (String var : varDict.keySet()) {
                         Match.MatchE me = (Match.MatchE) CriteriaDefault.column2MatchList.get(var).get(0);
@@ -169,6 +170,7 @@ public class QueryUtil {
                         if (me.value == null) {
                             walker.putString(var, null);
                         } else {
+                            // 交付数据信息点可能是JSONObject或者JSONArray，expression用到的地方使用contains
                             if (me.value instanceof String) {
                                 walker.putString(var, (String) me.value);
                             } else if (me.value instanceof JSONObject) {
@@ -180,19 +182,19 @@ public class QueryUtil {
                             }
                         }
                     }
-                    ValueObject prosResult = walker.prog();
-                    SceneValuePrimitive.value = prosResult.value();
+                    ValueObject prog_result = walker.prog();
+                    SceneValuePrimitive.value = prog_result.value();
                 } finally {
                     lock.unlock();
                 }
             } else if ("quote".equals(queryType)) {
-                ConditionBase criteria = parseCriteria(repository, sv, criteriaObject, queryAssist, new ConcurrentHashMap<>());
+                ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, queryAssist, new ConcurrentHashMap<String, Boolean>());
                 Condition.ConditionDefault CriteriaDefault = (Condition.ConditionDefault) criteria;
                 MatchBase MatchBase = CriteriaDefault.column2MatchList.get("quote").get(0);
                 if (sv != null && sv.relProperty != null && "JSONArray".equals(sv.relProperty.propertyValueSchema)) {
                     DataSet resultTmp = new DataSet(true);
                     result = resultTmp;
-                    resultTmp.singleValueSet = new CopyOnWriteArrayList<>();
+                    resultTmp.singleValueSet = new CopyOnWriteArrayList<DataValue>();
                     if (MatchBase instanceof Match.MatchIn) {
                         Match.MatchIn me = (Match.MatchIn) MatchBase;
                         if (me.change()) {
@@ -237,7 +239,7 @@ public class QueryUtil {
                 List<String> ReturnColumns = null;
                 if (sqlJson.get("ReturnColumns") != null) {
                     DataSet ReturnColumns_ori = parseSet(repository, sv, sqlJson.get("ReturnColumns"), new QueryAssist(), true);
-                    ReturnColumns = new CopyOnWriteArrayList<>();
+                    ReturnColumns = new CopyOnWriteArrayList<String>();
                     for (DataValue sdv : ReturnColumns_ori.singleValueSet) {
                         ReturnColumns.add((String) sdv.valuePrim.value);
                     }
@@ -359,7 +361,7 @@ public class QueryUtil {
                 QueryAssist QueryAssist2Criteria = new QueryAssist();
                 QueryAssist2Criteria.rowChangeNeed = QueryAssist_before.rowChangeNeed;
                 Map<String, Boolean> CriteriaColumns = new ConcurrentHashMap<>();
-                ConditionBase criteria = parseCriteria(repository, sv, criteriaObject, QueryAssist2Criteria, CriteriaColumns);
+                ConditionBase criteria = parseCriteria(repository, sv, CriteriaObject, QueryAssist2Criteria, CriteriaColumns);
 
                 // 构造备选集合
                 QueryAssist QueryAssist2Target = new QueryAssist();
@@ -541,8 +543,8 @@ public class QueryUtil {
         if (LogicOperator != null) {
             String LogicOperatorString = (LogicOperator).toString();
             if ("and".equals(LogicOperatorString) || "or".equals(LogicOperatorString)) {
-                JSONArray Criterias = (JSONArray) CriteriaObject.get("Criteria");
-                List<ConditionBase> criteriaList = new CopyOnWriteArrayList<>();
+                JSONArray Criterias = (JSONArray) CriteriaObject.get("Criterias");
+                List<ConditionBase> criteriaList = new CopyOnWriteArrayList<ConditionBase>();
                 for (Object o : Criterias) {
                     JSONObject CriteriaObjectInner = (JSONObject) o;
                     ConditionBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
@@ -571,7 +573,7 @@ public class QueryUtil {
             for (String itemKey : CriteriaObject.keySet()) {
                 CriteriaColumns.put(itemKey, true);
                 Object itemValue = CriteriaObject.get(itemKey);
-                List<MatchBase> matchList = new CopyOnWriteArrayList<MatchBase>();
+                List<MatchBase> matchList = new CopyOnWriteArrayList<>();
                 if (itemValue instanceof JSONObject) {
                     JSONObject valueInner = (JSONObject) itemValue;
                     if (valueInner.get("ref") != null) {
@@ -661,6 +663,7 @@ public class QueryUtil {
                                             matchList.add(MatchInner);
                                             break;
                                         }
+                                        default:
                                     }
                                     break;
                                 }
@@ -731,12 +734,15 @@ public class QueryUtil {
                                             queryAssist.rowFactor.merge(QueryAssistInner.rowFactor);
                                         }
                                         for (DataValue resultItem : resultArray.singleValueSet) {
-                                            if ((resultItem) == null || (resultItem).valuePrim == null
-                                                    || (resultItem).valuePrim.value == null) {
+                                            DataValue resultItemValue = (resultItem);
+                                            if (resultItemValue == null || resultItemValue.valuePrim == null
+                                                    || resultItemValue.valuePrim.value == null) {
                                                 valueSet.add(null);
                                             } else {
-                                                Object normalize_value = BaseApiUtil.primitiveNormalize((resultItem).valuePrim.value);
-                                                valueSet.add(normalize_value);
+                                                Object normalize_value = BaseApiUtil.primitiveNormalize(resultItemValue.valuePrim.value);
+                                                if (!valueSet.contains(normalize_value)) {
+                                                    valueSet.add(normalize_value);
+                                                }
                                             }
                                         }
                                         switch (itemKeyInner) {
@@ -798,7 +804,6 @@ public class QueryUtil {
                                     }
                                     break;
                                 }
-                                default:
                             }
                         }
                     }
@@ -1010,7 +1015,7 @@ public class QueryUtil {
                             }
                             break;
                     }
-                } else if ("sub".equals(SetOperator)) {
+                } else if (SetOperator.equals("sub")) {
                     DataSet Set1 = parseSet(Repository, sv, descSet.get("Set1"), QueryAssist, isSingleValueSet);
                     DataSet Set2 = parseSet(Repository, sv, descSet.get("Set2"), QueryAssist, isSingleValueSet);
 
@@ -1408,7 +1413,7 @@ public class QueryUtil {
         for (Object aggItemObject : agg_array) {
             JSONObject aggItem = (JSONObject) aggItemObject;
             String Function = (aggItem.get("Function")).toString();
-            if (!Function.equals("count")) {
+            if (!"count".equals(Function)) {
                 String Column = (aggItem.get("Column")).toString();
                 columnDic.put(Column, true);
             }
@@ -1470,7 +1475,7 @@ public class QueryUtil {
                     result.change = true;
                 } else {
                     String Function = (String) AggregationObject.get("Function");
-                    if (!Function.equals("count")) {
+                    if (!"count".equals(Function)) {
                         String Column = (String) AggregationObject.get("Column");
                         if (set.hasColChange(Column)) {
                             result.change = true;
@@ -1500,7 +1505,7 @@ public class QueryUtil {
                         JSONObject aggItem = (JSONObject) aggItemObject;
                         String Function = (aggItem.get("Function")).toString();
                         String Name = (aggItem.get("Name")).toString();
-                        if (!Function.equals("count")) {
+                        if (!"count".equals(Function)) {
                             String Column = (aggItem.get("Column")).toString();
                             if (set.hasColChange(Column)) {
                                 result.setColChange(Name);
@@ -1549,7 +1554,7 @@ public class QueryUtil {
                 for (Object aggItemObject : agg_array) {
                     JSONObject aggItem = (JSONObject) aggItemObject;
                     String Function = (aggItem.get("Function")).toString();
-                    if (!Function.equals("count")) {
+                    if (!"count".equals(Function)) {
                         String Column = (aggItem.get("Column")).toString();
                         String Name = (aggItem.get("Name")).toString();
                         if (set.hasColChange(Column)) {
@@ -1576,7 +1581,7 @@ public class QueryUtil {
                                                   Map<String, Map<String, List<DataPrimitive>>> agg_items, JSONObject agg_obj, String key) throws Exception {
         Object result = null;
         String Function = (agg_obj.get("Function")).toString();
-        if (Function.equals("count")) {
+        if ("count".equals(Function)) {
             if (!agg_count.containsKey(key)) {
                 result = 0;
             } else {
@@ -1618,7 +1623,7 @@ public class QueryUtil {
                     }
 
                     if (count_valid != 0) {
-                        if (Function.equals("sum")) {
+                        if ("sum".equals(Function)) {
                             result = sum;
                         } else {
                             result = sum / count_valid;
@@ -1653,7 +1658,7 @@ public class QueryUtil {
                                 } else {
                                     resultValue = (Double) result;
                                 }
-                                if (Function.equals("max") && resultValue < jtValue || Function.equals("min") && resultValue > jtValue) {
+                                if ("max".equals(Function) && resultValue < jtValue || "min".equals(Function) && resultValue > jtValue) {
                                     result = jt;
                                 }
                             }
@@ -1703,8 +1708,8 @@ public class QueryUtil {
         if (Limit != null) {
             int Limit_Skip = Limit.getIntValue("Skip");
             int Limit_Count = Limit.getIntValue("Count");
-            List<DataObject> contentList = new CopyOnWriteArrayList<DataObject>();
-            for (int index_ = (int) Limit_Skip; index_ < resultArray.set.size() && index_ < Limit_Skip + Limit_Count; index_++) {
+            List<DataObject> contentList = new CopyOnWriteArrayList<>();
+            for (int index_ = Limit_Skip; index_ < resultArray.set.size() && index_ < Limit_Skip + Limit_Count; index_++) {
                 contentList.add(resultArray.set.get(index_));
             }
             resultArray.set = contentList;
