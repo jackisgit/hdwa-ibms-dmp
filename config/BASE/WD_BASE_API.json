@@ -4167,7 +4167,7 @@
                           {
                             "propertyName": "清单",
                             "allowPass": "1",
-                            "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLJPSTDFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLLYTDFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
                             "offsetLevel": "0",
                             "queryAttached": [
                               {
@@ -4208,7 +4208,7 @@
                           },
                           {
                             "propertyName": "字典编码",
-                            "staticValue": "GLJPSTDFM",
+                            "staticValue": "GLLYTDFM",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",
@@ -6379,7 +6379,7 @@
                           {
                             "propertyName": "清单",
                             "allowPass": "1",
-                            "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLJPSTDFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"equipment\",\"classCode\":\"GLLYTDFM\"},\"Criteria\":{\"id\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"objTo\",\"Target\":{\"Source\":\"rwd\",\"rwd\":\"relation\",\"graphCode\":\"MechSubset\",\"relCode\":\"Sy2Eq\"},\"Criteria\":{\"objFrom\":{\"in\":{\"QueryType\":\"select\",\"UniqueReturnColumn\":\"id\",\"Target\":{\"Source\":\"ref\",\"ref\":\"ancestor_2'id=gonglengxitong'清单\"},\"Criteria\":{}}}}}},\"valid\":1,\"grouping\":{\"ne\":2}}}",
                             "offsetLevel": "0",
                             "queryAttached": [
                               {
@@ -6420,7 +6420,7 @@
                           },
                           {
                             "propertyName": "字典编码",
-                            "staticValue": "GLJPSTDFM",
+                            "staticValue": "GLLYTDFM",
                             "allowPass": "1",
                             "querySql": "",
                             "offsetLevel": "0",

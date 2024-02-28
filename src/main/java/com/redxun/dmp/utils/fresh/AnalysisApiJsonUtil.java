@@ -19,7 +19,7 @@ public class AnalysisApiJsonUtil {
      * @param repository
      */
     public static void analysisMain(RepositoryBase repository) {
-        repository.customobject2host = new ConcurrentHashMap<>(16);
+        repository.customObjectToHost = new ConcurrentHashMap<>(16);
         repository.attachproperty2host = new ConcurrentHashMap<>(16);
         repository.property2customobject = new ConcurrentHashMap<>(16);
         repository.p2walker1 = new ConcurrentHashMap<>(16);
@@ -38,10 +38,10 @@ public class AnalysisApiJsonUtil {
     private static void analysisObject(RepositoryBase repository, DataProperty parentProperty, DataObjectBase object, boolean soIsSai, int soIndex) {
         if (parentProperty != null) {
             if (soIsSai) {
-                repository.staticobject2host.put(object, parentProperty);
+                repository.staticObjectToHost.put(object, parentProperty);
                 repository.staticobject2index.put(object, soIndex);
             } else {
-                repository.customobject2host.put(object, parentProperty);
+                repository.customObjectToHost.put(object, parentProperty);
             }
         }
         for (DataProperty sp : object.propertyList) {

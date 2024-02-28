@@ -44,7 +44,7 @@ public class PathUtil {
                 if (repository.attachproperty2host.containsKey(tmpProperty)) {
                     parentData = repository.attachproperty2host.get(tmpProperty);
                 } else if (repository.property2customobject.containsKey(tmpProperty)) {
-                    parentData = repository.customobject2host.get(repository.property2customobject.get(tmpProperty));
+                    parentData = repository.customObjectToHost.get(repository.property2customobject.get(tmpProperty));
                 } else if (repository.property2staticobject.containsKey(tmpProperty)) {
                     parentData = repository.property2staticobject.get(tmpProperty);
                 } else {
@@ -52,8 +52,8 @@ public class PathUtil {
                 }
             } else if (parentData instanceof DataObjectBase) {
                 DataObjectBase tmpObject = (DataObjectBase) parentData;
-                if (repository.staticobject2host.containsKey(tmpObject)) {
-                    parentData = repository.staticobject2host.get(tmpObject);
+                if (repository.staticObjectToHost.containsKey(tmpObject)) {
+                    parentData = repository.staticObjectToHost.get(tmpObject);
                     soIndex = repository.staticobject2index.get(tmpObject);
                 } else if (parentData == repository.dataObjectBase) {
                     break;

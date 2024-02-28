@@ -97,13 +97,13 @@ public class DynamicInterfaceAndMergeDataService {
         long startTime = System.currentTimeMillis();
         log.warn(repository.projectId + "*****开始-解析计算对象和属性****");
         try {
-            repository.property2SdvEnable = true;
-            repository.property2Sdv.clear();
+            repository.propertyToSdvEnable = true;
+            repository.propertyToSdv.clear();
             AnalysisApiJsonUtil.analysisMain(repository);
             List<List<DataProperty>> propertyList = CalculateApiJsonUtil.calculateProperty(repository);
             CalculateApiJsonUtil.calculateAll(repository, propertyList);
-            repository.property2SdvEnable = false;
-            repository.property2Sdv.clear();
+            repository.propertyToSdvEnable = false;
+            repository.propertyToSdv.clear();
             //analysisInfo(repository);
             log.warn(repository.projectId + "*****结束-解析计算对象和属性****用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
             return true;
