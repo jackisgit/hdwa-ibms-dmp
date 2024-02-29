@@ -1,10 +1,14 @@
-// $ANTLR 3.1 AdvancedExpression.g 2021-07-30 15:32:47
-
 package com.redxun.dmp.entity.expression;
 
 
 import org.antlr.runtime.*;
 
+/**
+ * 高级表达式
+ *
+ * @author abao
+ * @since 2023/8/4
+ */
 public class AdvancedExpressionLexer extends Lexer {
     public static final int T__29 = 29;
     public static final int T__28 = 28;

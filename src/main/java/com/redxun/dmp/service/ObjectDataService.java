@@ -9,6 +9,10 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.ClassDefinerParam;
 import com.redxun.dmp.entity.param.ObjectParam;
 import com.redxun.dmp.entity.param.RelationParam;
+import com.redxun.dmp.entity.repository.PathDataContainer;
+import com.redxun.dmp.entity.repository.RepositoryImpl;
+import com.redxun.dmp.entity.scene.DataObject;
+import com.redxun.dmp.entity.scene.DataValue;
 import com.redxun.dmp.feign.DonstructionClient;
 import com.redxun.dmp.utils.QueryConvert;
 import com.redxun.dmp.utils.fresh.BaseApiUtil;
@@ -200,6 +204,11 @@ public class ObjectDataService {
                 if (newJsonArray.size() < 1) {
                     continue;
                 }
+                //添加场景类型属性
+                newJsonArray.forEach(item -> {
+                    ((JSONObject) item).put(BaseDecConstant.BUSINESS_UNIT, temp.get(BaseDecConstant.BUSINESS_UNIT));
+                });
+
                 classToObjectMap.put(code, newJsonArray);
             }
             //检查最终数据，如果没有 项目 系统 楼层 这些类型 就终止
@@ -375,6 +384,47 @@ public class ObjectDataService {
     }
 
     /**
+     * 根据名称（localName）模糊查询设备数据（当前只返回id字段）
+     *
+     * @param param 对象参数
+     * @return 返回对象数据的JsonResult
+     */
+    public JsonResult<?> listObjectDataByNameFeign(ObjectParam param) {
+        // 获取项目对应的Repository
+        RepositoryImpl repository = PathDataContainer.projectMap.get(param.getProjectId());
+        JSONArray jsonArray = new JSONArray();
+        // 判断Repository是否存在且不为空且设备数据不为空
+        if (repository != null && repository.objectArrayDic.size() > 0 && repository.objectArrayDic.get(BaseDecConstant.EQUIPMENT).set.size() > 0) {
+            // 获取设备数据
+            List<DataObject> list = repository.objectArrayDic.get(BaseDecConstant.EQUIPMENT).set;
+            // 遍历设备数据
+            list.forEach(dataObject -> {
+                Map<String, DataValue> map = dataObject.valueObject;
+                // 获取设备的本地名称
+                String localName = map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString();
+                // 判断本地名称是否包含指定的名称
+                if (localName.contains(param.getLocalName())) {
+                    JSONObject jsonObject1 = new JSONObject();
+                    jsonObject1.put(BaseDecConstant.ID, map.get(BaseDecConstant.ID).valuePrim.value.toString());
+                    jsonObject1.put(BaseDecConstant.LOCAL_ID, map.get(BaseDecConstant.LOCAL_ID).valuePrim.value.toString());
+                    jsonObject1.put(BaseDecConstant.LOCAL_NAME, map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString());
+                    //jsonObject1.put(BaseDecConstant.CLASS_CODE, map.get(BaseDecConstant.CLASS_CODE).valuePrim.value.toString());
+                    jsonArray.add(jsonObject1);
+                }
+            });
+        }
+
+        // 创建JsonResult对象
+        JsonResult<JSONArray> jsonResult = new JsonResult<>();
+        // 设置JsonResult的success属性为true
+        jsonResult.setSuccess(true);
+        // 设置JsonResult的数据为JSONArray
+        jsonResult.setData(jsonArray);
+        // 返回JsonResult
+        return jsonResult;
+    }
+
+    /**
      * 查询对象数据
      *
      * @param param
@@ -389,7 +439,7 @@ public class ObjectDataService {
         } catch (Exception e) {
             log.error("查询对象数据出现异常", e);
         }
-        return new HashMap<>();
+        return new HashMap<>(16);
     }
 
 

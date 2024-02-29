@@ -21,7 +21,7 @@ public class RepositoryBase {
      * <p>接口数据--全量接口json</p>
      * <p>数据来源config.json</p>
      */
-    public JSONObject sceneJSON = new JSONObject();
+    public JSONObject sceneJson = new JSONObject();
 
     /**
      * <p>接口数据--全量接口对象</p>
@@ -32,28 +32,28 @@ public class RepositoryBase {
     /**
      * <p>接口数据--属性sdv是否启用</p>
      */
-    public boolean property2SDV_enable = true;
+    public boolean propertyToSdvEnable = true;
 
     /**
      * <p>接口数据--属性-sdv</p>
      * <p>sp--list-sdv</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataProperty, CopyOnWriteArrayList<DataValue>> property2SDV = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, CopyOnWriteArrayList<DataValue>> propertyToSdv = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--自定义--上级属性</p>
      * <p>自定义custom_object包含的对象-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataObjectBase, DataProperty> customobject2host = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, DataProperty> customObjectToHost = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--静态--同级属性</p>
      * <p>静态static_array包含的对象-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataObjectBase, DataProperty> staticobject2host = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, DataProperty> staticObjectToHost = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--静态--所在下标</p>
@@ -95,11 +95,11 @@ public class RepositoryBase {
      */
     public DataObject objectData;
 
-    public Map<DataValue, List<String>> deamon_sdv2pointList = new ConcurrentHashMap<>(16);
+    public Map<DataValue, List<String>> deamonSdv2pointList = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);
     public Map<DataProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<>(16);
-    public Map<String, DataValue> base_value = new ConcurrentHashMap<>(16);
+    public Map<String, DataValue> baseValue = new ConcurrentHashMap<>(16);
     public RepositoryDependency dependency = new RepositoryDependency();
 
 

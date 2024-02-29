@@ -18,6 +18,10 @@ public class ObjectParam extends BaseParam {
      */
     private String id;
 
+    /**
+     * localName
+     */
+    private String localName;
 
     /**
      * id集合

@@ -62,7 +62,7 @@ public class ObjectDataControl {
         if (!param.getCondition().containsKey(BaseDecConstant.CRITERIA_2)) {
             return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
-        if (((Map) (param.getCondition().get(BaseDecConstant.CRITERIA_2))).size() == 0) {
+        if (((Map<?, ?>) (param.getCondition().get(BaseDecConstant.CRITERIA_2))).size() == 0) {
             return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT);
         }
         return objectDataService.listObjectData(param);
@@ -124,7 +124,7 @@ public class ObjectDataControl {
         if (!param.getCondition().containsKey(BaseDecConstant.CRITERIA_2)) {
             return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
         }
-        Map criteriaMap = ((Map) (param.getCondition().get(BaseDecConstant.CRITERIA_2)));
+        Map<?, ?> criteriaMap = ((Map<?, ?>) (param.getCondition().get(BaseDecConstant.CRITERIA_2)));
         if (criteriaMap.size() == 0) {
             return R.failed(BaseDecConstant.CRITERIA_2 + BaseDecConstant.THE_PARAMETER_CANNOT_BE_AN_EMPTY_JSON_OBJECT);
         }
@@ -166,14 +166,34 @@ public class ObjectDataControl {
             return R.failed(BaseDecConstant.TYPE + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
         }
         List<String> listClassCode;
-        if (param.getType().equals("1")) {
+        if ("1".equals(param.getType())) {
             listClassCode = BaseDecConstant.PUBLIC_LIGHTING_TYPE;
-        } else if (param.getType().equals("2")) {
+        } else if ("2".equals(param.getType())) {
             listClassCode = BaseDecConstant.NOCTURNE_LIGHTING_TYPE;
         } else {
             return R.failed(BaseDecConstant.TYPE + BaseDecConstant.THE_PARAMETER_CANNOT_BE_NULL);
         }
         return objectDataService.listLightingCircuitByTypeFeign(param, listClassCode);
+    }
+
+    /**
+     * 根据名称（localName）模糊查询设备数据
+     *
+     * @param param 对象参数
+     * @return 返回对象数据
+     */
+    @PostMapping("/listObjectDataByNameFeign")
+    public Object listObjectDataByNameFeign(@RequestBody ObjectParam param) {
+        // 判断项目ID是否为空
+        if (StringUtils.isEmpty(param.getProjectId())) {
+            return R.failed(BaseDecConstant.PROJECT_ID + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
+        }
+        // 判断本地名称是否为空
+        if (StringUtils.isEmpty(param.getLocalName())) {
+            return R.failed(BaseDecConstant.LOCAL_NAME + BaseDecConstant.ATTRIBUTE_NOT_PRESENT);
+        }
+        // 调用对象数据服务的方法获取对象数据
+        return objectDataService.listObjectDataByNameFeign(param);
     }
 
 }

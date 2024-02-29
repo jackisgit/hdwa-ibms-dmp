@@ -179,8 +179,8 @@ public class CalculateApiJsonUtil {
 
         for (List<DataProperty> spInnerList : spListList) {
             for (DataProperty spInner2 : spInnerList) {
-                if (!repositoryBase.property2SDV.containsKey(spInner2)) {
-                    repositoryBase.property2SDV.put(spInner2, new CopyOnWriteArrayList<>());
+                if (!repositoryBase.propertyToSdv.containsKey(spInner2)) {
+                    repositoryBase.propertyToSdv.put(spInner2, new CopyOnWriteArrayList<>());
                 }
             }
         }
@@ -201,7 +201,7 @@ public class CalculateApiJsonUtil {
             List<DataValue> itemList = new CopyOnWriteArrayList<>();
 
             sceneProperties.forEach(property -> {
-                List<DataValue> sdvList = repositoryBase.property2SDV.get(property);
+                List<DataValue> sdvList = repositoryBase.propertyToSdv.get(property);
                 for (DataValue sdv : sdvList) {
                     try {
                         calculateProperty(repositoryBase, sdv);
@@ -298,7 +298,7 @@ public class CalculateApiJsonUtil {
                         }
                     }
                 }
-                repositoryBase.deamon_sdv2pointList.put(sv, pointList);
+                repositoryBase.deamonSdv2pointList.put(sv, pointList);
                 break;
 
             default:

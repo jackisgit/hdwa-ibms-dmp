@@ -81,6 +81,11 @@ public class BaseDecConstant {
      */
     public static final String LOCAL_ID = "localId";
 
+    /**
+     * localName string
+     */
+    public static final String LOCAL_NAME = "localName";
+
 
     /**
      * wdCode string
@@ -140,6 +145,11 @@ public class BaseDecConstant {
      * floorId
      */
     public static final String FLOOR_ID = "floorId";
+
+    /**
+     * businessUnit
+     */
+    public static final String BUSINESS_UNIT = "businessUnit";
 
 
     /**

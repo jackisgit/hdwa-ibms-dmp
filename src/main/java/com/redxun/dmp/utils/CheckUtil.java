@@ -68,9 +68,9 @@ public class CheckUtil {
             if (Repository.attachproperty2host.containsKey(parentTmp)) {
                 parentTmp = Repository.attachproperty2host.get(parentTmp);
             } else if (Repository.property2customobject.containsKey(parentTmp)) {
-                parentTmp = Repository.customobject2host.get(Repository.property2customobject.get(parentTmp));
+                parentTmp = Repository.customObjectToHost.get(Repository.property2customobject.get(parentTmp));
             } else if (Repository.property2staticobject.containsKey(parentTmp)) {
-                parentTmp = Repository.staticobject2host.get(Repository.property2staticobject.get(parentTmp));
+                parentTmp = Repository.staticObjectToHost.get(Repository.property2staticobject.get(parentTmp));
             } else {
                 parentTmp = null;
             }
@@ -126,7 +126,7 @@ public class CheckUtil {
                             parentData = Repository.attachproperty2host.get(tmpProperty);
                             generate = generate - 2;
                         } else if (Repository.property2customobject.containsKey(tmpProperty)) {
-                            parentData = Repository.customobject2host.get(Repository.property2customobject.get(tmpProperty));
+                            parentData = Repository.customObjectToHost.get(Repository.property2customobject.get(tmpProperty));
                             generate--;
                         } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
                             parentData = Repository.property2staticobject.get(tmpProperty);
@@ -136,8 +136,8 @@ public class CheckUtil {
                         }
                     } else {
                         DataObjectBase tmpObject = (DataObjectBase) parentData;
-                        if (Repository.staticobject2host.containsKey(tmpObject)) {
-                            parentData = Repository.staticobject2host.get(tmpObject);
+                        if (Repository.staticObjectToHost.containsKey(tmpObject)) {
+                            parentData = Repository.staticObjectToHost.get(tmpObject);
                             generate--;
                         } else {
                             throw new Exception("refString ancestor error: " + refString);
@@ -371,7 +371,7 @@ public class CheckUtil {
                             parentData = Repository.attachproperty2host.get(tmpProperty);
                             generate = generate - 2;
                         } else if (Repository.property2customobject.containsKey(tmpProperty)) {
-                            parentData = Repository.customobject2host.get(Repository.property2customobject.get(tmpProperty));
+                            parentData = Repository.customObjectToHost.get(Repository.property2customobject.get(tmpProperty));
                             generate--;
                         } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
                             parentData = Repository.property2staticobject.get(tmpProperty);
@@ -381,8 +381,8 @@ public class CheckUtil {
                         }
                     } else {
                         DataObjectBase tmpObject = (DataObjectBase) parentData;
-                        if (Repository.staticobject2host.containsKey(tmpObject)) {
-                            parentData = Repository.staticobject2host.get(tmpObject);
+                        if (Repository.staticObjectToHost.containsKey(tmpObject)) {
+                            parentData = Repository.staticObjectToHost.get(tmpObject);
                             generate--;
                         } else {
                             throw new Exception("refString error: " + refString);

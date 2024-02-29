@@ -35,8 +35,8 @@ public class DataObject {
 
     }
 
-    public DataObject(RepositoryBase Repository, DataObject parentObjectData, String myPropertyName, DataValue parentArrayData,
-                      DataObjectBase custom_object, DataProperty[] queryAttached, DataObject father) {
+    public DataObject(RepositoryBase repository, DataObject parentObjectData, String myPropertyName, DataValue parentArrayData,
+                      DataObjectBase customObject, DataProperty[] queryAttached, DataObject father) {
         StackTraceElement[] stack = Thread.currentThread().getStackTrace();
         String stackInfo = stack[2].getClassName() + "." + stack[2].getMethodName() + "(" + stack[2].getLineNumber() + ")" + "    "
                 + stack[3].getClassName() + "." + stack[3].getMethodName() + "(" + stack[3].getLineNumber() + ")";
@@ -46,19 +46,19 @@ public class DataObject {
         this.parentObjectData = parentObjectData;
         this.myPropertyName = myPropertyName;
         this.parentArrayData = parentArrayData;
-        this.relObject = custom_object;
+        this.relObject = customObject;
         this.queryAttached = queryAttached;
         this.father = father;
 
-        this.valueObject = new ConcurrentHashMap<String, DataValue>();
+        this.valueObject = new ConcurrentHashMap<>(16);
         if (this.relObject != null) {
             for (DataProperty dataProperty : this.relObject.propertyList) {
-                this.valueObject.put(dataProperty.propertyName, new DataValue(Repository, this, dataProperty.propertyName, dataProperty));
+                this.valueObject.put(dataProperty.propertyName, new DataValue(repository, this, dataProperty.propertyName, dataProperty));
             }
         }
         if (this.queryAttached != null) {
             for (DataProperty dataProperty : this.queryAttached) {
-                this.valueObject.put(dataProperty.propertyName, new DataValue(Repository, this, dataProperty.propertyName, dataProperty));
+                this.valueObject.put(dataProperty.propertyName, new DataValue(repository, this, dataProperty.propertyName, dataProperty));
             }
         }
     }
@@ -69,7 +69,7 @@ public class DataObject {
 
     public Object toJSON(int depth, boolean with_change) {
         // 根据信息点是否显示过滤设备类型
-        if (this.relObject != null && this.relObject.allowPass.equals("0")) {
+        if (this.relObject != null && "0".equals(this.relObject.allowPass)) {
             return null;
         }
 

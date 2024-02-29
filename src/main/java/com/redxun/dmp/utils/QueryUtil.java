@@ -349,7 +349,7 @@ public class QueryUtil {
                             {
                                 String Column = (String) AggregationObject.get("Column");
                                 String Function = (String) AggregationObject.get("Function");
-                                if (!Function.equals("count")) {
+                                if (!"count".equals(Function)) {
                                     QueryAssist_3.colChangeNeed.put(Column, true);
                                 }
                             }
@@ -417,7 +417,7 @@ public class QueryUtil {
                                 String Column = (String) Item.get("Column");
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
-                                if (Function.equals("count")) {
+                                if ("count".equals(Function)) {
                                 } else {
                                     if (QueryAssist_after.colFactorMap.containsKey(Column)) {
                                         InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
@@ -436,7 +436,7 @@ public class QueryUtil {
                                 String Function = (String) Item.get("Function");
                                 String Name = (String) Item.get("Name");
                                 QueryAssist_3.colFactorMap.putIfAbsent(Name, new InfluenceFactor());
-                                if (Function.equals("count")) {
+                                if ("count".equals(Function)) {
                                     QueryAssist_3.colFactorMap.get(Name).merge(QueryAssist_after.rowFactor);
                                 } else {
                                     QueryAssist_3.colFactorMap.get(Name).merge(QueryAssist_after.rowFactor);
@@ -454,7 +454,7 @@ public class QueryUtil {
                             {
                                 String Column = (String) AggregationObject.get("Column");
                                 String Function = (String) AggregationObject.get("Function");
-                                if (!Function.equals("count")) {
+                                if (!"count".equals(Function)) {
                                     if (QueryAssist_after.colFactorMap.containsKey(Column)) {
                                         InfluenceFactor InfluenceFactor = QueryAssist_after.colFactorMap.get(Column);
                                         QueryAssist_3.rowFactor.merge(InfluenceFactor);
@@ -559,7 +559,7 @@ public class QueryUtil {
                     Criteria_or.criteriaList = criteriaList;
                     criteria = Criteria_or;
                 }
-            } else if (LogicOperatorString.equals("not")) {
+            } else if ("not".equals(LogicOperatorString)) {
                 JSONObject CriteriaObjectInner = (JSONObject) CriteriaObject.get("Criteria");
                 ConditionBase criteriaInner = parseCriteria(Repository, sv, CriteriaObjectInner, queryAssist, CriteriaColumns);
                 Condition.ConditionNot Criteria_not = new Condition.ConditionNot();
@@ -573,7 +573,7 @@ public class QueryUtil {
             for (String itemKey : CriteriaObject.keySet()) {
                 CriteriaColumns.put(itemKey, true);
                 Object itemValue = CriteriaObject.get(itemKey);
-                List<MatchBase> matchList = new CopyOnWriteArrayList<MatchBase>();
+                List<MatchBase> matchList = new CopyOnWriteArrayList<>();
                 if (itemValue instanceof JSONObject) {
                     JSONObject valueInner = (JSONObject) itemValue;
                     if (valueInner.get("ref") != null) {
@@ -663,6 +663,7 @@ public class QueryUtil {
                                             matchList.add(MatchInner);
                                             break;
                                         }
+                                        default:
                                     }
                                     break;
                                 }
@@ -856,10 +857,10 @@ public class QueryUtil {
             }
             index_split = 2;
             svInner = parentData.get(splits[1]);
-        } else if (splits[0].equals("base_value")) {
+        } else if ("base_value".equals(splits[0])) {
             change = true;
             index_split = 2;
-            svInner = Repository.base_value.get(splits[1]);
+            svInner = Repository.baseValue.get(splits[1]);
         } else {
             if (Repository.objectData.hasColChange(splits[0])) {
                 change = true;
@@ -938,7 +939,7 @@ public class QueryUtil {
         JSONObject descSet = (JSONObject) setDesc;
         if (descSet.get("Source") != null) {
             String Source = (descSet.get("Source")).toString();
-            if (Source.equals("ref")) {
+            if ("ref".equals(Source)) {
                 String refString = (descSet.get("ref")).toString();
                 result = parseSetRef(Repository, sv, refString, QueryAssist, isSingleValueSet, false);
             } else {
@@ -960,12 +961,12 @@ public class QueryUtil {
         } else if (descSet.get("SetOperator") != null) {
             result = new DataSet(isSingleValueSet);
             if (isSingleValueSet) {
-                result.singleValueSet = new CopyOnWriteArrayList<DataValue>();
+                result.singleValueSet = new CopyOnWriteArrayList<>();
 
                 String SetOperator = (descSet.get("SetOperator")).toString();
-                if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
+                if ("add".equals(SetOperator) || "merge".equals(SetOperator) || "unite".equals(SetOperator)) {
                     JSONArray SetArray = (JSONArray) descSet.get("SetArray");
-                    List<DataSet> resultList = new CopyOnWriteArrayList<DataSet>();
+                    List<DataSet> resultList = new CopyOnWriteArrayList<>();
                     for (Object SetArrayItem : SetArray) {
                         DataSet resultItem = parseSet(Repository, sv, SetArrayItem, QueryAssist, isSingleValueSet);
                         resultList.add(resultItem);
@@ -1035,9 +1036,9 @@ public class QueryUtil {
                 result.set = new CopyOnWriteArrayList<>();
 
                 String SetOperator = (descSet.get("SetOperator")).toString();
-                if (SetOperator.equals("add") || SetOperator.equals("merge") || SetOperator.equals("unite")) {
+                if ("add".equals(SetOperator) || "merge".equals(SetOperator) || "unite".equals(SetOperator)) {
                     JSONArray SetArray = (JSONArray) descSet.get("SetArray");
-                    List<DataSet> resultList = new CopyOnWriteArrayList<DataSet>();
+                    List<DataSet> resultList = new CopyOnWriteArrayList<>();
                     for (Object SetArrayItem : SetArray) {
                         DataSet resultItem = parseSet(Repository, sv, SetArrayItem, QueryAssist, isSingleValueSet);
                         resultList.add(resultItem);
@@ -1048,11 +1049,11 @@ public class QueryUtil {
                             result.setColChange(col);
                         }
                     }
-                    if (SetOperator.equals("add")) {
+                    if ("add".equals(SetOperator)) {
                         for (DataSet resultItem : resultList) {
                             result.set.addAll(resultItem.set);
                         }
-                    } else if (SetOperator.equals("merge")) {
+                    } else if ("merge".equals(SetOperator)) {
                         for (DataSet resultItem : resultList) {
                             for (DataObject resultItemItem : resultItem.set) {
                                 boolean exist = false;
@@ -1085,7 +1086,7 @@ public class QueryUtil {
                             }
                         }
                     }
-                } else if (SetOperator.equals("sub")) {
+                } else if ("sub".equals(SetOperator)) {
                     DataSet Set1 = parseSet(Repository, sv, descSet.get("Set1"), QueryAssist, isSingleValueSet);
                     DataSet Set2 = parseSet(Repository, sv, descSet.get("Set2"), QueryAssist, isSingleValueSet);
 
@@ -1412,7 +1413,7 @@ public class QueryUtil {
         for (Object aggItemObject : agg_array) {
             JSONObject aggItem = (JSONObject) aggItemObject;
             String Function = (aggItem.get("Function")).toString();
-            if (!Function.equals("count")) {
+            if (!"count".equals(Function)) {
                 String Column = (aggItem.get("Column")).toString();
                 columnDic.put(Column, true);
             }
@@ -1474,7 +1475,7 @@ public class QueryUtil {
                     result.change = true;
                 } else {
                     String Function = (String) AggregationObject.get("Function");
-                    if (!Function.equals("count")) {
+                    if (!"count".equals(Function)) {
                         String Column = (String) AggregationObject.get("Column");
                         if (set.hasColChange(Column)) {
                             result.change = true;
@@ -1504,7 +1505,7 @@ public class QueryUtil {
                         JSONObject aggItem = (JSONObject) aggItemObject;
                         String Function = (aggItem.get("Function")).toString();
                         String Name = (aggItem.get("Name")).toString();
-                        if (!Function.equals("count")) {
+                        if (!"count".equals(Function)) {
                             String Column = (aggItem.get("Column")).toString();
                             if (set.hasColChange(Column)) {
                                 result.setColChange(Name);
@@ -1553,7 +1554,7 @@ public class QueryUtil {
                 for (Object aggItemObject : agg_array) {
                     JSONObject aggItem = (JSONObject) aggItemObject;
                     String Function = (aggItem.get("Function")).toString();
-                    if (!Function.equals("count")) {
+                    if (!"count".equals(Function)) {
                         String Column = (aggItem.get("Column")).toString();
                         String Name = (aggItem.get("Name")).toString();
                         if (set.hasColChange(Column)) {
@@ -1580,7 +1581,7 @@ public class QueryUtil {
                                                   Map<String, Map<String, List<DataPrimitive>>> agg_items, JSONObject agg_obj, String key) throws Exception {
         Object result = null;
         String Function = (agg_obj.get("Function")).toString();
-        if (Function.equals("count")) {
+        if ("count".equals(Function)) {
             if (!agg_count.containsKey(key)) {
                 result = 0;
             } else {
@@ -1622,7 +1623,7 @@ public class QueryUtil {
                     }
 
                     if (count_valid != 0) {
-                        if (Function.equals("sum")) {
+                        if ("sum".equals(Function)) {
                             result = sum;
                         } else {
                             result = sum / count_valid;
@@ -1657,7 +1658,7 @@ public class QueryUtil {
                                 } else {
                                     resultValue = (Double) result;
                                 }
-                                if (Function.equals("max") && resultValue < jtValue || Function.equals("min") && resultValue > jtValue) {
+                                if ("max".equals(Function) && resultValue < jtValue || "min".equals(Function) && resultValue > jtValue) {
                                     result = jt;
                                 }
                             }
@@ -1707,8 +1708,8 @@ public class QueryUtil {
         if (Limit != null) {
             int Limit_Skip = Limit.getIntValue("Skip");
             int Limit_Count = Limit.getIntValue("Count");
-            List<DataObject> contentList = new CopyOnWriteArrayList<DataObject>();
-            for (int index_ = (int) Limit_Skip; index_ < resultArray.set.size() && index_ < Limit_Skip + Limit_Count; index_++) {
+            List<DataObject> contentList = new CopyOnWriteArrayList<>();
+            for (int index_ = Limit_Skip; index_ < resultArray.set.size() && index_ < Limit_Skip + Limit_Count; index_++) {
                 contentList.add(resultArray.set.get(index_));
             }
             resultArray.set = contentList;
