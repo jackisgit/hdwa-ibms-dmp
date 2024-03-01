@@ -20,8 +20,8 @@ public class AnalysisApiJsonUtil {
      */
     public static void analysisMain(RepositoryBase repository) {
         repository.customObjectToHost = new ConcurrentHashMap<>(16);
-        repository.attachproperty2host = new ConcurrentHashMap<>(16);
-        repository.property2customobject = new ConcurrentHashMap<>(16);
+        repository.attachPropertyToHost = new ConcurrentHashMap<>(16);
+        repository.propertyToCustomObject = new ConcurrentHashMap<>(16);
         repository.p2walker1 = new ConcurrentHashMap<>(16);
         analysisObject(repository, null, repository.dataObjectBase, false, -1);
     }
@@ -39,7 +39,7 @@ public class AnalysisApiJsonUtil {
         if (parentProperty != null) {
             if (soIsSai) {
                 repository.staticObjectToHost.put(object, parentProperty);
-                repository.staticobject2index.put(object, soIndex);
+                repository.staticObjectToIndex.put(object, soIndex);
             } else {
                 repository.customObjectToHost.put(object, parentProperty);
             }
@@ -61,13 +61,13 @@ public class AnalysisApiJsonUtil {
     private static void analysisProperty(RepositoryBase repository, DataObjectBase parentObject, DataProperty parentProperty, DataProperty property, boolean soIsSai) {
         if (parentObject != null) {
             if (soIsSai) {
-                repository.property2staticobject.put(property, parentObject);
+                repository.propertyToStaticObject.put(property, parentObject);
             } else {
-                repository.property2customobject.put(property, parentObject);
+                repository.propertyToCustomObject.put(property, parentObject);
             }
         }
         if (parentProperty != null) {
-            repository.attachproperty2host.put(property, parentProperty);
+            repository.attachPropertyToHost.put(property, parentProperty);
         }
         if (property.queryAttached != null) {
             for (DataProperty spInner : property.queryAttached) {

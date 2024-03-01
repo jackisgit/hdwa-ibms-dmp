@@ -65,12 +65,12 @@ public class CheckUtil {
         List<DataProperty> result = new CopyOnWriteArrayList<>();
         DataProperty parentTmp = dataProperty;
         while (true) {
-            if (Repository.attachproperty2host.containsKey(parentTmp)) {
-                parentTmp = Repository.attachproperty2host.get(parentTmp);
-            } else if (Repository.property2customobject.containsKey(parentTmp)) {
-                parentTmp = Repository.customObjectToHost.get(Repository.property2customobject.get(parentTmp));
-            } else if (Repository.property2staticobject.containsKey(parentTmp)) {
-                parentTmp = Repository.staticObjectToHost.get(Repository.property2staticobject.get(parentTmp));
+            if (Repository.attachPropertyToHost.containsKey(parentTmp)) {
+                parentTmp = Repository.attachPropertyToHost.get(parentTmp);
+            } else if (Repository.propertyToCustomObject.containsKey(parentTmp)) {
+                parentTmp = Repository.customObjectToHost.get(Repository.propertyToCustomObject.get(parentTmp));
+            } else if (Repository.propertyToStaticObject.containsKey(parentTmp)) {
+                parentTmp = Repository.staticObjectToHost.get(Repository.propertyToStaticObject.get(parentTmp));
             } else {
                 parentTmp = null;
             }
@@ -87,8 +87,8 @@ public class CheckUtil {
 
         if ("static".equals(dataProperty.propertyValueType)) {
             if (!"JSONArray".equals(dataProperty.propertyValueSchema)) {
-                if (Repository.attachproperty2host.containsKey(dataProperty)) {
-                    add(result, Repository.attachproperty2host.get(dataProperty));
+                if (Repository.attachPropertyToHost.containsKey(dataProperty)) {
+                    add(result, Repository.attachPropertyToHost.get(dataProperty));
                 }
             }
         } else {
@@ -122,14 +122,14 @@ public class CheckUtil {
                 while (generate > 0) {
                     if (parentData instanceof DataProperty) {
                         DataProperty tmpProperty = (DataProperty) parentData;
-                        if (Repository.attachproperty2host.containsKey(tmpProperty)) {
-                            parentData = Repository.attachproperty2host.get(tmpProperty);
+                        if (Repository.attachPropertyToHost.containsKey(tmpProperty)) {
+                            parentData = Repository.attachPropertyToHost.get(tmpProperty);
                             generate = generate - 2;
-                        } else if (Repository.property2customobject.containsKey(tmpProperty)) {
-                            parentData = Repository.customObjectToHost.get(Repository.property2customobject.get(tmpProperty));
+                        } else if (Repository.propertyToCustomObject.containsKey(tmpProperty)) {
+                            parentData = Repository.customObjectToHost.get(Repository.propertyToCustomObject.get(tmpProperty));
                             generate--;
-                        } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
-                            parentData = Repository.property2staticobject.get(tmpProperty);
+                        } else if (Repository.propertyToStaticObject.containsKey(tmpProperty)) {
+                            parentData = Repository.propertyToStaticObject.get(tmpProperty);
                             generate--;
                         } else {
                             throw new Exception("refString ancestor error: " + refString);
@@ -367,14 +367,14 @@ public class CheckUtil {
                 while (generate > 0) {
                     if (parentData instanceof DataProperty) {
                         DataProperty tmpProperty = (DataProperty) parentData;
-                        if (Repository.attachproperty2host.containsKey(tmpProperty)) {
-                            parentData = Repository.attachproperty2host.get(tmpProperty);
+                        if (Repository.attachPropertyToHost.containsKey(tmpProperty)) {
+                            parentData = Repository.attachPropertyToHost.get(tmpProperty);
                             generate = generate - 2;
-                        } else if (Repository.property2customobject.containsKey(tmpProperty)) {
-                            parentData = Repository.customObjectToHost.get(Repository.property2customobject.get(tmpProperty));
+                        } else if (Repository.propertyToCustomObject.containsKey(tmpProperty)) {
+                            parentData = Repository.customObjectToHost.get(Repository.propertyToCustomObject.get(tmpProperty));
                             generate--;
-                        } else if (Repository.property2staticobject.containsKey(tmpProperty)) {
-                            parentData = Repository.property2staticobject.get(tmpProperty);
+                        } else if (Repository.propertyToStaticObject.containsKey(tmpProperty)) {
+                            parentData = Repository.propertyToStaticObject.get(tmpProperty);
                             generate--;
                         } else {
                             throw new Exception("refString error: " + refString);
