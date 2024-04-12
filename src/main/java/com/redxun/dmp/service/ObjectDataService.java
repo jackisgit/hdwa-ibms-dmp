@@ -408,7 +408,11 @@ public class ObjectDataService {
                     jsonObject1.put(BaseDecConstant.ID, map.get(BaseDecConstant.ID).valuePrim.value.toString());
                     jsonObject1.put(BaseDecConstant.LOCAL_ID, map.get(BaseDecConstant.LOCAL_ID).valuePrim.value.toString());
                     jsonObject1.put(BaseDecConstant.LOCAL_NAME, map.get(BaseDecConstant.LOCAL_NAME).valuePrim.value.toString());
-                    //jsonObject1.put(BaseDecConstant.CLASS_CODE, map.get(BaseDecConstant.CLASS_CODE).valuePrim.value.toString());
+                    jsonObject1.put(BaseDecConstant.CLASS_CODE, map.get(BaseDecConstant.CLASS_CODE).valuePrim.value.toString());
+                    //摄像机 的摄像头类型属性
+                    if (map.get(BaseDecConstant.CAMERA_TYPE) != null) {
+                        jsonObject1.put(BaseDecConstant.CAMERA_TYPE, map.get(BaseDecConstant.CAMERA_TYPE).valuePrim.value.toString());
+                    }
                     jsonArray.add(jsonObject1);
                 }
             });
