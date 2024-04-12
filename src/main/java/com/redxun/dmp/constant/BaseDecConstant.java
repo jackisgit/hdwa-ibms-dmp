@@ -20,6 +20,11 @@ public class BaseDecConstant {
      */
     public static final String CLASS_CODE = "classCode";
 
+    /**
+     * 摄像机
+     */
+    public static final String CAMERA_TYPE = "cameraType";
+
 
     /**
      * EqCtrl string
