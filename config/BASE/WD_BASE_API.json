@@ -10613,7 +10613,7 @@
                     ],
                     "readLevel": "1",
                     "staticArray": [
-                       {
+                      {
                         "propertyList": [
                           {
                             "propertyName": "id",
@@ -15745,6 +15745,98 @@
                         "propertyList": [
                           {
                             "propertyName": "id",
+                            "staticValue": "paishuixitong",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "排水系统",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"WSST\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "WSST",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
                             "staticValue": "jishuikeng",
                             "allowPass": "1",
                             "querySql": "",
@@ -18463,6 +18555,98 @@
                     ],
                     "readLevel": "1",
                     "staticArray": [
+                      {
+                        "propertyList": [
+                          {
+                            "propertyName": "id",
+                            "staticValue": "gonggongzhaomingxitong",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "名称",
+                            "staticValue": "公共照明系统",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          },
+                          {
+                            "propertyName": "清单",
+                            "allowPass": "1",
+                            "querySql": "{\"QueryType\":\"select\",\"Target\": {\"Source\":\"rwd\",\"rwd\":\"object\",\"objType\":\"system\",\"classCode\":\"SELT\"  },\"Criteria\": {\"valid\": 1,\"grouping\": {\"ne\": 2    }  }}",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                              {
+                                "propertyName": "ibmsSceneCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_5'id\"}}}",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              },
+                              {
+                                "propertyName": "ibmsClassCode",
+                                "allowPass": "1",
+                                "querySql": "{\"QueryType\":\"quote\",\"Criteria\":{\"quote\":{\"ref\":\"ancestor_3'id\"}} }",
+                                "offsetLevel": "0",
+                                "queryAttached": [
+                                ],
+                                "readLevel": "1",
+                                "staticArray": [
+                                ],
+                                "propertyValueSchema": "string",
+                                "propertyVisible": false,
+                                "propertyValueType": "query"
+                              }
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "JSONArray",
+                            "propertyVisible": false,
+                            "propertyValueType": "query"
+                          },
+                          {
+                            "filterRule": "",
+                            "propertyName": "字典编码",
+                            "staticValue": "SELT",
+                            "allowPass": "1",
+                            "querySql": "",
+                            "offsetLevel": "0",
+                            "queryAttached": [
+                            ],
+                            "readLevel": "1",
+                            "staticArray": [
+                            ],
+                            "propertyValueSchema": "string",
+                            "propertyVisible": false,
+                            "propertyValueType": "static"
+                          }
+                        ]
+                      },
                       {
                         "propertyList": [
                           {
