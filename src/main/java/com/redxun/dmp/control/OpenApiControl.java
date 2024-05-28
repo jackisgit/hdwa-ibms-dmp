@@ -63,6 +63,9 @@ public class OpenApiControl {
     @Autowired
     private ConfigApiService configApiService;
 
+    @Autowired
+    private ConfigEnginInfoDeviceMappingService configEnginInfoDeviceMappingService;
+
     /**
      * 查询类型定义数据
      *
@@ -246,6 +249,26 @@ public class OpenApiControl {
             messageDto.setMessage("数据更新-下载所有数据");
             messageDto.setMsgType("0");
             kafkaProducer.sendMessage(messageDto);
+        }
+        return R.ok("ok");
+    }
+
+
+    /**
+     * 工程信息化设备映射
+     *
+     * @param projectId 单个广场设备映射，不携带所有广场设备映射
+     * @return
+     */
+    @GetMapping("/enginInfoDeviceMapping")
+    public Object enginInfoDeviceMapping(String projectId) {
+        if (StringUtils.isNotEmpty(projectId)) {
+            configEnginInfoDeviceMappingService.batchBiz(projectId);
+        } else {
+            String[] isd = getProjectIds().split(",");
+            for (String s : isd) {
+                configEnginInfoDeviceMappingService.batchBiz(s);
+            }
         }
         return R.ok("ok");
     }
