@@ -178,16 +178,34 @@ public class OpenApiControl {
      */
     @GetMapping("/sendDmpApiMgsAll")
     public Object sendDmpApiMgsAll() {
-        log.warn("=======DMP重新加载数据-通知所有DMP节点服务计算所有广场数据");
+        log.warn("=======DMP-所有广场-计算数据");
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
             messageDto.setTopic(dmpToDmpTopic);
             messageDto.setProjectId(s);
             messageDto.setGroupCode(BaseDecConstant.WD);
-            messageDto.setMessage("DMP重新计算接口数据");
+            messageDto.setMessage("DMP-所有广场-计算数据");
             kafkaProducer.sendMessage(messageDto);
         }
+        return R.ok("ok");
+    }
+
+    /**
+     * 云端单个广场计算数据
+     *
+     * @param projectId
+     * @return
+     */
+    @GetMapping("/sendDmpApiMgs")
+    public Object sendDmpApiMgs(String projectId) {
+        log.warn("=======DMP-单个广场-计算数据");
+        MessageDto messageDto = new MessageDto();
+        messageDto.setTopic(dmpToDmpTopic);
+        messageDto.setProjectId(projectId);
+        messageDto.setGroupCode(BaseDecConstant.WD);
+        messageDto.setMessage("DMP-单个广场-计算数据");
+        kafkaProducer.sendMessage(messageDto);
         return R.ok("ok");
     }
 
@@ -198,16 +216,33 @@ public class OpenApiControl {
      */
     @GetMapping("/sendDmpMgsAll")
     public Object sendDmpMgsAll() {
-        log.warn("=======DMP所有广场全流程");
+        log.warn("=======DMP-所有广场-全流程");
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
             messageDto.setTopic(buildToDmp);
             messageDto.setProjectId(s);
             messageDto.setGroupCode(BaseDecConstant.WD);
-            messageDto.setMessage("所有广场全流程");
+            messageDto.setMessage("DMP-所有广场-全流程");
             kafkaProducer.sendMessage(messageDto);
         }
+        return R.ok("ok");
+    }
+
+    /**
+     * 单个广场全流程
+     *
+     * @return
+     */
+    @GetMapping("/sendDmpMgs")
+    public Object sendDmpMgs(String projectId) {
+        log.warn("=======DMP-单个广场-全流程");
+        MessageDto messageDto = new MessageDto();
+        messageDto.setTopic(buildToDmp);
+        messageDto.setProjectId(projectId);
+        messageDto.setGroupCode(BaseDecConstant.WD);
+        messageDto.setMessage("DMP-单个广场-全流程");
+        kafkaProducer.sendMessage(messageDto);
         return R.ok("ok");
     }
 
@@ -219,16 +254,33 @@ public class OpenApiControl {
      */
     @GetMapping("/sendSdkApiMgsAll")
     public Object sendSdkApiMgsAll() {
-        log.warn("=======SDK接口数据更新-通知所有广场sdk拉取数据");
+        log.warn("=======SDK-所有广场-数据更新-下载接口数据");
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
             messageDto.setTopic(dmpToSdkTopic);
             messageDto.setProjectId(s);
-            messageDto.setMessage("数据更新-下载接口数据");
+            messageDto.setMessage("SDK-所有广场-数据更新-下载API数据");
             messageDto.setMsgType("2");
             kafkaProducer.sendMessage(messageDto);
         }
+        return R.ok("ok");
+    }
+
+    /**
+     * 通知边端单个广场下载接口数据
+     *
+     * @return
+     */
+    @GetMapping("/sendSdkApiMgs")
+    public Object sendSdkApiMgs(String projectId) {
+        log.warn("=======SDK-单个广场-数据更新-下载API数据");
+        MessageDto messageDto = new MessageDto();
+        messageDto.setTopic(dmpToSdkTopic);
+        messageDto.setProjectId(projectId);
+        messageDto.setMessage("SDK-单个广场-数据更新-下载API数据");
+        messageDto.setMsgType("2");
+        kafkaProducer.sendMessage(messageDto);
         return R.ok("ok");
     }
 
@@ -240,19 +292,36 @@ public class OpenApiControl {
      */
     @GetMapping("/sendSdkMgsAll")
     public Object sendSdkMgsAll() {
-        log.warn("=======SDK所有数据更新-通知所有广场sdk拉取数据");
+        log.warn("=======SDK-所有广场-数据更新-下载ALL数据");
         String[] isd = getProjectIds().split(",");
         for (String s : isd) {
             MessageDto messageDto = new MessageDto();
             messageDto.setTopic(dmpToSdkTopic);
             messageDto.setProjectId(s);
-            messageDto.setMessage("数据更新-下载所有数据");
+            messageDto.setMessage("SDK-所有广场-数据更新-下载ALL数据");
             messageDto.setMsgType("0");
             kafkaProducer.sendMessage(messageDto);
         }
         return R.ok("ok");
     }
 
+
+    /**
+     * 通知边端单个广场下载所有数据
+     *
+     * @return
+     */
+    @GetMapping("/sendSdkMgs")
+    public Object sendSdkMgs(String projectId) {
+        log.warn("=======SDK-单个广场-数据更新-下载ALL数据");
+        MessageDto messageDto = new MessageDto();
+        messageDto.setTopic(dmpToSdkTopic);
+        messageDto.setProjectId(projectId);
+        messageDto.setMessage("SDK-单个广场-数据更新-下载ALL数据");
+        messageDto.setMsgType("0");
+        kafkaProducer.sendMessage(messageDto);
+        return R.ok("ok");
+    }
 
     /**
      * 工程信息化设备映射

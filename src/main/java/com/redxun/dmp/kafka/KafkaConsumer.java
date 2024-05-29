@@ -131,28 +131,4 @@ public class KafkaConsumer {
         //执行异步任务
         taskExecutor.execute(task);
     }
-
-
-    /**
-     * @Description 监听业务接口消息（暂不启用）
-     * @author cgd
-     * @date 2023/8/7 1:42 PM
-     */
-  /*  @KafkaListener(topics = {"${kafka.topic.sdkToDmp}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
-    public void receiveHyMsp(ConsumerRecord<String, String> record) {
-        log.warn("=======开始消费业务接口消息：{}", record.value());
-        MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
-        log.warn(msg.getProjectId() + "*********开始清理数据仓库*****");
-        //清理数据仓库
-        PathDataContainer.projectMap.remove(msg.getProjectId());
-        //清理redis
-        log.warn(msg.getProjectId() + "*********开始清理redis*****");
-        List<String> redisKey = new ArrayList<>();
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.CLASS_DEFINER);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.POINT_DEFINER);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.OBJECT);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.RELATION);
-        redisTemplate.delete(redisKey);
-    }*/
-
 }
