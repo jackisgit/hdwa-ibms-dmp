@@ -32,6 +32,16 @@ public class BaseDecConstant {
     public static final String EQ_CTRL = "EqCtrl";
 
     /**
+     * 工程信息化 string
+     */
+    public static final String SYS_ORIGIN = "3004B";
+
+    /**
+     * 工程信息化 string
+     */
+    public static final String STATE = "活动";
+
+    /**
      * 所属控制模块对象 string
      */
     public static final String OWNING_CONTROL_MODULE_OBJECT = "owningControlModuleObject";
