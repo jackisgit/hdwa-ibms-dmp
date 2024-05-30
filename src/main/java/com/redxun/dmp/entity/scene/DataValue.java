@@ -42,29 +42,29 @@ public class DataValue {
         this.relProperty = property;
 
         if (this.relProperty != null) {
-            if (this.relProperty.propertyValueType.equals("query") || this.relProperty.propertyValueType.equals("static")
-                    || this.relProperty.propertyValueType.equals("deamon")) {
+            if ("query".equals(this.relProperty.propertyValueType) || "static".equals(this.relProperty.propertyValueType)
+                    || "deamon".equals(this.relProperty.propertyValueType)) {
                 if (repository.propertyToSdvEnable) {
                     List<DataValue> sdvList = repository.propertyToSdv.get(this.relProperty);
                     sdvList.add(this);
                 }
             }
-            if (this.relProperty.propertyValueType.equals("query")) {
+            if ("query".equals(this.relProperty.propertyValueType)) {
                 this.lock = new ReentrantLock(true);
             }
         }
 
         if (this.relProperty != null) {
-            if (this.relProperty.propertyValueType.equals("query")) {
-            } else if (this.relProperty.propertyValueType.equals("custom")) {
+            if ("query".equals(this.relProperty.propertyValueType)) {
+            } else if ("custom".equals(this.relProperty.propertyValueType)) {
                 this.valueObject = new DataObject(repository, parentObjectData, myPropertyName, null, this.relProperty.customObject, null,
                         null);
                 this.finish = true;
-            } else if (this.relProperty.propertyValueType.equals("static")) {
-                if (this.relProperty.propertyValueSchema.equals("JSONArray")) {
+            } else if ("static".equals(this.relProperty.propertyValueType)) {
+                if ("JSONArray".equals(this.relProperty.propertyValueSchema)) {
                     this.valueArray = new DataSet(false);
-                    for (DataObjectBase DataObjectBase : this.relProperty.staticArray) {
-                        DataObject sdo = new DataObject(repository, null, null, this, DataObjectBase, this.relProperty.queryAttached, null);
+                    for (DataObjectBase dataObjectBase : this.relProperty.staticArray) {
+                        DataObject sdo = new DataObject(repository, null, null, this, dataObjectBase, this.relProperty.queryAttached, null);
                         this.valueArray.set.add(sdo);
                     }
                     this.finish = true;
@@ -73,10 +73,10 @@ public class DataValue {
         }
 
         if (this.relProperty != null) {
-            if (this.relProperty.propertyValueType.equals("static")) {
-                if (this.relProperty.propertyValueSchema.equals("JSONObject")) {
+            if ("static".equals(this.relProperty.propertyValueType)) {
+                if ("JSONObject".equals(this.relProperty.propertyValueSchema)) {
                     this.finish = true;
-                } else if (this.relProperty.propertyValueSchema.equals("JSONArray")) {
+                } else if ("JSONArray".equals(this.relProperty.propertyValueSchema)) {
                 } else {
                     this.valuePrim = new DataPrimitive();
                     this.valuePrim.value = QueryUtil.parseStatic(this.relProperty.propertyValueSchema, this.relProperty.staticValue);
@@ -87,38 +87,37 @@ public class DataValue {
         }
     }
 
-    public Object toJSON(boolean is_direct, int depth) {
-        return this.toJSON(is_direct, depth, false);
+    public Object toJSON(boolean isDirect, int depth) {
+        return this.toJSON(isDirect, depth, false);
     }
 
-    public Object toJSON(boolean is_direct, int depth, boolean with_change) {
-        if (!is_direct && this.relProperty != null && this.relProperty.allowPass.equals("0")) {
+    public Object toJSON(boolean isDirect, int depth, boolean with_change) {
+        if (!isDirect && this.relProperty != null && "0".equals(this.relProperty.allowPass)) {
             return null;
         }
 
-        int curr_depth = depth;
-        if (!is_direct && this.relProperty != null && curr_depth != -1) {
-            curr_depth -= Integer.parseInt(this.relProperty.offsetLevel);
-            if (curr_depth < 0) {
+        int currDepth = depth;
+        if (!isDirect && this.relProperty != null && currDepth != -1) {
+            currDepth -= Integer.parseInt(this.relProperty.offsetLevel);
+            if (currDepth < 0) {
                 return null;
             }
         }
 
-        if (curr_depth > 0 || curr_depth == -1) {
+        if (currDepth > 0 || currDepth == -1) {
             if (this.valueObject != null) {
-                return this.valueObject.toJSON(curr_depth, with_change);
+                return this.valueObject.toJSON(currDepth, with_change);
             } else if (this.valueArray != null) {
-                return this.valueArray.toJSON(curr_depth, with_change);
+                return this.valueArray.toJSON(currDepth, with_change);
             } else if (this.valuePrim != null) {
                 return this.valuePrim.value;
             }
-            return null;
         } else {
             if (this.valuePrim != null) {
                 return this.valuePrim.value;
             }
-            return null;
         }
+        return null;
     }
 
     @Override
