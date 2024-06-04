@@ -166,4 +166,20 @@ public class ClassDefinerService {
         }
     }
 
+
+    /**
+     * 查询物理世界类型定义名称
+     *
+     * @param param
+     * @return
+     */
+    public String getClassDefinerByCode(ClassDefinerParam param) {
+        param.getCondition().put(BaseDecConstant.CODE, param.getClassCode());
+        Map<String, Object> map = listClassDefiner(param);
+        if (((JSONArray) map.get(BaseDecConstant.DATA)).size() > 0) {
+            map.put(BaseDecConstant.DATA, ((JSONArray) map.get(BaseDecConstant.DATA)).get(0));
+        }
+        return ((JSONObject) map.get(BaseDecConstant.DATA)).get(BaseDecConstant.NAME).toString();
+    }
+
 }

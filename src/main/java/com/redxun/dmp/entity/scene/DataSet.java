@@ -76,9 +76,9 @@ public class DataSet {
         return this.toJSON(depth, false);
     }
 
-    public JSONArray toJSON(int depth, boolean with_change) {
+    public JSONArray toJSON(int depth, boolean withChange) {
         JSONArray result = new JSONArray();
-        if (with_change) {
+        if (withChange) {
             result.add(this.getRowChange());
         }
         if (this.isSingleValueSet) {
@@ -88,10 +88,10 @@ public class DataSet {
         } else {
             for (DataObject sod : this.set) {
                 // 根据信息点是否显示过滤设备类型
-                if (sod.relObject != null && sod.relObject.allowPass.equals("0")) {
+                if (sod.relObject != null && "0".equals(sod.relObject.allowPass)) {
                     continue;
                 }
-                result.add(sod.toJSON(depth, with_change));
+                result.add(sod.toJSON(depth, withChange));
             }
         }
         return result;
