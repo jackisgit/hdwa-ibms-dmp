@@ -298,7 +298,7 @@ public class CalculateApiJsonUtil {
                         }
                     }
                 }
-                repositoryBase.deamonSdv2pointList.put(sv, pointList);
+                repositoryBase.demonSdvToPointList.put(sv, pointList);
                 break;
 
             default:

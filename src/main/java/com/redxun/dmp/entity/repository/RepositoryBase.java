@@ -60,28 +60,28 @@ public class RepositoryBase {
      * <p>静态static_array包含的对象-->下标值0开始</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataObjectBase, Integer> staticobject2index = new ConcurrentHashMap<>(16);
+    public Map<DataObjectBase, Integer> staticObjectToIndex = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--static_array下的属性--静态对象列表</p>
      * <p>静态static_array下的单个属性-->同级所有静态对象元素</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataProperty, DataObjectBase> property2staticobject = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataObjectBase> propertyToStaticObject = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--custom_object下的属性--同级对象列表</p>
      * <p>custom_object下的单个属性-->同级所有元素对象</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataProperty, DataObjectBase> property2customobject = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataObjectBase> propertyToCustomObject = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--单个附加查询属性--上级属性</p>
      * <p>单个附加查询属性-->上级属性</p>
      * <p>数据来源config.json</p>
      */
-    public Map<DataProperty, DataProperty> attachproperty2host = new ConcurrentHashMap<>(16);
+    public Map<DataProperty, DataProperty> attachPropertyToHost = new ConcurrentHashMap<>(16);
 
     /**
      * <p>接口数据--属性--属性列表</p>
@@ -95,7 +95,7 @@ public class RepositoryBase {
      */
     public DataObject objectData;
 
-    public Map<DataValue, List<String>> deamonSdv2pointList = new ConcurrentHashMap<>(16);
+    public Map<DataValue, List<String>> demonSdvToPointList = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varDict = new ConcurrentHashMap<>(16);
     public Map<DataProperty, Map<String, Boolean>> p2varStringDict = new ConcurrentHashMap<>(16);
     public Map<DataProperty, WalkerWrapper> p2walker1 = new ConcurrentHashMap<>(16);

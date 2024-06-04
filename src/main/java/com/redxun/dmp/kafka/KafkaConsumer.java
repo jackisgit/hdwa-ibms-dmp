@@ -6,6 +6,7 @@ import com.redxun.core.util.redis.RedisLock;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
+import com.redxun.dmp.service.ConfigEnginInfoDeviceMappingService;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
@@ -49,6 +50,9 @@ public class KafkaConsumer {
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+
+    @Autowired
+    private ConfigEnginInfoDeviceMappingService configEnginInfoDeviceMappingService;
 
     /**
      * 监听实施端消息，只有一个节点消费数据，下载数据
@@ -116,6 +120,9 @@ public class KafkaConsumer {
                     messageDto.setGroupCode(msg.getGroupCode());
                     messageDto.setMessage("下载最新数据");
                     kafkaProducer.sendMessage(messageDto);
+
+                    //更新工程信息化数据映射
+                    configEnginInfoDeviceMappingService.batchBiz(msg.getProjectId());
                 }
             } else {
                 log.error("=======" + msg.getProjectId() + "：重新计算数据失败=======");
@@ -124,28 +131,4 @@ public class KafkaConsumer {
         //执行异步任务
         taskExecutor.execute(task);
     }
-
-
-    /**
-     * @Description 监听业务接口消息（暂不启用）
-     * @author cgd
-     * @date 2023/8/7 1:42 PM
-     */
-  /*  @KafkaListener(topics = {"${kafka.topic.sdkToDmp}"}, groupId = "${spring.kafka.consumer.properties.group.id}")
-    public void receiveHyMsp(ConsumerRecord<String, String> record) {
-        log.warn("=======开始消费业务接口消息：{}", record.value());
-        MessageDto msg = JSONObject.parseObject(record.value(), MessageDto.class);
-        log.warn(msg.getProjectId() + "*********开始清理数据仓库*****");
-        //清理数据仓库
-        PathDataContainer.projectMap.remove(msg.getProjectId());
-        //清理redis
-        log.warn(msg.getProjectId() + "*********开始清理redis*****");
-        List<String> redisKey = new ArrayList<>();
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.CLASS_DEFINER);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.POINT_DEFINER);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.OBJECT);
-        redisKey.add(msg.getGroupCode() + "_" + msg.getProjectId() + "_" + CacheConstant.RELATION);
-        redisTemplate.delete(redisKey);
-    }*/
-
 }
