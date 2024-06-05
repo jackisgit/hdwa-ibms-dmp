@@ -50,7 +50,7 @@ public class ConfigEnginInfoDeviceMappingService extends ServiceImpl<ConfigEngin
         long startTime = System.currentTimeMillis();
         try {
             //查询plazaId
-            Map<String, String> projectMap = configFeignClient.getProjectRelationMap();
+            Map<String, String> projectMap = configFeignClient.getProjectToPlazaMap();
             String plazaId = projectMap.get(projectId);
             if (StringUtils.isEmpty(plazaId)) {
                 log.error("=====广场id：" + projectId + "，不存在plazaId");
