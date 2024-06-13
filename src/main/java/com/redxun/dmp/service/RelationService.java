@@ -97,67 +97,6 @@ public class RelationService {
     }
 
     /**
-     * 加载关系数据（老接口）
-     *
-     * @return
-     */
-    /*public Map<String, JSONArray> loadRelationData(RelationParam param) {
-        long startTime = System.currentTimeMillis();
-        log.warn(param.getProjectId() + "*****开始下载-关系数据");
-        try {
-            OkHttpClient httpClient = new OkHttpClient();
-            //存放关系数据集合，key为关系编码---value为此关系的数据
-            Map<String, JSONArray> relCodeToRelDataMap = new HashMap<>(16);
-            //关系模版
-            List<RelationModel.Rel> relList = RelationModel.listRelation();
-            for (RelationModel.Rel rel : relList) {
-                //图类型
-                String type = rel.getGraphCode();
-                //关系编码
-                String relCode = rel.getRelCode();
-                //查询数据
-                JSONObject paramTemp = new JSONObject();
-                paramTemp.put(BaseDecConstant.GRAPH_CODE, type);
-                paramTemp.put(BaseDecConstant.REL_CODE, relCode);
-
-                JSONObject requestBody = new JSONObject();
-                requestBody.put(BaseDecConstant.CRITERIA, paramTemp);
-                //url的拼接参数
-                String urlParam = "projectId=" + param.getProjectId() + "&groupCode=" + param.getGroupCode();
-                RequestBody res = RequestBody.create(okhttp3.MediaType.parse(MediaType.APPLICATION_JSON), requestBody.toJSONString());
-                // 创建 POST 请求
-                Request request = new Request.Builder()
-                        .url(BaseDecConstant.LOAD_RELATION_URL + urlParam)
-                        .post(res)
-                        .header(BaseDecConstant.AUTHORIZATION, BaseDecConstant.TOKEN)
-                        .build();
-                // 执行 POST 请求并接收响应
-                Response response = httpClient.newCall(request).execute();
-
-                // 获取响应状态码和响应数据
-                if (response.code() != 200) {
-                    return null;
-                }
-
-                String responseBody = null;
-                if (response.body() != null) {
-                    responseBody = response.body().string();
-                }
-                JSONArray pointArray = JSONObject.parseObject(responseBody).getJSONArray("data");
-                relCodeToRelDataMap.put(relCode, pointArray);
-            }
-
-            //写入缓存
-            redisTemplate.opsForValue().set(param.getGroupCode() + "_" + param.getProjectId() + "_" + CacheConstant.RELATION, JSON.toJSONString(relCodeToRelDataMap));
-            log.warn(param.getProjectId() + "*****结束加载-关系数据-用时：" + (System.currentTimeMillis() - startTime) / 1000 + " 秒");
-            return relCodeToRelDataMap;
-        } catch (Exception e) {
-            log.error(param.getProjectId() + "加载关系数据异常", e);
-        }
-        return null;
-    }*/
-
-    /**
      * 查询关系数据
      *
      * @param param
