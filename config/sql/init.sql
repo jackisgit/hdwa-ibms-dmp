@@ -549,3 +549,214 @@ select date,
        model_name,
        model_color
 from calendar_model;
+
+# monitor-逻辑编组 logical_grouping
+select *
+from hdwa_ibms_monitor.logical_grouping
+where project_id in ('Pj1401050070');
+select *
+from hdwa_ibms_monitor.w_logical_grouping
+where project_id_ in ('Pj1401050070');
+# 插入
+INSERT INTO hdwa_ibms_monitor.w_logical_grouping (logical_grouping_id_, group_code_, project_id_, parent_id_,
+                                                  ibms_scene_code_, ibms_class_code_, logical_grouping_name_, remark_,
+                                                  first_code_, second_code_, sequence_, obj_num_, create_time_,
+                                                  update_time_, valid_, group_extra_, img_path_)
+select logical_grouping_id,
+       group_code,
+       project_id,
+       parent_id,
+       ibms_scene_code,
+       ibms_class_code,
+       logical_grouping_name,
+       remark,
+       first_code,
+       second_code,
+       sequence,
+       obj_num,
+       create_time,
+       update_time,
+       valid,
+       group_extra,
+       img_path
+from hdwa_ibms_monitor.logical_grouping;
+
+# 逻辑编组 w_logical_objectinfo
+select *
+from hdwa_ibms_monitor.logical_object
+where project_id in ('Pj1401050070');
+select *
+from hdwa_ibms_monitor.w_logical_objectinfo
+where project_id_ in ('Pj1401050070');
+# 插入
+INSERT INTO hdwa_ibms_monitor.w_logical_objectinfo (id_, group_code_, project_id_, logical_grouping_id_, obj_id_,
+                                                    obj_type_, obj_name_, create_time_, update_time_, group_extra_,
+                                                    valid_, local_id_)
+select id,
+       group_code,
+       project_id,
+       logical_grouping_id,
+       obj_id,
+       obj_type,
+       obj_name,
+       create_time,
+       update_time,
+       group_extra,
+       valid,
+       local_id
+from hdwa_ibms_monitor.logical_object;
+
+
+# 删除数据
+delete
+from hdwa_ibms_monitor.w_logical_grouping
+where project_id_ in ('Pj1401050070');
+delete
+from hdwa_ibms_monitor.w_logical_objectinfo
+where project_id_ in ('Pj1401050070');
+
+# control-模式 w_model
+select *
+from model
+where project_id in ('Pj1401050070');
+select *
+from w_model
+where PROJECT_ID_ in ('Pj1401050070');
+# 插入
+INSERT INTO w_model (ID_, NAME_, COLOR_, TAB_ID_, CREATE_TIME_, UPDATE_TIME_, PROJECT_ID_, MODEL_ORDER_, VALID_,
+                     DATA_VERSION_)
+select id,
+       name,
+       color,
+       tab_id,
+       create_time,
+       update_time,
+       project_id,
+       model_order,
+       valid,
+       data_version
+from model;
+
+# control-计划
+select *
+from plan
+where project_id in ('Pj1401050070');
+select *
+from w_plan
+where PROJECT_ID_ in ('Pj1401050070');
+
+INSERT INTO w_plan (ID_, NAME_, PROJECT_ID_, MODEL_ID_, EQUIP_TYPE_, IBMS_SCENE_CODE_, IBMS_CLASS_CODE_, PLAN_DESC_,
+                    PLAN_EXPLAIN_, CREATE_TIME_, UPDATE_TIME_, PLAN_ORDER_, VALID_)
+select id,
+       name,
+       project_id,
+       model_id,
+       equip_type,
+       ibms_scene_code,
+       ibms_class_code,
+       plan_desc,
+       plan_explain,
+       create_time,
+       update_time,
+       plan_order,
+       valid
+from plan;
+
+
+# control-计划详情
+select *
+from plan_detail
+where project_id in ('Pj1401050070');
+select *
+from w_plan_detail
+where PROJECT_ID_ in ('Pj1401050070');
+
+INSERT INTO w_plan_detail (ID_, PLAN_ID_, MODEL_ID_, EQUIP_TYPE_, IBMS_SCENE_CODE_, IBMS_CLASS_CODE_, NAME_, TIME_TYPE_,
+                           RELATIVE_TIME_, ABSOLUTE_TIME_, OFFSET_, ACTION_DESC_, POINT_ACTION_, DETAIL_ORDER_,
+                           CREATE_TIME_, UPDATE_TIME_, PROJECT_ID_, VALID_, LOGICAL_GROUPING_ID_)
+select id,
+       plan_id,
+       model_id,
+       equip_type,
+       ibms_scene_code,
+       ibms_class_code,
+       name,
+       time_type,
+       relative_time,
+       absolute_time,
+       offset,
+       action_desc,
+       point_action,
+       detail_order,
+       create_time,
+       update_time,
+       project_id,
+       valid,
+       logical_grouping_id
+from plan_detail;
+
+
+# control-设备计划
+select *
+from equip_plan
+where project_id in ('Pj1401050070');
+select *
+from w_equip_plan
+where PROJECT_ID_ in ('Pj1401050070');
+
+INSERT INTO w_equip_plan (ID_, PROJECT_ID_, MODEL_ID_, PLAN_ID_, EQUIP_ID_, CREATE_TIME_, UPDATE_TIME_, VALID_)
+select id,
+       project_id,
+       model_id,
+       plan_id,
+       equip_id,
+       create_time,
+       update_time,
+       valid
+from equip_plan;
+
+
+# control-设备计划详情
+select *
+from equip_plan_detail
+where project_id in ('Pj1401050070');
+select *
+from w_equip_plan_detail
+where PROJECT_ID_ in ('Pj1401050070');
+
+INSERT INTO w_equip_plan_detail (ID_, PROJECT_ID_, MODEL_ID_, EQUIP_ID_, PLAN_DETAIL_ID_, POINT_ACTION_, CREATE_TIME_,
+                                 UPDATE_TIME_, VALID_, SECOND_LOGICAL_ID_)
+select id,
+       project_id,
+       model_id,
+       equip_id,
+       plan_detail_id,
+       point_action,
+       create_time,
+       update_time,
+       valid,
+       second_logical_id
+from equip_plan_detail;
+
+# control-模式日历
+select *
+from calendar_model
+where project_id in ('Pj1401050070');
+select *
+from w_calendar_model_relation
+where PROJECT_ID_ in ('Pj1401050070');
+
+INSERT INTO w_calendar_model_relation (DATE_, PROJECT_ID_, TAB_ID_, MODEL_ID_, CREATE_TIME_, UPDATE_TIME_, VALID_,
+                                       MODEL_DATA_VERSION_, MODEL_NAME_, MODEL_COLOR_)
+select date,
+       project_id,
+       tab_id,
+       model_id,
+       create_time,
+       update_time,
+       valid,
+       model_data_version,
+       model_name,
+       model_color
+from calendar_model;
+
