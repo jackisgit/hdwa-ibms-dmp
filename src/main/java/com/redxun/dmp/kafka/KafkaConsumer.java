@@ -7,7 +7,7 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.ConfigEnginInfoDeviceMappingService;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
-import com.redxun.dmp.utils.RedisLock;
+import com.redxun.dmp.utils.DmpRedisLock;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -77,7 +77,7 @@ public class KafkaConsumer {
             log.warn(msg.getProjectId() + "=======此次同步不执行，限制同步间隔" + cacheKafkaConsumeFlagTimOut + "秒");
             return;
         } else {
-            RedisLock.lock(key, cacheKafkaConsumeFlagTimOut);
+            DmpRedisLock.lock(key, cacheKafkaConsumeFlagTimOut);
         }
         Runnable task = () -> {
             //下载数据到redis
@@ -112,7 +112,7 @@ public class KafkaConsumer {
             if (flag) {
                 //使用分布式锁实现只有一个节点给边端发消息
                 String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
-                if (RedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
+                if (DmpRedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
                     log.warn(msg.getProjectId() + "=======通知sdk拉取数据");
                     MessageDto messageDto = new MessageDto();
                     messageDto.setTopic(dmpToSdkTopic);

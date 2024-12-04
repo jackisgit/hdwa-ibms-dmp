@@ -14,13 +14,13 @@ import java.util.concurrent.TimeUnit;
  */
 @Component
 @Slf4j
-public class RedisLock {
+public class DmpRedisLock {
 
     private static StringRedisTemplate stringRedisTemplate;
 
     @Autowired
     private void setStringRedisTemplate(StringRedisTemplate stringRedisTemplate) {
-        RedisLock.stringRedisTemplate = stringRedisTemplate;
+        DmpRedisLock.stringRedisTemplate = stringRedisTemplate;
     }
 
     /**
