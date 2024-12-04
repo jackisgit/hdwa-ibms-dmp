@@ -2,7 +2,7 @@ package com.redxun.dmp.utils;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.TimeUnit;
@@ -16,20 +16,16 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class DmpRedisLock {
 
-    private static StringRedisTemplate stringRedisTemplate;
-
     @Autowired
-    private void setStringRedisTemplate(StringRedisTemplate stringRedisTemplate) {
-        DmpRedisLock.stringRedisTemplate = stringRedisTemplate;
-    }
+    private RedisTemplate<String, String> redisTemplate;
 
     /**
      * 加锁 默认30秒过期
      *
      * @param key 自定义锁的key
      */
-    public static boolean lock(String key) {
-        Boolean b = stringRedisTemplate.opsForValue().setIfAbsent(key, "1", 30, TimeUnit.SECONDS);
+    public boolean lock(String key) {
+        Boolean b = redisTemplate.opsForValue().setIfAbsent(key, "1", 30, TimeUnit.SECONDS);
         if (b) {
             return true;
         } else {
@@ -44,8 +40,8 @@ public class DmpRedisLock {
      * @param key     自定义锁的key
      * @param timeout 过期时间
      */
-    public static boolean lock(String key, Integer timeout) {
-        Boolean b = stringRedisTemplate.opsForValue().setIfAbsent(key, "1", timeout, TimeUnit.SECONDS);
+    public boolean lock(String key, Integer timeout) {
+        Boolean b = redisTemplate.opsForValue().setIfAbsent(key, "1", timeout, TimeUnit.SECONDS);
         if (b) {
             return true;
         } else {
@@ -59,8 +55,8 @@ public class DmpRedisLock {
      *
      * @param key
      */
-    public static void releaseLock(String key) {
-        stringRedisTemplate.delete(key);
+    public void releaseLock(String key) {
+        redisTemplate.delete(key);
         log.info("releaseLock success!");
     }
 
