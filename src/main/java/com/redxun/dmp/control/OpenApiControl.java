@@ -1,7 +1,6 @@
 package com.redxun.dmp.control;
 
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
@@ -12,6 +11,7 @@ import com.redxun.dmp.service.*;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,13 +48,13 @@ public class OpenApiControl {
     @Autowired
     private FuseDataAndInterfaceService fuseDataAndInterfaceService;
 
-    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.dmpToSdk}")
     private String dmpToSdkTopic;
 
-    @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.dmpToDmp}")
     private String dmpToDmpTopic;
 
-    @NacosValue(value = "${kafka.topic.buildToDmp}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.buildToDmp}")
     private String buildToDmp;
 
     @Autowired

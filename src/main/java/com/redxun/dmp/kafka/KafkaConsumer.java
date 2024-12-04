@@ -1,7 +1,7 @@
 package com.redxun.dmp.kafka;
 
 import com.alibaba.fastjson.JSONObject;
-import com.alibaba.nacos.api.config.annotation.NacosValue;
+import com.redxun.core.util.redis.RedisLock;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
@@ -12,12 +12,11 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-
-import java.util.concurrent.TimeUnit;
 
 /**
  * @author cgd
@@ -37,16 +36,16 @@ public class KafkaConsumer {
     @Autowired
     private KafkaProducer kafkaProducer;
 
-    @NacosValue(value = "${kafka.topic.dmpToDmp}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.dmpToDmp}")
     private String dmpToDmpTopic;
 
-    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.dmpToSdk}")
     private String dmpToSdkTopic;
 
-    @NacosValue(value = "${kafka.cache.consumeFlagTimOut}", autoRefreshed = true)
+    @Value(value = "${kafka.cache.consumeFlagTimOut}")
     private Integer cacheKafkaConsumeFlagTimOut;
 
-    @NacosValue(value = "${kafka.cache.toSdkLockTimOut}", autoRefreshed = true)
+    @Value(value = "${kafka.cache.toSdkLockTimOut}")
     private Integer cacheKafkaToSdkLockTimeOut;
 
     @Autowired
@@ -79,7 +78,7 @@ public class KafkaConsumer {
             log.warn(msg.getProjectId() + "=======此次同步不执行，限制同步间隔" + cacheKafkaConsumeFlagTimOut + "秒");
             return;
         } else {
-            lock(key, cacheKafkaConsumeFlagTimOut);
+            RedisLock.lock(key, cacheKafkaConsumeFlagTimOut);
         }
         Runnable task = () -> {
             //下载数据到redis
@@ -114,7 +113,7 @@ public class KafkaConsumer {
             if (flag) {
                 //使用分布式锁实现只有一个节点给边端发消息
                 String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
-                if (lock(key, cacheKafkaToSdkLockTimeOut)) {
+                if (RedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
                     log.warn(msg.getProjectId() + "=======通知sdk拉取数据");
                     MessageDto messageDto = new MessageDto();
                     messageDto.setTopic(dmpToSdkTopic);
@@ -134,19 +133,4 @@ public class KafkaConsumer {
         taskExecutor.execute(task);
     }
 
-    /**
-     * 加锁
-     *
-     * @param key     自定义锁的key
-     * @param timeout 过期时间
-     */
-    public boolean lock(String key, Integer timeout) {
-        Boolean b = redisTemplate.opsForValue().setIfAbsent(key, "1", timeout, TimeUnit.SECONDS);
-        if (b) {
-            return true;
-        } else {
-            log.info("lock err!");
-        }
-        return false;
-    }
 }
