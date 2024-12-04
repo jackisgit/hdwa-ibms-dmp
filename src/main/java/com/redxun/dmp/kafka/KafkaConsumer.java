@@ -2,12 +2,12 @@ package com.redxun.dmp.kafka;
 
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.nacos.api.config.annotation.NacosValue;
-import com.redxun.core.util.redis.RedisLock;
 import com.redxun.dmp.constant.BaseDecConstant;
 import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.ConfigEnginInfoDeviceMappingService;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
+import com.redxun.dmp.utils.RedisLock;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
