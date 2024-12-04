@@ -7,7 +7,6 @@ import com.redxun.dmp.constant.CacheConstant;
 import com.redxun.dmp.entity.param.InterfaceParam;
 import com.redxun.dmp.service.ConfigEnginInfoDeviceMappingService;
 import com.redxun.dmp.service.FuseDataAndInterfaceService;
-import com.redxun.dmp.utils.DmpRedisLock;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -17,6 +16,8 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
+
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author cgd
@@ -51,8 +52,6 @@ public class KafkaConsumer {
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
 
-    @Autowired
-    private DmpRedisLock dmpRedisLock;
 
     @Autowired
     private ConfigEnginInfoDeviceMappingService configEnginInfoDeviceMappingService;
@@ -80,7 +79,7 @@ public class KafkaConsumer {
             log.warn(msg.getProjectId() + "=======此次同步不执行，限制同步间隔" + cacheKafkaConsumeFlagTimOut + "秒");
             return;
         } else {
-            dmpRedisLock.lock(key, cacheKafkaConsumeFlagTimOut);
+            lock(key, cacheKafkaConsumeFlagTimOut);
         }
         Runnable task = () -> {
             //下载数据到redis
@@ -115,7 +114,7 @@ public class KafkaConsumer {
             if (flag) {
                 //使用分布式锁实现只有一个节点给边端发消息
                 String key = BaseDecConstant.WD + "_" + msg.getProjectId() + "_" + BaseDecConstant.DMP_LOCK;
-                if (dmpRedisLock.lock(key, cacheKafkaToSdkLockTimeOut)) {
+                if (lock(key, cacheKafkaToSdkLockTimeOut)) {
                     log.warn(msg.getProjectId() + "=======通知sdk拉取数据");
                     MessageDto messageDto = new MessageDto();
                     messageDto.setTopic(dmpToSdkTopic);
@@ -133,5 +132,21 @@ public class KafkaConsumer {
         };
         //执行异步任务
         taskExecutor.execute(task);
+    }
+
+    /**
+     * 加锁
+     *
+     * @param key     自定义锁的key
+     * @param timeout 过期时间
+     */
+    public boolean lock(String key, Integer timeout) {
+        Boolean b = redisTemplate.opsForValue().setIfAbsent(key, "1", timeout, TimeUnit.SECONDS);
+        if (b) {
+            return true;
+        } else {
+            log.info("lock err!");
+        }
+        return false;
     }
 }
