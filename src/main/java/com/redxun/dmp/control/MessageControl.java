@@ -1,11 +1,11 @@
 package com.redxun.dmp.control;
 
-import com.alibaba.nacos.api.config.annotation.NacosValue;
 import com.baomidou.mybatisplus.extension.api.R;
 import com.redxun.dmp.kafka.KafkaProducer;
 import com.redxun.dmp.kafka.MessageDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,7 +24,7 @@ public class MessageControl {
     @Autowired
     private KafkaProducer kafkaProducer;
 
-    @NacosValue(value = "${kafka.topic.dmpToSdk}", autoRefreshed = true)
+    @Value(value = "${kafka.topic.dmpToSdk}")
     private String dmpToSdkTopic;
 
     /**
