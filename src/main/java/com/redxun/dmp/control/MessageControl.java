@@ -36,7 +36,7 @@ public class MessageControl {
     @PostMapping("/sendSdkPullDataMgsFeign")
     public Object sendSdkPullDataMgsFeign(@RequestBody MessageDto messageDto) {
         log.warn(messageDto.getProjectId() + "=======接口调用-通知业务接口服务拉取数据");
-        messageDto.setTopic(dmpToSdkTopic);
+        messageDto.setTopic("dmpToSdk");
         messageDto.setProjectId(messageDto.getProjectId());
         messageDto.setMessage("接口调用-下载最新数据");
         messageDto.setMsgType("1");
