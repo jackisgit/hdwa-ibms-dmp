@@ -1,0 +1,169 @@
+#-------------------------模块与系统的项目配置表：hdwa_ibms_config.w_config_sys_module，执行语句时更换project_id
+# 创建临时表
+create table hdwa_ibms_config.w_config_sys_module_temp select * from hdwa_ibms_config.w_config_sys_module_init;
+# 修改id和项目id
+update hdwa_ibms_config.w_config_sys_module_temp set ID_=uuid(),PROJECT_ID_='Pj2025000548';
+# 删除多余的冷源、热源、给水 根据实际情况删除
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt1','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt1','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt2','ryxt3','jsxt2');
+delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt1','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt1','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_sys_module_temp where SCENE_CODE_ in ('ryxt3');
+# 插入到表
+insert into hdwa_ibms_config.w_config_sys_module select * from hdwa_ibms_config.w_config_sys_module_temp;
+# 删除临时表
+drop table hdwa_ibms_config.w_config_sys_module_temp;
+
+
+
+#-------------------------点位数据表：hdwa_ibms_config.w_config_point，执行语句时更换project_id
+# 创建临时表
+create table hdwa_ibms_config.w_config_point_temp select * from hdwa_ibms_config.w_config_point_init;
+# 修改id和项目id
+update hdwa_ibms_config.w_config_point_temp set ID_=uuid(),PROJECT_ID_='Pj2025000548';
+# 删除多余的冷源、热源、给水 根据实际情况删除
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt1','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt1','ryxt2','ryxt3','jsxt2');
+delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt1','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt2','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt1','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt2','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt3','jsxt2');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt2','lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('lyxt3','ryxt3');
+# delete from hdwa_ibms_config.w_config_point_temp where SCENE_CODE_ in ('ryxt3');
+# 插入到表
+insert into hdwa_ibms_config.w_config_point select * from hdwa_ibms_config.w_config_point_temp;
+# 删除临时表
+drop table hdwa_ibms_config.w_config_point_temp;
+
+
+#-------------------------字典数据：hdwa_ibms_config.w_config_dictionary，执行语句时更换project_id，（实施过的广场已有数据）
+select * from hdwa_ibms_config.w_config_dictionary where PROJECT_ID_='Pj2025000548';
+
+# 创建临时表
+create table hdwa_ibms_config.w_config_dictionary_temp select * from hdwa_ibms_config.w_config_dictionary_init;
+# 修改id和项目id
+update hdwa_ibms_config.w_config_dictionary_temp set ID_=uuid(),PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into hdwa_ibms_config.w_config_dictionary select * from hdwa_ibms_config.w_config_dictionary_temp;
+# 删除临时表
+drop table hdwa_ibms_config.w_config_dictionary_temp;
+
+
+#-------------------------模式管理标签（实施过的广场有数据）,要删除多余的冷源
+select * from hdwa_ibms_control.w_system_tab where PROJECT_ID_='Pj2025000548';
+
+# 创建临时表
+create table hdwa_ibms_control.w_system_tab_temp select * from  hdwa_ibms_control.w_system_tab_init;
+# 修改id和项目id
+update hdwa_ibms_control.w_system_tab_temp set PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into  hdwa_ibms_control.w_system_tab select null,GROUP_CODE_, PROJECT_ID_, TAB_ID_, PARENT_TAB_ID_, NAME_, IS_MANUAL_, IS_AUTO_, IS_GROUP_, TAB_ORDER_, CREATE_TIME_, UPDATE_TIME_, CLASS_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_ from hdwa_ibms_control.w_system_tab_temp;
+# 删除临时表
+drop table hdwa_ibms_control.w_system_tab_temp;
+
+#-------------------------模式类型（实施过的广场有数据）,要删除多余的冷源
+select * from  hdwa_ibms_control.w_tab_equip_type where PROJECT_ID_='Pj2025000548';
+
+# 创建临时表
+create table w_tab_equip_type_temp select * from  hdwa_ibms_control.w_tab_equip_type_init;
+# 修改id和项目id
+update w_tab_equip_type_temp set PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into  hdwa_ibms_control.w_tab_equip_type select null, GROUP_CODE_, PROJECT_ID_, CLASS_CODE_, IBMS_SCENE_CODE_, IBMS_CLASS_CODE_, NAME_, TAB_ID_, IS_MANUAL_, IS_AUTO_, IS_GROUP_, EQUIP_TYPE_ORDER_, CREATE_TIME_, UPDATE_TIME_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_ from w_tab_equip_type_temp;
+# 删除临时表
+drop table w_tab_equip_type_temp;
+
+#-------------------------模式的设备类型自动控制信息点表（实施过的广场有数据）
+select * from  hdwa_ibms_control.w_tab_equip_type_info where PROJECT_ID_='Pj2025000548';
+# 创建临时表
+create table w_tab_equip_type_info_temp select * from  hdwa_ibms_control.w_tab_equip_type_info_init;
+# 修改id和项目id
+update w_tab_equip_type_info_temp set PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into  hdwa_ibms_control.w_tab_equip_type_info select null, GROUP_CODE_, PROJECT_ID_, CLASS_CODE_, IBMS_SCENE_CODE_, IBMS_CLASS_CODE_, INFO_CODE_, IS_VIRTUAL_, IS_SHOW_, CREATE_TIME_, UPDATE_TIME_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_ from w_tab_equip_type_info_temp;
+# 删除临时表
+drop table w_tab_equip_type_info_temp;
+
+#-------------------------添加开闭店自检面板数据：ocssi_panel_ctrl，（实施过的广场有数据）
+select * from  hdwa_ibms_control.w_ocssi_panel_ctrl  where PROJECT_ID_='Pj2025000548';
+# 创建临时表
+create table hdwa_ibms_control.w_ocssi_panel_ctrl_temp select * from  hdwa_ibms_control.w_ocssi_panel_ctrl_init;
+# 修改id和项目id
+update hdwa_ibms_control.w_ocssi_panel_ctrl_temp set ID_=uuid(), PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into  hdwa_ibms_control.w_ocssi_panel_ctrl select * from hdwa_ibms_control.w_ocssi_panel_ctrl_temp;
+# 删除临时表
+drop table hdwa_ibms_control.w_ocssi_panel_ctrl_temp;
+
+#-------------------------添加开闭店自检环境品质配置数据：ocssi_configenvi，（实施过的广场有数据）
+select * from  hdwa_ibms_control.w_ocssi_configenvi where PROJECT_ID_='Pj2025000548';
+
+# 创建临时表
+create table hdwa_ibms_control.w_ocssi_configenvi_temp select * from  hdwa_ibms_control.w_ocssi_configenvi_init;
+# 修改id和项目id
+update hdwa_ibms_control.w_ocssi_configenvi_temp set ID_=uuid(), PROJECT_ID_='Pj2025000548';
+# 插入到表
+insert into  hdwa_ibms_control.w_ocssi_configenvi select * from hdwa_ibms_control.w_ocssi_configenvi_temp;
+# 删除临时表
+drop table hdwa_ibms_control.w_ocssi_configenvi_temp;
+
+#-------------------------添加工作历主表：work_calendar，执行语句时更换project_id（实施过的广场有数据）
+select * from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548';
+
+INSERT INTO hdwa_ibms_control.w_work_calendar (ID_, PROJECT_ID_, CALENDAR_NAME_, CALENDAR_DESC_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), 'Pj2025000548', '开闭店日历', '开闭店日历', '20240101000000', '20240101000000', '', '0', 'WD', null, null, null, null, null, 1, null);
+
+#-------------------------添加工作历主表数据：work_calendar_rule，执行语句时更换project_id，CALENDAR_ID（work_calendar），修改id（实施过的广场有数据）
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_,GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '2-dOfW', '20000101', '20991231', '100000', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["1","2","3","4","7"]', 'weekday','WD', null, null, null, null, null, 1, null);
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_, GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '2-dOfW', '20000101', '20991231', '110000', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["5","6"]','weekend', 'WD', null, null, null, null, null, 1, null);
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_,GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '3-dOfW', '20000101', '20991231', '220000', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["1","2","3","4","7"]', 'weekday','WD', null, null, null, null, null, 1, null);
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_,GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '3-dOfW', '20000101', '20991231', '223500', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["5","6"]', 'weekend','WD', null, null, null, null, null, 1, null);
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_,GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '4-dOfW', '20000101', '20991231', '235900', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["1","2","3","4","7"]', 'weekday','WD', null, null, null, null, null, 1, null);
+INSERT INTO hdwa_ibms_control.w_work_calendar_rule (ID_, CALENDAR_ID_, PROJECT_ID_, DICT_TYPE_, DICT_CODE_, RULE_DATE_START_, RULE_DATE_END_, RULE_TIME_, CREATE_TIME_, UPDATE_TIME_, UPDATE_USER_, DEL_FLAG_, RULE_FLAG_, VALUE_, DATE_TYPE_,GROUP_CODE_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (uuid(), (select ID_ from hdwa_ibms_control.w_work_calendar where PROJECT_ID_='Pj2025000548'), 'Pj2025000548', 'shop', '4-dOfW', '20000101', '20991231', '235900', '20240101000000', '20240101000000', 'zhushunda', '0', '0', '["5","6"]', 'weekend','WD', null, null, null, null, null, 1, null);
+
+# 模式广场
+select * from hdwa_ibms_control.w_group_project_relation where PROJECT_ID_='Pj2025000548';
+INSERT INTO hdwa_ibms_control.w_group_project_relation (ID_, PROJECT_ID_, GROUP_CODE_, REMARK_, PARENT_ID_, TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, DELETED_, UPDATE_BY_) VALUES (null, 'Pj2025000548', 'WD', null, null, null, null, null, null, 1, null);
+
+
+#-------------------------万达项目和慧云项目关联数据：hdwa_ibms_config.w_project_relation，执行语句时更换project_id（实施过的广场插入，新实施的广场需要手动录入）
+select * from hdwa_ibms_config.w_project_relation where project_id='Pj4401830001';
+select * from hdwa_ibms_config.w_project_relation where wd_projectid='1007286';
+# 插入到表
+INSERT INTO hdwa_ibms_config.w_project_relation (project_id, wd_projectid, wd_plazaid, is_push, square_name ) VALUES ('Pj2025000548', '1000286', 'S1071', 1, '武汉汉街万达');
+# 查询wd_projectid、wd_plazaid
+select * from hdwa_ibms_monitor.xjwbwot_data where plazaname like CONCAT('%', '重庆巴南', '%') group by plazaid;
+select * from hdwa_ibms_monitor.xjwbwot_data where plazaid='1007528';
+
+
+select * from hdwa_ibms_monitor.plaza_project where plaza_id='S1598'
+# 新实施广场需要手动录入
+# INSERT INTO hdwa_ibms_config.hdwa_ibms_config.w_project_relation_init (project_id, wd_projectid, wd_plazaid, is_push, square_name,
+#                                                       TENANT_ID_, COMPANY_ID_, CREATE_BY_, CREATE_DEP_ID_, UPDATE_BY_,
+#                                                       CREATE_TIME_, UPDATE_TIME_)
+# VALUES ('Pj2025000548', '1001067', 'S1001', 1, '北京CBD', null, null, null, null, null, '2024-01-01 00:00:01',
+#         '2024-01-01 00:00:01');
+
+
+
+#配置云端nginx
+# vim /usr/local/nginx/conf/nginx.conf
+
+#重启
+# cd /usr/local/nginx/sbin
+# ./nginx -t
+# ./nginx -s reload
